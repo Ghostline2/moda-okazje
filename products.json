@@ -417,5 +417,83 @@
         "price_status": "pending"
       }
     ]
+  },
+  {
+    "name": "Nike Spodnie Club BB Jogger FN3787-084 Szary",
+    "category": "Spodnie",
+    "brand": "Nike",
+    "image": "https://i1.adis.ws/i/jpl/jd_801011_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/spodnie/nike-spodnie-club-bb-jogger-szary-fn3787-084",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 07 Tech ESS IX0349-100 Biały",
+    "category": "Buty",
+    "brand": "Nike",
+    "image": "https://i1.adis.ws/i/jpl/jd_800329_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-tech-ess-bialy-ix0349-100",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Polar P OH HD LF7033 Beżowy",
+    "category": "Bluzy",
+    "brand": "adidas",
+    "image": "https://i1.adis.ws/i/jpl/jd_809740_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/adidas-polar-p-oh-hd-bezowy-lf7033",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Bluza M NK Club BB Crew FN3886-014 Czarny",
+    "category": "Bluzy",
+    "brand": "Nike",
+    "image": "https://i1.adis.ws/i/jpl/jd_FN3886014M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/nike-bluza-m-nk-club-bb-crew-czarny-fn3886-014",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Reebok Bluza z kapturem Otis RK25095MGM100003 Czarny",
+    "category": "Bluzy",
+    "brand": "Reebok",
+    "image": "https://i1.adis.ws/i/jpl/jd_RK25095MGM100003M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/reebok-bluza-z-kapturem-otis-czarny-rk25095mgm100003",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Trefoil Essentials Mel Baggy Open KW4424 Niebieskie",
+    "category": "Spodnie",
+    "brand": "adidas",
+    "image": "https://i1.adis.ws/i/jpl/jd_KW4424M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/spodnie/adidas-spodnie-trefoil-essentials-mel-baggy-open-niebieski-kw4424",
+        "price_status": "pending"
+      }
+    ]
   }
 ]
