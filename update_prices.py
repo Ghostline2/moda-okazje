@@ -5,7 +5,7 @@ import time
 import datetime
 import html as html_lib
 from html.parser import HTMLParser
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin
 
 import requests
 
@@ -104,6 +104,37 @@ def walk(node):
         for value in node.values():
             if isinstance(value, (dict, list)):
                 yield from walk(value)
+
+
+def extract_image(page, base_url):
+    """Pobiera prawdziwy adres zdjęcia z publicznych metadanych strony produktu."""
+    parser = PageData()
+    parser.feed(page)
+    candidates = []
+    for key in ("og:image", "twitter:image", "twitter:image:src", "image"):
+        candidates.extend(parser.meta.get(key, []))
+    for payload in parser.jsonld:
+        for node in walk(payload):
+            if "product" not in types_of(node):
+                continue
+            image = node.get("image")
+            if isinstance(image, str):
+                candidates.append(image)
+            elif isinstance(image, dict):
+                candidates.extend([image.get("url"), image.get("contentUrl")])
+            elif isinstance(image, list):
+                for item in image:
+                    if isinstance(item, str):
+                        candidates.append(item)
+                    elif isinstance(item, dict):
+                        candidates.extend([item.get("url"), item.get("contentUrl")])
+    for candidate in candidates:
+        if not isinstance(candidate, str) or not candidate.strip():
+            continue
+        image_url = urljoin(base_url, candidate.strip())
+        if urlparse(image_url).scheme in ("http", "https"):
+            return image_url
+    return None
 
 
 def extract_price(page):
@@ -247,6 +278,11 @@ def main():
                 continue
 
             page, fetch_status = fetch(url)
+            if page and not product.get("image"):
+                discovered_image = extract_image(page, url)
+                if discovered_image:
+                    product["image"] = discovered_image
+                    print(f"ZDJĘCIE OK | {shop} | {product.get('name', '')[:48]}")
             price, source, regular_price = extract_price(page) if page else (None, None, None)
 
             if price is None:
