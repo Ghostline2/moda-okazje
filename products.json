@@ -507,5 +507,122 @@
         "price_status": "pending"
       }
     ]
+  },
+  {
+    "name": "UGG W Lo Lowmel 1168890-CHE Brązowe",
+    "category": "Buty",
+    "brand": "UGG",
+    "image": "https://i1.adis.ws/i/jpl/jd_723030_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/buty-casual/ugg-w-lo-lowmel-brazowy-1168890che",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "UGG Tazz II 1174471-DDRG Khaki",
+    "category": "Buty",
+    "brand": "UGG",
+    "image": "https://i1.adis.ws/i/jpl/jd_782831_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/buty-zimowe/ugg-tazz-ii-khaki-1174471-ddrg",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "UGG Classic Ultra Mini 1116109-SAN Beżowe",
+    "category": "Buty",
+    "brand": "UGG",
+    "image": "https://i1.adis.ws/i/jpl/jd_1116109SANW_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/buty-zimowe/ugg-classic-ultra-mini-bezowy-1116109-san",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike P-6000 IX7435-121 Białe",
+    "category": "Buty",
+    "brand": "Nike",
+    "image": "https://i1.adis.ws/i/jpl/jd_809561_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/sneakersy/nike-p-6000-bialy-ix7435-121",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Handball Spezial W LB0908 Brązowe",
+    "category": "Buty",
+    "brand": "adidas",
+    "image": "https://i1.adis.ws/i/jpl/jd_LB0908WW_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/sneakersy/adidas-handball-spezial-w-brazowy-lb0908",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Bluza z kapturem Studio Fleece Oversize IM8502-658 Bordowa",
+    "category": "Bluzy",
+    "brand": "Nike",
+    "image": "https://i1.adis.ws/i/jpl/jd_IM8502658W_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/bluzy/nike-bluza-z-kapturem-studio-fleece-oversize-bordowy-im8502-658",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Spodnie Barrel Denim KX3672 Czarne",
+    "category": "Spodnie",
+    "brand": "adidas",
+    "image": "https://i1.adis.ws/i/jpl/jd_KX3672_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/jeansy/adidas-spodnie-barrel-denim-czarny-kx3672",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "The North Face Polar Yumiori 1/4 Zip NF0A8E89T6V1 Brązowy",
+    "category": "Bluzy",
+    "brand": "The North Face",
+    "image": "https://i1.adis.ws/i/jpl/jd_799036_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/bluzy/the-north-face-polar-yumiori-zip-brazowy-nf0a8e89t6v1",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Unlike Humans Spodnie Thea ULHTW10923104 Beżowe",
+    "category": "Spodnie",
+    "brand": "Unlike Humans",
+    "image": "https://i1.adis.ws/i/jpl/jd_812784_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/spodnie/unlike-humans-spodnie-thea-bezowy-ulhtw10923104",
+        "price_status": "pending"
+      }
+    ]
   }
 ]
