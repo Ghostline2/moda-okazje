@@ -174,48 +174,47 @@
   }
   @media (hover:none){.tile:hover{transform:none}.tile:hover:not([aria-pressed="true"]){box-shadow:none;border-color:var(--line)}}
 
-  /* ===== Przymierzalnia 3D ===== */
-  #tryonSec{scroll-margin-top:100px;margin-top:38px}
-  .try-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:16px;margin-top:16px;align-items:start}
-  .try-stage{position:relative;border:1px solid var(--line);background:#141417}
-  #tryCanvas{display:block;width:100%;height:640px;touch-action:pan-y;cursor:grab}
-  #tryCanvas:active{cursor:grabbing}
-  .try-top,.try-bottom{position:absolute;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--muted);pointer-events:none}
-  .try-top{top:14px}.try-bottom{bottom:12px}.try-bottom button{pointer-events:auto}
-  .try-panel{border:1px solid var(--line);background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
-  .try-panel label{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
-  .try-row{display:flex;gap:8px;margin-top:6px}
-  .try-row select{flex:1;min-width:0;padding:11px;background:#0d0d0f;color:var(--text);border:1px solid var(--line);font:inherit}
-  .try-row input[type=color]{width:46px;padding:2px;background:#0d0d0f;border:1px solid var(--line);cursor:pointer}
-  .try-panel input[type=range]{width:100%;accent-color:var(--acc)}
-  .try-panel output{color:var(--acc)}
-  .try-view{min-width:0}
-  .try-tabs{display:flex;gap:8px;margin-bottom:8px}
+  /* ===== Kreator fitow ===== */
+  #fitSec{scroll-margin-top:100px;margin-top:38px}
   [hidden]{display:none!important}
-  #tryBoard{background:#fff;color:#111;min-height:640px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
-  #tryBoard figure{margin:0;width:100%;display:flex;flex-direction:column;align-items:center}
-  #tryBoard img{max-width:100%;height:220px;object-fit:contain}
-  #tryBoard .p-cap img{height:100px}
-  #tryBoard .p-shoe img{height:150px}
-  #tryBoard figcaption{font-size:11px;color:#555}
-  .try-h{font-family:var(--head);font-size:14px;text-transform:uppercase;margin:6px 0 0}
-  .try-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px}
-  .try-grid input,.try-grid select{width:100%;margin-top:6px;padding:10px;background:#0d0d0f;color:var(--text);border:1px solid var(--line);font:inherit}
-  #tryFit b{color:var(--acc)}
-  .try-reset{padding:13px;background:var(--acc);color:#000;border:0;font:700 12px var(--body);text-transform:uppercase;cursor:pointer}
-  .try-note{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
-  #tryPicked{display:flex;flex-direction:column;gap:8px}
-  #tryPicked a{display:flex;gap:10px;align-items:center;color:var(--text);text-decoration:none;border:1px solid var(--line);padding:6px;font-size:12px}
-  #tryPicked img{width:52px;height:52px;object-fit:contain;background:#fff;flex:none}
-  #tryPicked b{display:block;color:var(--acc);margin-top:3px}
-  @media(max-width:760px){.try-layout{grid-template-columns:minmax(0,1fr)}#tryCanvas{height:480px}.try-stage{position:relative;top:0}}
+  .fit-bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .fit-presets{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:10px;overflow-x:auto;padding-bottom:8px}
+  .fit-preset{text-align:left;background:var(--panel);color:var(--text);border:2px solid var(--line);padding:8px;font:inherit;cursor:pointer}
+  .fit-preset:hover{border-color:var(--acc)}
+  .fit-preset b{display:block;font-family:var(--head);text-transform:uppercase;font-size:14px;margin-top:8px}
+  .fit-preset small{color:var(--muted)}
+  .fit-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+  .fit-thumbs img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff}
+  .fit-rows{list-style:none;margin:14px 0 0;padding:0;border:1px solid var(--line);background:var(--panel)}
+  .fit-row{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+  .fit-slot{font-family:var(--head);font-size:12px;text-transform:uppercase}
+  .fit-empty{color:var(--muted)}
+  .fit-item{display:flex;gap:12px;align-items:center;min-width:0;font-size:13px;overflow-wrap:anywhere}
+  .fit-item img{width:64px;height:64px;object-fit:contain;background:#fff;flex:none}
+  .fit-item small{display:block;color:var(--acc);margin-top:4px}
+  .fit-actions{display:flex;gap:6px}
+  .fit-buy{background:var(--acc);color:#000;border-color:var(--acc);text-decoration:none;font-weight:700}
+  .fit-sum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 14px;border:2px solid var(--acc);margin-top:10px}
+  .fit-sum strong{font-family:var(--head);font-size:26px;color:var(--acc)}
+  .fit-sum p{margin:4px 0 0;color:var(--muted);font-size:12px}
+  #fitDialog{width:min(900px,94vw);max-height:86vh;background:var(--bg);color:var(--text);border:2px solid var(--acc);padding:16px}
+  #fitDialog::backdrop{background:rgba(0,0,0,.75)}
+  .fit-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .fit-head h3{font-family:var(--head);text-transform:uppercase;margin:0;font-size:16px}
+  #fitSearch{width:100%;margin:12px 0;padding:11px;background:var(--panel);color:var(--text);border:1px solid var(--line);font:inherit}
+  #fitList{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .fit-card{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--panel);color:var(--text);border:2px solid var(--line);padding:8px;font:inherit;font-size:12px;cursor:pointer}
+  .fit-card:hover{border-color:var(--acc)}
+  .fit-card img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff}
+  .fit-card b{color:var(--acc);margin-top:auto}
+  @media(max-width:700px){.fit-row{grid-template-columns:minmax(0,1fr)}.fit-actions{justify-content:flex-start}}
 
 </style>
 </head>
 <body>
 <header>
   <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
-  <div class="bar"><a class="logo" href="#top" aria-label="GHOSTLINE – strona główna"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M20 2C10.6 2 4.5 8.8 4.5 17.5V40l5.2-4.4L14.9 40l5.1-4.4 5.1 4.4 5.2-4.4 5.2 4.4V17.5C35.5 8.8 29.4 2 20 2Z" fill="currentColor"/><rect x="11.5" y="14" width="5.2" height="8" rx="2.6" fill="#0b0b0c"/><rect x="23.3" y="14" width="5.2" height="8" rx="2.6" fill="#0b0b0c"/><path d="M0 27.5h40" stroke="#0b0b0c" stroke-width="2.4"/></svg>GHOST<span>LINE</span></a><nav class="nav" aria-label="Nawigacja"><a href="#trendsSec" class="nav-hot">Trendy ↗</a><a href="#dealsSec">Promki</a><a href="#favSec">Ulubione ♥</a><a href="#catH">Kategorie</a><a href="#tryonSec" class="nav-hot">Virtual Try-On ✦</a></nav><a class="favbtn" id="favBtn" href="#favSec" hidden aria-label="Przejdź do ulubionych">♥ <span id="favN">0</span></a></div>
+  <div class="bar"><a class="logo" href="#top" aria-label="GHOSTLINE – strona główna"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M20 2C10.6 2 4.5 8.8 4.5 17.5V40l5.2-4.4L14.9 40l5.1-4.4 5.1 4.4 5.2-4.4 5.2 4.4V17.5C35.5 8.8 29.4 2 20 2Z" fill="currentColor"/><rect x="11.5" y="14" width="5.2" height="8" rx="2.6" fill="#0b0b0c"/><rect x="23.3" y="14" width="5.2" height="8" rx="2.6" fill="#0b0b0c"/><path d="M0 27.5h40" stroke="#0b0b0c" stroke-width="2.4"/></svg>GHOST<span>LINE</span></a><nav class="nav" aria-label="Nawigacja"><a href="#trendsSec" class="nav-hot">Trendy ↗</a><a href="#dealsSec">Promki</a><a href="#favSec">Ulubione ♥</a><a href="#catH">Kategorie</a><a href="#fitSec" class="nav-hot">Zbuduj fit ✦</a></nav><a class="favbtn" id="favBtn" href="#favSec" hidden aria-label="Przejdź do ulubionych">♥ <span id="favN">0</span></a></div>
 </header>
 
 <main class="wrap" id="top">
@@ -236,36 +235,18 @@
     <div class="trend-strip" id="trendStrip"></div>
   </section>
 
-  <section id="tryonSec" aria-labelledby="tryonH">
-    <div class="section-head"><h2 id="tryonH">✦ Przymierzalnia 3D</h2><span class="section-link">OBRACAJ · STYLIZUJ</span></div>
-    <p class="section-intro">Złóż zestaw z produktów ze sklepu i obejrzyj go na manekinie z każdej strony.</p>
-    <div class="try-layout">
-      <div class="try-view">
-      <div class="try-tabs" role="group" aria-label="Widok"><button type="button" class="chip" id="tabPhoto" aria-pressed="false">Prawdziwe zdjęcia</button><button type="button" class="chip" id="tab3d" aria-pressed="true">Manekin 3D</button></div>
-      <div id="tryBoard" hidden></div>
-      <div class="try-stage">
-        <canvas id="tryCanvas" aria-label="Manekin 3D w wybranych ubraniach"></canvas>
-        <div class="try-top"><span>GHOSTLINE / FITTING ROOM</span><span id="tryStatus">ŁADOWANIE…</span></div>
-        <div class="try-bottom"><span>PRZECIĄGNIJ, ABY OBRÓCIĆ</span><button type="button" class="chip" id="tryRotate">Obróć ↻</button></div>
-      </div>
-      </div>
-      <div class="try-panel">
-        <label>Góra<span class="try-row"><select id="tryTop"><option value="basic">Bluza podstawowa</option><option value="none">Bez góry</option></select><input type="color" id="tryTopC" value="#2b2b30" aria-label="Kolor: Góra"></span></label>
-        <label>Dół<span class="try-row"><select id="tryBot"><option value="basic">Spodnie podstawowe</option><option value="none">Bez dołu</option></select><input type="color" id="tryBotC" value="#3d4f6b" aria-label="Kolor: Dół"></span></label>
-        <label>Buty<span class="try-row"><select id="tryShoe"><option value="basic">Buty podstawowe</option><option value="none">Bez butów</option></select><input type="color" id="tryShoeC" value="#e9e7e2" aria-label="Kolor: Buty"></span></label>
-        <label>Czapka<span class="try-row"><select id="tryCap"><option value="none">Bez czapki</option><option value="basic">Czapka podstawowa</option></select><input type="color" id="tryCapC" value="#1c1c1f" aria-label="Kolor: Czapka"></span></label>
-        <label>Wzrost <output id="heightOut">178 cm</output><input id="tryHeight" type="range" min="155" max="198" value="178"></label>
-        <h3 class="try-h">Twoja sylwetka (cm)</h3>
-        <div class="try-grid"><label>Klatka<input type="number" id="tryChest" min="76" max="140" value="98" inputmode="numeric"></label><label>Pas<input type="number" id="tryWaist" min="60" max="135" value="82" inputmode="numeric"></label><label>Biodra<input type="number" id="tryHips" min="76" max="140" value="96" inputmode="numeric"></label></div>
-        <div class="try-grid"><label>Rozmiar góry<select id="tryTopS"><option value="S">S</option><option value="M" selected>M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></select></label><label>Rozmiar dołu<select id="tryBotS"><option value="S">S</option><option value="M" selected>M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></select></label></div>
-        <p class="try-note" id="tryFit" aria-live="polite"></p>
-        <p class="try-note">Dopasowanie liczone z ogólnej tabeli rozmiarów. Przed zakupem sprawdź tabelę sklepu.</p>
-        <div class="try-grid"><label>Skóra<select id="trySkin"><option value="#e8c4a8">Jasna</option><option value="#c99a78" selected>Średnia</option><option value="#a06d4c">Śniada</option><option value="#66432f">Ciemna</option></select></label><label>Włosy<select id="tryHair"><option value="#2a1d14" selected>Brązowe</option><option value="#111112">Czarne</option><option value="#b8925a">Blond</option><option value="#7a3b1e">Rude</option><option value="#8c8c90">Siwe</option></select></label></div>
-        <p class="try-note" id="tryNote">To poglądowa wizualizacja: pokazuje krój i kolor, bez nadruków i logo.</p>
-        <div id="tryPicked"></div>
-        <button type="button" class="try-reset" id="tryReset">Widok z przodu</button>
-      </div>
-    </div>
+  <section id="fitSec" aria-labelledby="fitH">
+    <div class="section-head"><h2 id="fitH">✦ Zbuduj swój fit</h2><span class="section-link">JAK KONFIGURATOR PC</span></div>
+    <p class="section-intro">Wybierz gotowy zestaw albo złóż własny. Każdą rzecz kupujesz w jej sklepie.</p>
+    <div class="fit-bar" role="group" aria-label="Dla kogo i skróty"><button type="button" class="chip" data-who="Męskie">Męskie</button><button type="button" class="chip" data-who="Damskie">Damskie</button><button type="button" class="chip" id="fitFromFavs">♥ Złóż z ulubionych</button></div>
+    <div class="fit-presets" id="fitPresets"></div>
+    <ul class="fit-rows" id="fitRows"></ul>
+    <div class="fit-sum"><div><strong id="fitTotal">0,00 zł</strong><p id="fitInfo" aria-live="polite"></p><p>Ceny bez dostawy, mogą się zmienić w sklepie.</p></div><button type="button" class="chip" id="fitClear">Wyczyść fit</button></div>
+    <dialog id="fitDialog" aria-labelledby="fitDialogTitle">
+      <div class="fit-head"><h3 id="fitDialogTitle">Wybierz</h3><button type="button" class="chip" id="fitClose">Zamknij ✕</button></div>
+      <input type="search" id="fitSearch" placeholder="Szukaj: jordan, nike, dunk..." aria-label="Szukaj w kategorii">
+      <div id="fitList"></div>
+    </dialog>
   </section>
 
   <section id="favSec" aria-labelledby="favH" hidden>
@@ -531,7 +512,7 @@ Promise.all([
 }).catch(() => { $('grid').innerHTML = '<div class="empty">Nie udało się wczytać produktów. Spróbuj odświeżyć stronę.</div>'; });
 </script>
 
-<script src="tryon.js?v=5"></script>
+<script src="fit.js?v=1"></script>
 
 </body>
 </html>
