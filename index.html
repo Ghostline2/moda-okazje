@@ -221,10 +221,10 @@ const saveFavs = () => { try { localStorage.setItem('gl_favs', JSON.stringify([.
 function stats(url, cur) {
   const h = hist[url] || {}, days = Object.keys(h).sort();
   if (!cur || !days.length) return {drop: 0, prev: null, low: false};
-  let prev = null;
-  for (let k = days.length - 1; k >= 0; k--) { if (Math.abs(h[days[k]] - cur) > 0.009) { prev = h[days[k]]; break; } }
-  const drop = prev && prev > cur ? Math.round((prev - cur) / prev * 100) : 0;
   const recent = days.slice(-30).map(d => Number(h[d])).filter(n => Number.isFinite(n) && n > 0);
+  // Porównujemy z najwyższą ceną zapisaną w ostatnich 30 pomiarach.
+  const prev = recent.filter(n => n > cur + 0.009).reduce((max, n) => Math.max(max, n), 0) || null;
+  const drop = prev ? Math.round((prev - cur) / prev * 100) : 0;
   const low = recent.length >= 3 && cur <= Math.min(...recent) + 0.009;
   return {drop, prev, low};
 }
