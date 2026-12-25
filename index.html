@@ -177,7 +177,7 @@
   /* ===== Przymierzalnia 3D ===== */
   #tryonSec{scroll-margin-top:100px;margin-top:38px}
   .try-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:16px;margin-top:16px;align-items:start}
-  .try-stage{position:relative;border:1px solid var(--line);background:#141417}
+  .try-stage{position:sticky;top:90px;border:1px solid var(--line);background:#141417}
   #tryCanvas{display:block;width:100%;height:640px;touch-action:pan-y;cursor:grab}
   #tryCanvas:active{cursor:grabbing}
   .try-top,.try-bottom{position:absolute;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--muted);pointer-events:none}
@@ -189,13 +189,17 @@
   .try-row input[type=color]{width:46px;padding:2px;background:#0d0d0f;border:1px solid var(--line);cursor:pointer}
   .try-panel input[type=range]{width:100%;accent-color:var(--acc)}
   .try-panel output{color:var(--acc)}
+  .try-h{font-family:var(--head);font-size:14px;text-transform:uppercase;margin:6px 0 0}
+  .try-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px}
+  .try-grid input,.try-grid select{width:100%;margin-top:6px;padding:10px;background:#0d0d0f;color:var(--text);border:1px solid var(--line);font:inherit}
+  #tryFit b{color:var(--acc)}
   .try-reset{padding:13px;background:var(--acc);color:#000;border:0;font:700 12px var(--body);text-transform:uppercase;cursor:pointer}
   .try-note{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
   #tryPicked{display:flex;flex-direction:column;gap:8px}
   #tryPicked a{display:flex;gap:10px;align-items:center;color:var(--text);text-decoration:none;border:1px solid var(--line);padding:6px;font-size:12px}
   #tryPicked img{width:52px;height:52px;object-fit:contain;background:#fff;flex:none}
   #tryPicked b{display:block;color:var(--acc);margin-top:3px}
-  @media(max-width:760px){.try-layout{grid-template-columns:minmax(0,1fr)}#tryCanvas{height:480px}}
+  @media(max-width:760px){.try-layout{grid-template-columns:minmax(0,1fr)}#tryCanvas{height:480px}.try-stage{position:relative;top:0}}
 
 </style>
 </head>
@@ -238,10 +242,15 @@
         <label>Buty<span class="try-row"><select id="tryShoe"><option value="basic">Buty podstawowe</option><option value="none">Bez butów</option></select><input type="color" id="tryShoeC" value="#e9e7e2" aria-label="Kolor: Buty"></span></label>
         <label>Czapka<span class="try-row"><select id="tryCap"><option value="none">Bez czapki</option><option value="basic">Czapka podstawowa</option></select><input type="color" id="tryCapC" value="#1c1c1f" aria-label="Kolor: Czapka"></span></label>
         <label>Wzrost <output id="heightOut">178 cm</output><input id="tryHeight" type="range" min="155" max="198" value="178"></label>
-        <label>Sylwetka<input id="tryBuild" type="range" min="88" max="122" value="100"></label>
+        <h3 class="try-h">Twoja sylwetka (cm)</h3>
+        <div class="try-grid"><label>Klatka<input type="number" id="tryChest" min="76" max="140" value="98" inputmode="numeric"></label><label>Pas<input type="number" id="tryWaist" min="60" max="135" value="82" inputmode="numeric"></label><label>Biodra<input type="number" id="tryHips" min="76" max="140" value="96" inputmode="numeric"></label></div>
+        <div class="try-grid"><label>Rozmiar góry<select id="tryTopS"><option value="S">S</option><option value="M" selected>M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></select></label><label>Rozmiar dołu<select id="tryBotS"><option value="S">S</option><option value="M" selected>M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></select></label></div>
+        <p class="try-note" id="tryFit" aria-live="polite"></p>
+        <p class="try-note">Dopasowanie liczone z ogólnej tabeli rozmiarów. Przed zakupem sprawdź tabelę sklepu.</p>
+        <div class="try-grid"><label>Skóra<select id="trySkin"><option value="#e8c4a8">Jasna</option><option value="#c99a78" selected>Średnia</option><option value="#a06d4c">Śniada</option><option value="#66432f">Ciemna</option></select></label><label>Włosy<select id="tryHair"><option value="#2a1d14" selected>Brązowe</option><option value="#111112">Czarne</option><option value="#b8925a">Blond</option><option value="#7a3b1e">Rude</option><option value="#8c8c90">Siwe</option></select></label></div>
         <p class="try-note" id="tryNote">To poglądowa wizualizacja: pokazuje krój i kolor, bez nadruków i logo.</p>
         <div id="tryPicked"></div>
-        <button type="button" class="try-reset" id="tryReset">Resetuj widok</button>
+        <button type="button" class="try-reset" id="tryReset">Widok z przodu</button>
       </div>
     </div>
   </section>
@@ -509,7 +518,7 @@ Promise.all([
 }).catch(() => { $('grid').innerHTML = '<div class="empty">Nie udało się wczytać produktów. Spróbuj odświeżyć stronę.</div>'; });
 </script>
 
-<script src="tryon.js?v=2"></script>
+<script src="tryon.js?v=4"></script>
 
 </body>
 </html>

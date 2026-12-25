@@ -10,7 +10,8 @@ const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS = `
 precision highp float;
 uniform vec2 res;
-uniform float yaw, tall, build;
+uniform float yaw, tall, build, kc, kw, kh, lim, topE, botE, topL;
+uniform vec3 skinC, hairC;
 uniform int topT, botT, shoeT, capT;
 uniform vec3 topC, botC, shoeC, capC;
 
@@ -22,26 +23,26 @@ float box(vec3 p,vec3 b,float r){vec3 q=abs(p)-b;return length(max(q,0.))+min(ma
 vec2 pick(vec2 a,float d,float id){return d<a.x?vec2(d,id):a;}
 
 float torso(vec3 p,float fat){
-  vec3 q=p;q.x/=build;
-  float chest=ell(q-vec3(0.,1.32,0.),vec3(.172,.19,.112)+fat);
-  float waist=limb(q*vec3(1.,1.,1.35),vec3(0.,1.02,0.),vec3(0.,1.22,0.),.128+fat,.132+fat);
-  float hips=ell(q-vec3(0.,.97,0.),vec3(.158,.125,.108)+fat);
-  float sh=limb(q,vec3(-.15,1.43,0.),vec3(.15,1.43,0.),.062+fat,.062+fat);
+  float chest=ell(p-vec3(0.,1.32,0.),vec3(.172*kc,.19,.112*kc)+fat);
+  float waist=limb(p*vec3(1.,1.,1.35),vec3(0.,1.02,0.),vec3(0.,1.22,0.),.128*kw+fat,mix(.132*kw,.132*kc,.45)+fat);
+  float hips=ell(p-vec3(0.,.97,0.),vec3(.158*kh,.125,.108*kh)+fat);
+  float sh=limb(p,vec3(-.15*build,1.43,0.),vec3(.15*build,1.43,0.),.062+fat,.062+fat);
   return smin(smin(smin(chest,waist,.07),hips,.07),sh,.07);
 }
 /* rece: p.x jest juz odbite (abs) */
 float arm(vec3 p,float r,float len){
-  vec3 s=vec3(.2*build,1.425,0.),e=vec3(.285*build,1.14,-.005),w=vec3(.335*build,.875,.025);
+  float o=max(max(kw,kh)-1.,0.)*.13;
+  vec3 s=vec3(.2*build,1.425,0.),e=vec3(.285*build+o,1.14,-.005),w=vec3(.335*build+o,.875,.025);
   vec3 m=mix(s,e,clamp(len*2.,0.,1.));
-  float d=limb(p,s,m,.056+r,mix(.056,.04,clamp(len*2.,0.,1.))+r);
-  if(len>.5) d=smin(d,limb(p,e,mix(e,w,(len-.5)*2.),.04+r,.029+r*.9),.02);
+  float d=limb(p,s,m,.056*lim+r,mix(.056,.04,clamp(len*2.,0.,1.))*lim+r);
+  if(len>.5) d=smin(d,limb(p,e,mix(e,w,(len-.5)*2.),.04*lim+r,.029*lim+r*.9),.02);
   return d;
 }
 float leg(vec3 p,float r,float bottom){
-  vec3 h=vec3(.083*build,.94,0.),k=vec3(.1*build,.52,.008),f=vec3(.112*build,.09,-.005);
-  float d=limb(p,h,k,.082+r,.05+r);
+  vec3 h=vec3(.083*kh,.94,0.),k=vec3(.1*kh,.52,.008),f=vec3(.112*kh,.09,-.005);
+  float d=limb(p,h,k,.082*lim+r,.05*lim+r);
   float t=clamp((k.y-bottom)/(k.y-f.y),0.,1.);
-  if(t>0.) d=smin(d,limb(p,k,mix(k,f,t),.05+r,.034+r*1.15),.025);
+  if(t>0.) d=smin(d,limb(p,k,mix(k,f,t),.05*lim+r,.034*lim+r*1.15),.025);
   return d;
 }
 
@@ -59,12 +60,20 @@ vec2 scene(vec3 p){
   head=smin(head,ell(a-vec3(.079,1.665,-.002),vec3(.012,.028,.018)),.008);
   body=smin(body,head,.018);
   body=smin(body,arm(a,0.,1.),.035);
-  vec3 hd=a-vec3(.349*build,.805,.035);
+  vec3 hd=a-vec3(.349*build+max(max(kw,kh)-1.,0.)*.13,.805,.035);
   float hand=ell(hd,vec3(.024,.072,.038));
-  hand=smin(hand,limb(a,vec3(.325*build,.845,.05),vec3(.315*build,.79,.072),.014,.009),.014);
+  hand=smin(hand,limb(a,vec3(.325*build+max(max(kw,kh)-1.,0.)*.13,.845,.05),vec3(.315*build+max(max(kw,kh)-1.,0.)*.13,.79,.072),.014,.009),.014);
   body=smin(body,hand,.028);
   body=smin(body,leg(a,0.,.09),.025);
   res_=pick(res_,body,1.);
+  res_=pick(res_,ell(a-vec3(.029,1.682,.089),vec3(.011,.0065,.008)),10.);
+  res_=pick(res_,limb(a,vec3(.014,1.703,.094),vec3(.046,1.701,.085),.004,.0025),11.);
+  res_=pick(res_,limb(p,vec3(-.018,1.623,.088),vec3(.018,1.623,.088),.0045,.0045),12.);
+  if(capT==0){
+    float hr=ell(p-vec3(0.,1.70,-.006),vec3(.087,.093,.102));
+    hr=max(hr,min(1.728-p.y+(p.z-.05)*.9, p.z+.02+(1.70-p.y)));
+    res_=pick(res_,hr+.0025*sin(p.x*300.)*sin(p.z*260.),11.);
+  }
 
   /* gora: 1 koszulka 2 bluza z kapturem 3 kurtka puchowa 4 sweter/longsleeve 5 koszula 6 kamizelka */
   if(topT>0){
@@ -74,14 +83,16 @@ vec2 scene(vec3 p){
     if(topT==4){fat=.019;sl=.93;hem=.91;}
     if(topT==5){fat=.016;sl=.93;hem=.86;}
     if(topT==6){fat=.04;sl=0.;hem=.93;}
+    fat=max(fat+topE,.004);
+    hem-=topL;
     float t=torso(p,fat);
-    t=smin(t,limb(p*vec3(1.,1.,1.3),vec3(0.,hem,0.),vec3(0.,1.18,0.),.158*build+fat,.135*build+fat),.05);
+    t=smin(t,limb(p*vec3(1.,1.,1.3),vec3(0.,hem,0.),vec3(0.,1.18,0.),.158*max(kh,kw)+fat,.135*kw+fat),.05);
     if(sl>0.) t=smin(t,arm(a,fat*.85,sl),.03);
     t=max(t,hem-p.y);
     /* wyciecie na szyje */
     t=max(t,-limb(p,vec3(0.,1.47,.012),vec3(0.,1.66,.02),.056,.07));
     /* faldy materialu */
-    t+=.0028*sin(p.y*75.+sin(p.x*28.)*2.5)*smoothstep(1.24,1.02,p.y)*step(.5,float(topT!=3));
+    t+=(.0022+max(topE,0.)*.035)*sin(p.y*68.+sin(p.x*23.+p.z*17.)*2.)*sin(p.x*31.+p.z*29.+p.y*12.)*smoothstep(1.24,1.02,p.y)*step(.5,float(topT!=3));
     t+=.002*sin((p.y+a.x*.8)*90.)*smoothstep(.2,.27,a.x)*smoothstep(1.24,1.12,p.y);
     if(topT==3||topT==6) t+=.011*(1.-pow(abs(sin(p.y*33.)),.35));
     if(topT==2){
@@ -108,8 +119,10 @@ vec2 scene(vec3 p){
   /* dol: 1 spodnie 2 szorty */
   if(botT>0){
     float end=botT==2?.58:.115;
-    float b=max(torso(p,.012),p.y-1.045);
-    b=smin(b,leg(a,.021,end),.03);
+    float be=max(.021+botE,.005);
+    float b=max(torso(p,max(.012+botE*.7,.004)),p.y-1.045);
+    b=smin(b,leg(a,be,end),.03);
+    b+=max(botE,0.)*.07*sin(p.y*60.+sin(p.x*30.+p.z*20.)*2.)*smoothstep(.55,.2,p.y);
     b=max(b,end-p.y);
     b+=.0022*sin(p.y*95.+p.x*40.)*(smoothstep(.3,.14,p.y)+smoothstep(.1,0.,abs(p.y-.52)));
     float id=3.;
@@ -119,7 +132,7 @@ vec2 scene(vec3 p){
 
   /* buty */
   if(shoeT>0){
-    vec3 s=a-vec3(.115*build,0.,.035);
+    vec3 s=a-vec3(.115*kh,0.,.035);
     float up=ell(s-vec3(0.,.062,.012),vec3(.06,.058,.132));
     up=smin(up,limb(s,vec3(0.,.06,-.045),vec3(0.,.128,-.042),.056,.046),.03);
     float sole=box(s-vec3(0.,.022,.018),vec3(.038,.004,.112),.022);
@@ -128,7 +141,7 @@ vec2 scene(vec3 p){
     res_=pick(res_,sole,6.);
     res_=pick(res_,lace,6.);
   } else {
-    res_=pick(res_,ell(a-vec3(.115*build,.045,.04),vec3(.048,.045,.115)),1.);
+    res_=pick(res_,ell(a-vec3(.115*kh,.045,.04),vec3(.048,.045,.115)),1.);
   }
 
   /* czapka */
@@ -174,10 +187,13 @@ void main(){
     float dif=clamp(dot(n,key),0.,1.), sh=shadow(p+n*.004,key), occ=ao(p,n);
     float fill=clamp(dot(n,normalize(r*.8-f*.4)),0.,1.), back=clamp(dot(n,rim),0.,1.);
     float amb=.5+.5*n.y;
-    vec3 alb=vec3(.62,.55,.5); float gloss=28., spec=.22, weave=0.;
-    if(id>1.5){weave=1.;gloss=8.;spec=.05;}
-    if(id==2.){alb=topC; if(topT==3||topT==6){gloss=20.;spec=.3;weave=.3;}}
-    else if(id==3.) alb=botC;
+    vec3 alb=skinC; float gloss=18., spec=.1, weave=.12;
+    if(id>1.5&&id<9.5){weave=1.;gloss=8.;spec=.05;}
+    if(id==10.){alb=vec3(.12,.08,.06);gloss=80.;spec=.7;weave=0.;}
+    else if(id==11.){alb=hairC;gloss=14.;spec=.12;weave=1.6;}
+    else if(id==12.){alb=skinC*vec3(.85,.6,.6);}
+    else if(id==2.){alb=topC; if(topT==3||topT==6){gloss=20.;spec=.3;weave=.3;}}
+    else if(id==3.){alb=botC; alb*=1.+.09*sin((p.x+p.y+p.z)*900.)+.12*(hash(floor(p*vec3(260.,60.,260.)))-.5);}
     else if(id==4.){alb=shoeC;gloss=30.;spec=.25;weave=.2;}
     else if(id==5.) alb=capC;
     else if(id==6.){alb=vec3(.82,.81,.78);weave=.2;}
@@ -225,7 +241,7 @@ function setup() {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(prog, 'p');
   gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  for (const n of ['res', 'yaw', 'tall', 'build', 'topT', 'botT', 'shoeT', 'capT', 'topC', 'botC', 'shoeC', 'capC']) U[n] = gl.getUniformLocation(prog, n);
+  for (const n of ['res', 'yaw', 'tall', 'build', 'kc', 'kw', 'kh', 'lim', 'topE', 'botE', 'topL', 'skinC', 'hairC', 'topT', 'botT', 'shoeT', 'capT', 'topC', 'botC', 'shoeC', 'capC']) U[n] = gl.getUniformLocation(prog, n);
   return true;
 }
 
@@ -243,7 +259,18 @@ function draw() {
     gl.uniform2f(U.res, w, h);
     gl.uniform1f(U.yaw, yaw);
     gl.uniform1f(U.tall, Number($('tryHeight').value) / 178);
-    gl.uniform1f(U.build, Number($('tryBuild').value) / 100);
+    const b = body();
+    const kc = b.chest / 96, kw = b.waist / 80, kh = b.hips / 96;
+    gl.uniform1f(U.kc, kc); gl.uniform1f(U.kw, kw); gl.uniform1f(U.kh, kh);
+    gl.uniform1f(U.build, Math.sqrt(kc));
+    gl.uniform1f(U.lim, Math.pow((kc + kw + kh) / 3, .8));
+    const te = chosen_size('top') - b.chest, be = chosen_size('bot') - b.waist;
+    const m = v => Math.max(-.016, Math.min(.04, v * .0016));
+    gl.uniform1f(U.topE, m(te)); gl.uniform1f(U.botE, m(be));
+    gl.uniform1f(U.topL, (SIZES.indexOf($('tryTopS').value) - 1) * .014);
+    gl.uniform3fv(U.skinC, rgb($('trySkin').value));
+    gl.uniform3fv(U.hairC, rgb($('tryHair').value));
+    showFit(b);
     for (const s of ['top', 'bot', 'shoe', 'cap']) {
       gl.uniform1i(U[s + 'T'], state[s]);
       gl.uniform3fv(U[s + 'C'], rgb(state.col[s]));
@@ -251,6 +278,25 @@ function draw() {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     status.textContent = 'GOTOWE';
   });
+}
+
+/* ---- wymiary i dopasowanie ---- */
+const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
+/* orientacyjnie: dla jakiego obwodu ciala (cm) jest rozmiar; kazda marka ma wlasna tabele */
+const CHART = {top: [92, 100, 108, 116, 124], bot: [76, 84, 92, 100, 108]};
+const FIELDS = ['tryHeight', 'tryChest', 'tryWaist', 'tryHips', 'tryTopS', 'tryBotS', 'trySkin', 'tryHair'];
+const chosen_size = slot => CHART[slot][SIZES.indexOf($(slot === 'top' ? 'tryTopS' : 'tryBotS').value)];
+function body() {
+  const n = (id, min, max, def) => { const v = Number($(id).value); return v ? Math.max(min, Math.min(max, v)) : def; };
+  return {chest: n('tryChest', 76, 140, 98), waist: n('tryWaist', 60, 135, 82), hips: n('tryHips', 76, 140, 96)};
+}
+function verdict(d) { return d < -6 ? 'za ciasne' : d < -2 ? 'obcisłe' : d <= 6 ? 'dopasowane' : d <= 14 ? 'luźne' : 'mocno oversize'; }
+function showFit(b) {
+  const line = (slot, label, value) => {
+    const best = SIZES[CHART[slot].findIndex(c => c >= value - 2)] || 'XXL';
+    return `${label} ${$(slot === 'top' ? 'tryTopS' : 'tryBotS').value}: <b>${verdict(chosen_size(slot) - value)}</b> (sugerowany ${best})`;
+  };
+  $('tryFit').innerHTML = line('top', 'Góra', b.chest) + '<br>' + line('bot', 'Dół', b.waist);
 }
 
 /* ---- produkty ---- */
@@ -330,11 +376,17 @@ function init() {
     $(SLOTS[slot]).addEventListener('change', () => choose(slot));
     $(SLOTS[slot] + 'C').addEventListener('input', e => { state.col[slot] = e.target.value; draw(); });
   }
-  const labels = () => { $('heightOut').textContent = $('tryHeight').value + ' cm'; draw(); };
-  $('tryHeight').addEventListener('input', labels);
-  $('tryBuild').addEventListener('input', draw);
+  /* wymiary zostaja tylko w tej przegladarce */
+  try { const saved = JSON.parse(localStorage.getItem('gl_body') || '{}'); FIELDS.forEach(f => { if (saved[f]) $(f).value = saved[f]; }); } catch (e) {}
+  const changed = () => {
+    $('heightOut').textContent = $('tryHeight').value + ' cm';
+    try { localStorage.setItem('gl_body', JSON.stringify(Object.fromEntries(FIELDS.map(f => [f, $(f).value])))); } catch (e) {}
+    draw();
+  };
+  FIELDS.forEach(f => $(f).addEventListener('input', changed));
+  $('heightOut').textContent = $('tryHeight').value + ' cm';
   $('tryRotate').addEventListener('click', () => { yaw += Math.PI / 2; draw(); });
-  $('tryReset').addEventListener('click', () => { yaw = .35; $('tryHeight').value = 178; $('tryBuild').value = 100; labels(); });
+  $('tryReset').addEventListener('click', () => { yaw = .35; draw(); });
   canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointermove', e => { if (!dragging) return; yaw -= (e.clientX - lastX) * .012; lastX = e.clientX; draw(); });
   for (const ev of ['pointerup', 'pointercancel']) canvas.addEventListener(ev, () => { dragging = false; draw(); });
