@@ -14,7 +14,7 @@ HEADERS = {
     "Accept": "text/html,application/xhtml+xml,application/ld+json;q=0.9,*/*;q=0.8",
     "Accept-Language": "pl-PL,pl;q=0.9,en;q=0.8",
 }
-TIMEOUT = (10, 25)
+TIMEOUT = (8, 12)
 MIN_PRICE = 1.0
 MAX_PRICE = 10000.0
 ALERT_DROP = 0.10
@@ -53,6 +53,7 @@ class PageData(HTMLParser):
         self._script = False
         self._script_type = ""
         self._script_data = []
+        self.text_parts = []
 
     def handle_starttag(self, tag, attrs):
         a = {k.lower(): v for k, v in attrs if k}
@@ -72,6 +73,10 @@ class PageData(HTMLParser):
     def handle_data(self, data):
         if self._script:
             self._script_data.append(data)
+        else:
+            clean = data.strip()
+            if clean:
+                self.text_parts.append(clean)
 
     def handle_endtag(self, tag):
         if tag.lower() == "script" and self._script:
@@ -150,6 +155,21 @@ def extract_price(page):
             value = number(raw)
             if value is not None:
                 candidates.append((value, "microdata price + PLN"))
+
+    # Fallback dla sklepów, które pokazują cenę jako zwykły tekst strony,
+    # bez JSON-LD i metadanych. Akceptujemy tylko jedną unikalną kwotę z PLN/zł.
+    if not candidates:
+        visible_text = " ".join(parser.text_parts)
+        amount = r"(?:\d{1,3}(?:[ .\u00a0\u202f]\d{3})+|\d+)(?:[,.]\d{2})?"
+        pattern = rf"(?<!\w)({amount})\s*(?:zł|PLN)(?!\w)|(?:zł|PLN)\s*({amount})(?!\w)"
+        visible_prices = set()
+        for match in re.finditer(pattern, visible_text, flags=re.IGNORECASE):
+            raw = match.group(1) or match.group(2)
+            value = number(raw)
+            if value is not None:
+                visible_prices.add(round(value, 2))
+        if len(visible_prices) == 1:
+            candidates.append((visible_prices.pop(), "widoczny tekst strony + PLN"))
 
     if not candidates:
         return None, "strona nie udostępnia obsługiwanej, jednoznacznej ceny PLN", None
