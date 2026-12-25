@@ -247,5 +247,19 @@
         "price": 619.99
       }
     ]
+  },
+  {
+    "name": "Nike Air Max 90 PRM IQ0225-003 Szary",
+    "category": "Buty",
+    "brand": "Nike",
+    "image": "https://sklep.sizeer.com/api/images/offer-74559/seo/gallery/thumbnails/images/58/5847238/m12f2128c8e78ae989c56fa12b9b5041a_540944_z_1.jpg",
+    "offers": [
+      {
+        "shop": "Sizeer",
+        "url": "https://sklep.sizeer.com/nike-air-max-90-prm-meskie-sneakersy-szary-iq0225-003",
+        "aff": "",
+        "price": 649.99
+      }
+    ]
   }
 ]
