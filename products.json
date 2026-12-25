@@ -15,7 +15,8 @@
       }
     ],
     "lowest_checked_price": 228.99,
-    "offers_checked_at": "2026-12-25T19:53:14+00:00"
+    "offers_checked_at": "2026-12-25T19:53:14+00:00",
+    "category": "Buty"
   },
   {
     "name": "Sneakersy adidas Campus 00s J HQ6507 Szary",
@@ -33,7 +34,8 @@
       }
     ],
     "lowest_checked_price": 239.99,
-    "offers_checked_at": "2026-12-25T19:53:14+00:00"
+    "offers_checked_at": "2026-12-25T19:53:14+00:00",
+    "category": "Buty"
   },
   {
     "name": "Sneakersy adidas Gazelle Indoor JR2431 Brązowy",
@@ -51,7 +53,8 @@
       }
     ],
     "lowest_checked_price": 453.99,
-    "offers_checked_at": "2026-12-25T19:53:14+00:00"
+    "offers_checked_at": "2026-12-25T19:53:14+00:00",
+    "category": "Buty"
   },
   {
     "name": "Sneakersy adidas Sl 72 Og W JH7394 Kremowy",
@@ -69,7 +72,8 @@
       }
     ],
     "lowest_checked_price": 296.99,
-    "offers_checked_at": "2026-12-25T19:53:14+00:00"
+    "offers_checked_at": "2026-12-25T19:53:14+00:00",
+    "category": "Buty"
   },
   {
     "name": "Sneakersy Nike Dunk Low HJ7673 100 Beżowy",
@@ -87,7 +91,8 @@
       }
     ],
     "lowest_checked_price": 369.99,
-    "offers_checked_at": "2026-12-25T19:53:14+00:00"
+    "offers_checked_at": "2026-12-25T19:53:14+00:00",
+    "category": "Buty"
   },
   {
     "name": "Sneakersy Nike Air Force 1 '07 Prm CI9349 200 Beżowy",
@@ -105,7 +110,8 @@
       }
     ],
     "lowest_checked_price": 408.99,
-    "offers_checked_at": "2026-12-25T19:53:14+00:00"
+    "offers_checked_at": "2026-12-25T19:53:14+00:00",
+    "category": "Buty"
   },
   {
     "name": "Sneakersy New Balance MR530EWB Biały",
@@ -123,7 +129,8 @@
       }
     ],
     "lowest_checked_price": 363.99,
-    "offers_checked_at": "2026-12-25T19:53:14+00:00"
+    "offers_checked_at": "2026-12-25T19:53:14+00:00",
+    "category": "Buty"
   },
   {
     "name": "Sneakersy adidas Campus 00s J JI4395 Czarny",
@@ -141,7 +148,8 @@
       }
     ],
     "lowest_checked_price": 310.99,
-    "offers_checked_at": "2026-12-25T19:53:14+00:00"
+    "offers_checked_at": "2026-12-25T19:53:14+00:00",
+    "category": "Buty"
   },
   {
     "name": "JORDAN KURTKA ZIMOWA M J BROOKLYN PUFFER B (95F014-023) czarny",
@@ -1219,24 +1227,6 @@
       {
         "shop": "JD Sports",
         "url": "https://jdsports.pl/damskie/ubrania/bluzy/nike-bluza-z-kapturem-studio-fleece-oversize-bezowy-im8502-236",
-        "aff": "",
-        "price": null,
-        "price_status": "not_found",
-        "last_attempt_at": "2026-12-25T21:24:52+00:00",
-        "last_error": "przekroczono limit czasu odpowiedzi"
-      }
-    ]
-  },
-  {
-    "name": "Nike bluza Studio Fleece Oversize IM8502-658 bordowa",
-    "category": "Bluzy",
-    "brand": "Nike",
-    "gender": "Damskie",
-    "image": "",
-    "offers": [
-      {
-        "shop": "JD Sports",
-        "url": "https://jdsports.pl/damskie/ubrania/bluzy/nike-bluza-z-kapturem-studio-fleece-oversize-bordowy-im8502-658",
         "aff": "",
         "price": null,
         "price_status": "not_found",
