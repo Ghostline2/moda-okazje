@@ -779,7 +779,7 @@
         "url": "https://www.footlocker.pl/en/product/~/319222926480.html",
         "price_status": "ok",
         "last_attempt_at": "2026-12-25T21:24:52+00:00",
-        "price": 29.0,
+        "price": 29,
         "last_checked": "2026-12-25T21:24:52+00:00",
         "price_source": "JSON-LD Offer"
       }
@@ -813,7 +813,7 @@
         "url": "https://www.footlocker.pl/en/product/~/319643519401.html",
         "price_status": "ok",
         "last_attempt_at": "2026-12-25T21:24:52+00:00",
-        "price": 144.0,
+        "price": 144,
         "last_checked": "2026-12-25T21:24:52+00:00",
         "price_source": "JSON-LD Offer"
       }
@@ -831,7 +831,7 @@
         "url": "https://www.footlocker.pl/en/product/~/319222177110.html",
         "price_status": "ok",
         "last_attempt_at": "2026-12-25T21:24:52+00:00",
-        "price": 109.0,
+        "price": 109,
         "last_checked": "2026-12-25T21:24:52+00:00",
         "price_source": "JSON-LD Offer"
       }
@@ -849,7 +849,7 @@
         "url": "https://www.footlocker.pl/en/product/~/319251146010.html",
         "price_status": "ok",
         "last_attempt_at": "2026-12-25T21:24:52+00:00",
-        "price": 69.0,
+        "price": 69,
         "last_checked": "2026-12-25T21:24:52+00:00",
         "price_source": "JSON-LD Offer"
       }
@@ -1048,10 +1048,10 @@
         "url": "https://www.footlocker.pl/en/product/~/314218484104.html",
         "price_status": "ok",
         "last_attempt_at": "2026-12-25T21:24:52+00:00",
-        "price": 400.0,
+        "price": 400,
         "last_checked": "2026-12-25T21:24:52+00:00",
         "price_source": "JSON-LD Offer",
-        "regular_price": 799.0
+        "regular_price": 799
       }
     ]
   },
@@ -1067,10 +1067,10 @@
         "url": "https://www.footlocker.pl/en/product/~/314218837004.html",
         "price_status": "ok",
         "last_attempt_at": "2026-12-25T21:24:52+00:00",
-        "price": 270.0,
+        "price": 270,
         "last_checked": "2026-12-25T21:24:52+00:00",
         "price_source": "JSON-LD Offer",
-        "regular_price": 549.0
+        "regular_price": 549
       }
     ]
   },
@@ -1102,7 +1102,7 @@
         "url": "https://www.footlocker.pl/en/product/~/314219260404.html",
         "price_status": "ok",
         "last_attempt_at": "2026-12-25T21:24:52+00:00",
-        "price": 269.0,
+        "price": 269,
         "last_checked": "2026-12-25T21:24:52+00:00",
         "price_source": "JSON-LD Offer"
       }
@@ -1152,10 +1152,10 @@
         "url": "https://www.footlocker.pl/en/product/~/314109848904.html",
         "price_status": "ok",
         "last_attempt_at": "2026-12-25T21:24:52+00:00",
-        "price": 270.0,
+        "price": 270,
         "last_checked": "2026-12-25T21:24:52+00:00",
         "price_source": "JSON-LD Offer",
-        "regular_price": 619.0
+        "regular_price": 619
       }
     ]
   },
@@ -7979,6 +7979,134 @@
       {
         "shop": "JD Sports",
         "url": "https://jdsports.pl/damskie/ubrania/spodnie/unlike-humans-spodnie-thea-brazowy-ulhtw10923358",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Unlike Humans spodnie Pine ULHTW10937007 czarne",
+    "category": "Spodnie",
+    "brand": "Unlike Humans",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_814965_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/spodnie/unlike-humans-spodnie-pine-czarny-ulhtw10937007",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 07 JA7387-001 czarne",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_816827_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/sneakersy/nike-air-force-1-07-czarny-ja7387-001",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 07 IX0155-200 brązowe",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_IX0155-200_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/sneakersy/nike-air-force-1-07-brazowy-ix0155-200",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas spodnie Wide Leg Denim KX3664 czarne",
+    "category": "Spodnie",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_KX3664_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/jeansy/adidas-spodnie-wide-leg-denim-czarny-kx3664",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas kurtka Firebird Denim KX3659 czarna",
+    "category": "Kurtki",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_KX3659_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/kurtki-wiosenne/adidas-kurtka-firebird-denim-czarny-kx3659",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas sweter Cheetah Crew NE LI8311 szary",
+    "category": "Swetry",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_LI8311_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/swetry/adidas-sweter-cheetah-crew-ne-szary-li8311",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas spodnie Barrel Zebra LI8332 szare",
+    "category": "Spodnie",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_LI8332_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/jeansy/adidas-spodnie-barrel-zebra-szary-li8332",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas sweter Cheetah Crew NE LI8310 brązowy",
+    "category": "Swetry",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_LI8310_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/swetry/adidas-sweter-cheetah-crew-ne-brazowy-li8310",
         "aff": "",
         "price": null,
         "price_status": "pending"
