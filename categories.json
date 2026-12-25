@@ -9,6 +9,10 @@
   "Bluzy": {
     "image": "cat-bluzy.svg"
   },
+  "BLUZKA": {
+    "label": "Bluzka",
+    "image": "cat-bluzka.svg"
+  },
   "Kurtki": {
     "image": "cat-kurtki.svg"
   },
