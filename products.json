@@ -5862,5 +5862,773 @@
         "price_status": "pending"
       }
     ]
+  },
+  {
+    "name": "Nike Air Force 1 '07 LV8 IW7885-200 brązowe",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_817674_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-lv8-brazowy-iw7885-200",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan Air 1 Mid SE JA7372-133 beżowe",
+    "category": "Buty",
+    "brand": "Jordan",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_817303_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/air-jordan-1-mid-se-bezowy-ja7372-133",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "The North Face T-shirt Table NF0A8JH91M31 zielony",
+    "category": "Koszulki",
+    "brand": "The North Face",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_802514_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/t-shirty/the-north-face-t-shirt-table-zielony-nf0a8jh91m31",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 07 PRM AS JF5504-076 białe",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_817691_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-prm-as-bialy-jf5504-076",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "The North Face T-shirt Table NF0A8JH9VJY1 granatowy",
+    "category": "Koszulki",
+    "brand": "The North Face",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_NF0A8JH9VJY1M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/t-shirty/the-north-face-t-shirt-table-granatowy-nf0a8jh9vjy1",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan T-shirt M J BRK NC Logo GFX SS CRW IO0123-045 czarny",
+    "category": "Koszulki",
+    "brand": "Jordan",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_IO0123045M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/t-shirty/jordan-t-shirt-m-j-brk-nc-logo-gfx-ss-crw-czarny-io0123-045",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "McKenzie kurtka zimowa Toba BUBL MCKTM16881187 khaki",
+    "category": "Kurtki",
+    "brand": "McKenzie",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_MCKTM16881187M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/kurtki/mckenzie-kurtka-zimowa-toba-bubl-olv-ign-khaki-mcktm16881187",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Hoodrich bluza z kapturem Magma HR02260372 szara",
+    "category": "Bluzy",
+    "brand": "Hoodrich",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_798328_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/hoodrich-bluza-z-kapturem-magma-szary-hr02260372",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike spodnie M NK Tech Mix Jogger IH4303-064 szare",
+    "category": "Spodnie",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_IH4303064M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/spodnie/nike-spodnie-m-nk-tch-mix-jggr-multicolor-ih4303-064",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas spodnie Firebird DNM PT LD0920 czarne",
+    "category": "Spodnie",
+    "brand": "adidas",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_813361_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/jeansy/adidas-spodnie-firebird-dnm-pt-czarny-ld0920",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "New Era spodnie STRGHT JGGER CMFRT NEYYAN BLU 14884621 granatowe",
+    "category": "Spodnie",
+    "brand": "New Era",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_14884621M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/spodnie/new-era-spodnie-strght-jgger-cmfrt-neyyan-blu-granatowy-14884621",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Timberland Euro Hiker Mid Lace Boot TB0A2PUSELD1 niebieskie",
+    "category": "Buty",
+    "brand": "Timberland",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_TB0A2PUSELD1M_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/buty-zimowe/timberland-euro-hiker-mid-lace-boot-niebieski-tb0a2puseld1",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas spodnie Lo Cuffed PT LG1202 czarne",
+    "category": "Spodnie",
+    "brand": "adidas",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_LD4007M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/spodnie/adidas-spodnie-lo-cuffed-pt-czarny-lg1202",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike bluza z kapturem Club BB FN3859-014 czarna",
+    "category": "Bluzy",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_801008_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/nike-bluza-z-kapturem-club-bb-czarny-fn3859-014",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas bluza Lo GFX Crew LG1205 czarna",
+    "category": "Bluzy",
+    "brand": "adidas",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_813897_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/adidas-bluza-lo-gfx-crew-czarny-lg1205",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas bluza rozpinana Firebird DNM TT LD0656 niebieska",
+    "category": "Bluzy",
+    "brand": "adidas",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_LD0656M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/adidas-bluza-rozpinana-firebird-dnm-tt-niebieski-ld0656",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "EA7 Emporio Armani Vintage 2.0 AF266607X000943MC513 czarne",
+    "category": "Buty",
+    "brand": "EA7 Emporio Armani",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_AF266607X000943MC513M_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/ea7-emporio-armani-vintage-2-0-czarny-af266607x000943mc513",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas spodnie Denim Barrel PT LD0536 niebieskie",
+    "category": "Spodnie",
+    "brand": "adidas",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_LD0536M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/jeansy/adidas-spodnie-denim-barrel-pt-niebieski-ld0536",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Superstar II KK4723 białe",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_KK4723MM_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/adidas-superstar-ii-bialy-kk4723",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 07 LV8 IB6842-002 czarne",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_779675_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-lv8-czarny-ib6842-002",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Hoodrich bluza z kapturem Magma HR02260370 czarna",
+    "category": "Bluzy",
+    "brand": "Hoodrich",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_798326_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/hoodrich-bluza-z-kapturem-magma-czarny-hr02260370",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan kurtka zimowa M J BRK Puffer IM8957-378 zielona",
+    "category": "Kurtki",
+    "brand": "Jordan",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_IM8957378M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/kurtki/jordan-kurtka-zimowa-m-j-brk-puffer-zielony-im8957-378",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Supply & Demand bluza z kapturem Nuclear SUPTM18769054 szara",
+    "category": "Bluzy",
+    "brand": "Supply & Demand",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_SUPTM18769054M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/supply-demand-bluza-z-kapturem-nuclear-szary-suptm18769054",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike spodnie M NK Club SW Knit II1190-491 niebieskie",
+    "category": "Spodnie",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_II1190491M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/spodnie/nike-spodnie-m-nk-club-sw-knit-niebieski-ii1190-491",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas SL 72 RS KJ1670 białe",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_KJ1670MM_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/adidas-sl-72-rs-bialy-kj1670",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Asics Gel 1130 1201A906-001 czarne",
+    "category": "Buty",
+    "brand": "Asics",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_708933_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/asics-gel-1130-czarny-1201a906-001",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike spodnie M NSW SF BB OH IV5627-237 brązowe",
+    "category": "Spodnie",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_809787_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/spodnie/nike-spodnie-m-nsw-sf-bb-oh-brazowy-iv5627-237",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan Air 1 Mid DQ8426-009 czarne",
+    "category": "Buty",
+    "brand": "Jordan",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_DQ8426009M_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/air-jordan-1-mid-czarny-dq8426-009",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "UGG Heritage Utility Sneaker 1170910 czarne",
+    "category": "Buty",
+    "brand": "UGG",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_1170910BBLCM_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/buty-casual/ugg-heritage-utility-sneaker-czarny-1170910-bblc",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas SL 72 RS KJ1669 czarne",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_KJ1669MM_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/adidas-sl-72-rs-czarny-kj1669",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan T-shirt M J BRK E JD GFX 85 SS CRW IW6376-100 biały",
+    "category": "Koszulki",
+    "brand": "Jordan",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_IW6376100M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/t-shirty/jordan-t-shirt-m-j-brk-e-jd-gfx-85-ss-crw-bialy-iw6376-100",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike P-6000 IV6029-030 beżowe",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_800051_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-p-6000-bezowy-iv6029-030",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike P-6000 IR1477-010 czarne",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_791027_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-p-6000-czarny-ir1477-010",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan bluza rozpinana z kapturem M J BRK ST IU0243-054 szara",
+    "category": "Bluzy",
+    "brand": "Jordan",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_IU0243054M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/jordan-bluza-rozpinana-z-kapturem-m-j-brk-st-szary-iu0243-054",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike P-6000 IX0353-100 białe",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_IX0353100M_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-p-6000-bialy-ix0353-100",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Unlike Humans spodnie Ridge BLK-BLK ULHTM10421007 czarne",
+    "category": "Spodnie",
+    "brand": "Unlike Humans",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_ULHTM10421007M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/spodnie/unlike-humans-spodnie-ridge-blk-blk-czarny-ulhtm10421007",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "UGG Heritage Utility Sneaker 1170910 brązowe",
+    "category": "Buty",
+    "brand": "UGG",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_1170910DCPM_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/buty-casual/ugg-heritage-utility-sneaker-brazowy-1170910-dcp",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan bluza M J BRK ST Crew BB IU0255-054 szara",
+    "category": "Bluzy",
+    "brand": "Jordan",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_800443_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/jordan-bluza-m-j-brk-st-crew-bb-szary-iu0255-054",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Adistar XLG 2.0 KZ9155 czarne",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_KZ9155MM_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/adidas-adistar-xlg-2-0-czarny-kz9155",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike polar M NK Club FLC WNTR Full Zip Jacket IX7021-010 czarna",
+    "category": "Bluzy",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_809911_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/nike-polar-m-nk-club-flc-wntr-full-zp-jkt-czarny-ix7021-010",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Timberland Field Trekker Mid Lace Sneaker TB0A6DPSEXS1 zielone",
+    "category": "Buty",
+    "brand": "Timberland",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_TB0A6DPSEXS1M_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/buty-zimowe/timberland-field-trekker-mid-lace-sneaker-zielony-tb0a6dpsexs1",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Hoodrich spodnie Magma HR02260371 czarne",
+    "category": "Spodnie",
+    "brand": "Hoodrich",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_798327_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/spodnie/hoodrich-spodnie-magma-czarny-hr02260371",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "The North Face T-shirt Mountain Sketch NF0A8GUZFN41 biały",
+    "category": "Koszulki",
+    "brand": "The North Face",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_NF0A8GUZFN41M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/t-shirty/the-north-face-t-shirt-mountain-sketch-bialy-nf0a8guzfn41",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas T-shirt 3S KE3537 biały",
+    "category": "Koszulki",
+    "brand": "adidas",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_KE3537M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/t-shirty/adidas-t-shirt-3s-bialy-ke3537",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "McKenzie T-shirt ESS MCKTM16684007 czarny",
+    "category": "Koszulki",
+    "brand": "McKenzie",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_749973_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/t-shirty/mckenzie-t-shirt-ess-czarny-mcktm16684007",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas T-shirt Rugby Shirt KY0043 szary",
+    "category": "Koszulki",
+    "brand": "adidas",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_803676_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/t-shirty/adidas-t-shirt-rugby-shirt-szary-ky0043",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike bluza z kapturem M NRG Nocta HM5762-610 bordowa",
+    "category": "Bluzy",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_HM5762610M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/nike-bluza-z-kapturem-m-nrg-nocta-bordowy-hm5762-610",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Reebok spodnie Withers RK25099MGM100004 szare",
+    "category": "Spodnie",
+    "brand": "Reebok",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_RK25099MGM100004M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/spodnie/reebok-spodnie-withers-szary-rk25099mgm100004",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
   }
 ]
