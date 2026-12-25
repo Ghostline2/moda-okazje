@@ -221,7 +221,7 @@ def main():
 
             page, status = fetch(url)
             # Jeśli nazwa zawiera kod producenta, strona musi zawierać ten sam kod.
-            code_match = re.search(r"\\b[A-Z0-9]{2,}-[A-Z0-9-]{2,}\\b", product.get("name", "").upper())
+            code_match = re.search(r"\b[A-Z0-9]{2,}-[A-Z0-9-]{2,}\b", product.get("name", "").upper())
             code_ok = not code_match or (page is not None and code_match.group(0) in page.upper())
             price, source = extract_price(page) if page and code_ok else (None, None)
             if page and not code_ok:
