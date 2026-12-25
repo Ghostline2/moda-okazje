@@ -1734,5 +1734,693 @@
         "price_status": "pending"
       }
     ]
+  },
+  {
+    "name": "Nike spodnie Tech Fleece Jogger HV0959-010 czarne",
+    "category": "Spodnie",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_720252_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/spodnie/nike-spodnie-tech-fleece-jogger-czarny-hv0959-010",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "The North Face czapka TNF Logo Box Cuffed BNE NF0A8CHEJK31 czarna",
+    "category": "Czapki",
+    "brand": "The North Face",
+    "gender": "Unisex",
+    "image": "https://i1.adis.ws/i/jpl/jd_072590_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/akcesoria/czapki-zimowe/the-north-face-czapka-tnf-logo-box-cuffed-bne-czarny-nf0a8chejk31",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan bluza z kapturem M BRK ST BB IU0249-010 czarna",
+    "category": "Bluzy",
+    "brand": "Jordan",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_800420_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/jordan-bluza-z-kapturem-m-brk-st-bb-czarny-iu0249-010",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 07 LE CW2288-111 białe",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_030664_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-le-bialy-cw2288-111",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Timberland Premium 6 Inch Boot TB1100617131 żółte",
+    "category": "Buty",
+    "brand": "Timberland",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_002282_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/buty-zimowe/timberland-premium-6-inch-boot-zolty-tb1100617131",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike bluza rozpinana Tech Fleece HV0949-010 czarna",
+    "category": "Bluzy",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_720251_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/nike-bluza-rozpinana-z-kapturem-tech-fleece-czarny-hv0949-010",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan spodnie M BRK ST FLC CUFF BB IM8906-010 czarne",
+    "category": "Spodnie",
+    "brand": "Jordan",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_800421_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/spodnie/jordan-spodnie-m-brk-st-flc-cuff-bb-czarny-im8906-010",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "The North Face kurtka Nuptse NF0A3C8DGOE1 czarna",
+    "category": "Kurtki",
+    "brand": "The North Face",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_756395_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/kurtki/the-north-face-kurtka-puchowa-nuptse-czarny-nf0a3c8dgoe1",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 07 LV8 IV6028-100 białe",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_800310_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-lv8-bialy-iv6028-100",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Timberland Premium 6 Inch Boot TB1100730011 czarne",
+    "category": "Buty",
+    "brand": "Timberland",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_TB0100730011M_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/buty-zimowe/timberland-premium-6-inch-boot-czarny-tb1100730011",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Lunar Air Force 1 Duckboot 805899-003 czarne",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_202739_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-lunar-air-force-1-duckboot-czarny-805899-003",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 Mid 07 GTX Vibram IO1875-100 białe",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_IO1875100M_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-mid-07-gtx-vibram-bialy-io1875-100",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "The North Face Glenclyffe NF0A8DAPW9O1 czarne",
+    "category": "Buty",
+    "brand": "The North Face",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_NF0A8DAPW9O1MM_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/buty-outdoor/the-north-face-glenclyffe-czarny-nf0a8dapw9o1",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Timberland Greenstride Motion 6 Mid TB0A6CW1AJR1 czarne",
+    "category": "Buty",
+    "brand": "Timberland",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_TB0A6CW1AJR1M_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/buty-zimowe/timberland-greenstride-motion-6-mid-lace-sneaker-czarny-tb0a6cw1ajr1",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 07 LV8 IZ8624-012 czarne",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_809415_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-lv8-czarny-iz8624-012",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 07 IV5732-001 khaki",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_IV5732001M_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-khaki-iv5732-001",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Shox TL AV3595-002 czarne",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_132801_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-shox-tl-czarny-av3595-002",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Max 95 OG HM8755-001 czarne",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_799930_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-max-95-og-czarny-hm8755-001",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 07 LE CW2288-001 czarne",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_047951_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-le-czarny-cw2288-001",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 07 LV8 IM5751-001 czarne",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_799930_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-lv8-czarny-im5751-001",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan bluza rozpinana z kapturem M BRK ST IU0243-010 czarna",
+    "category": "Bluzy",
+    "brand": "Jordan",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_IU0243010M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/jordan-bluza-rozpinana-z-kapturem-m-brk-st-czarny-iu0243-010",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Salomon XT-6 GTX L47450600-8 czarne",
+    "category": "Buty",
+    "brand": "Salomon",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_L47450600MM_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/buty-outdoor/salomon-xt-6-gtx-czarny-l47450600-8",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Max 90 HF3835-100 białe",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_700563_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-max-90-bialy-hf3835-100",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "UGG M Lowmel 1170750-CHE brązowe",
+    "category": "Buty",
+    "brand": "UGG",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_1170750CHEM_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/buty-zimowe/ugg-m-lowmel-brazowy-1170750-che",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 07 FJ4146-005 beżowe",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_FJ4146005M_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-bezowy-fj4146-005",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Max 90 IM5989-236 beżowe",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_809258_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-max-90-bezowy-im5989-236",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 Mid 07 CW2289-111 białe",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_030666_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-mid-07-bialy-cw2289-111",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "McKenzie komplet Rocco CRW ST MCKTM17282007 czarny",
+    "category": "Komplety",
+    "brand": "McKenzie",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_803762_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/komplety-dresowe/mckenzie-komplet-rocco-crw-st-czarny-mcktm17282007",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan spodnie M J BRK ST FLC CUFF BB IM8906-054 szare",
+    "category": "Spodnie",
+    "brand": "Jordan",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_800445_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/spodnie/jordan-spodnie-m-j-brk-st-flc-cuff-bb-szary-im8906-054",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Shox TL IF6202-002 czarne",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_762649_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-shox-tl-czarny-if6202-002",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Salomon XT-6 L41086600 czarne",
+    "category": "Buty",
+    "brand": "Salomon",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_L41086600MM_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/buty-outdoor/salomon-xt-6-czarny-l41086600-8",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 07 FJ4146-303 zielone",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_FJ4146303M_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-zielony-fj4146-303",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 07 LV8 IV6027-100 białe",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_IV6027100M_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-lv8-bialy-iv6027-100",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike bluza z kapturem M NL Solo Swoosh BB PO KN IZ3212-060",
+    "category": "Bluzy",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_IZ3212060M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/nike-bluza-z-kapturem-m-nl-solo-swsh-bb-po-kn-czarny-iz3212-060",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan Winterized 6 Rings FV3826-001 czarne",
+    "category": "Buty",
+    "brand": "Jordan",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_681245_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/jordan-winterized-6-rings-czarny-fv3826-001",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike T-shirt Sportswear Club FD1184-103 biały",
+    "category": "Koszulki",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_809415_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/t-shirty/nike-t-shirt-sportswear-club-bialy-fd1184-103",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 07 Low LV8 Tech IV3415-002 szare",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_810032_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-low-lv8-tech-szary-iv3415-002",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas spodnie Firebird KS6924 granatowe",
+    "category": "Spodnie",
+    "brand": "adidas",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_796367_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/jeansy/adidas-spodnie-firebird-granatowy-ks6924",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 07 Tech ESS IV3416-005 czarne",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_809428_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-tech-ess-czarny-iv3416-005",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Max 90 IX7926-002 czarne",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_810032_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-max-90-czarny-ix7926-002",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Lunar Force 1 Duckboot DZ5320-002 szare",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_DZ5320002M_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-lunar-force-1-duckboot-szary-dz5320-002",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Zavetti kurtka Palzino Shine AM-ZVC-00798-001 czarna",
+    "category": "Kurtki",
+    "brand": "Zavetti",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_4118936M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/kurtki/zavetti-kurtka-palzino-shine-czarny-am-zvc-00798-001",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Salomon XT-6 L47866100 brązowe",
+    "category": "Buty",
+    "brand": "Salomon",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_L47866100MM_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/buty-outdoor/salomon-xt-6-brazowy-l47866100",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
   }
 ]
