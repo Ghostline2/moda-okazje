@@ -219,7 +219,7 @@
 
   <section id="tryonSec" aria-labelledby="tryonH" class="tryon">
     <div class="section-head"><h2 id="tryonH">✦ Virtual Try-On 3D</h2><span class="section-link">OBRACAJ · STYLIZUJ</span></div>
-    <p class="section-intro">Prawdziwy podgląd 3D w przeglądarce. Przeciągnij model, aby go obracać, i załóż na niego produkt z ulubionych.</p>
+    <p class="section-intro">Teksturowana, animowana postać 3D z pełnym modelem człowieka. Obracaj ją i wybieraj produkty z ulubionych do swojej listy stylizacji.</p>
     <div class="tryon-layout">
       <div class="tryon-stage">
         <div class="stage-label"><span>GHOSTLINE / 3D FITTING ROOM</span><span id="threeStatus">ŁADOWANIE 3D…</span></div>
@@ -241,7 +241,7 @@
         <label>Dół <select id="tryBottom"><option value="#24242a">Czarne spodnie</option><option value="#52769a">Niebieski denim</option><option value="#d2c8b7">Beżowe</option><option value="#77777d">Szare</option></select></label>
         <label>Buty <select id="tryShoes"><option value="#eeeeee">Białe</option><option value="#24242a">Czarne</option><option value="#d7ff1f">Limonkowe</option><option value="#a66c42">Brązowe</option></select></label>
         <button type="button" class="try-reset" id="resetTryon">Resetuj stylizację</button>
-        <p class="try-note">To model 3D z ubraniami poglądowymi. Zdjęcie sklepu nie jest automatycznie pełnym modelem 3D, więc wygląd i układ materiału są przybliżone.</p>
+        <p class="try-note">Postać korzysta z zewnętrznego modelu GLB CC0 (Innerscene / MakeHuman). Plik ma ok. 20 MB i pobiera się przy pierwszym uruchomieniu. Dokładne ubrania produktów wymagają osobnych modeli 3D.</p>
       </div>
     </div>
   </section>
@@ -522,103 +522,80 @@ Promise.all([
 
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 (() => {
- let renderer,scene,camera,model,topMesh,bottomMeshes=[],shoeMeshes=[],headGroup,turn=0,drag=false,lastX=0,ready=false;
- const canvas=document.getElementById('avatar3d');
- const status=document.getElementById('threeStatus');
- const mat=(color,roughness=.78,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
- const skin=mat('#c99170'),hair=mat('#241d20'),eye=mat('#292124'),dark=mat('#17171b'),seam=mat('#ffffff',.9);
- const make=(geo,material,parent,pos,scale,rot)=>{const m=new THREE.Mesh(geo,material);m.position.set(...pos);if(scale)m.scale.set(...scale);if(rot)m.rotation.set(...rot);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;};
- const capsule=(r,len,material,parent,pos,scale,rot)=>make(new THREE.CapsuleGeometry(r,len,6,12),material,parent,pos,scale,rot);
- function build(){
+ const canvas=document.getElementById('avatar3d'),status=document.getElementById('threeStatus');
+ let renderer,scene,camera,avatarRoot,turn=0,drag=false,lastX=0,mixer=null,clock=new THREE.Clock(),ready=false,loading=false;
+ const MODEL_URL='https://www.innerscene.com/api/library/idle-standing-sam-3d-person-animated-1f9f1217/download';
+ const loader=new GLTFLoader();
+ function initScene(){
   scene=new THREE.Scene();scene.background=new THREE.Color('#171719');
-  camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,2.1,8.8);camera.lookAt(0,1.55,0);
-  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  renderer.outputColorSpace=THREE.SRGBColorSpace;tone();
-  scene.add(new THREE.HemisphereLight('#dce5ff','#292027',2.1));
-  const key=new THREE.DirectionalLight('#fff1dc',3.2);key.position.set(-3,6,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
-  const rim=new THREE.DirectionalLight('#a4baff',2.0);rim.position.set(4,3,-4);scene.add(rim);
-  const floor=new THREE.Mesh(new THREE.CircleGeometry(2.2,64),mat('#25252a'));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;floor.receiveShadow=true;scene.add(floor);
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.65,.012,8,90),mat('#d7ff1f',.4,.4));ring.rotation.x=Math.PI/2;ring.position.y=.005;scene.add(ring);
-  model=new THREE.Group();scene.add(model);
-  buildHuman();resize();window.addEventListener('resize',resize);animate();ready=true;status.textContent='MODEL 3D GOTOWY';
- }
- function tone(){renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;}
- function buildHuman(){
-  const body=new THREE.Group();model.add(body);
-  capsule(.39,.55,skin,body,[0,1.65,0],[1,.95,.58]);
-  capsule(.105,.18,skin,body,[0,2.12,0]);
-  headGroup=new THREE.Group();headGroup.position.set(0,2.52,0);body.add(headGroup);
-  make(new THREE.SphereGeometry(.245,32,24),skin,headGroup,[0,0,0],[.82,1.12,.8]);
-  make(new THREE.SphereGeometry(.25,32,20),hair,headGroup,[0,.12,-.025],[.86,.68,.84]);
-  make(new THREE.SphereGeometry(.09,20,12),hair,headGroup,[-.2,.06,.17],[1,.7,.8]);
-  for(const x of [-.085,.085])make(new THREE.SphereGeometry(.018,12,8),eye,headGroup,[x,-.025,.195]);
-  make(new THREE.SphereGeometry(.018,12,8),skin,headGroup,[0,-.09,.195],[.8,1,.6]);
-  // Neck and torso underlayer
-  capsule(.12,.12,skin,body,[0,2.24,0]);
-  // Arms and hands
-  for(const side of [-1,1]){
-   const arm=capsule(.105,.57,skin,body,[side*.49,1.62,0],[1,1,1],[0,0,side*-.12]);
-   capsule(.085,.42,skin,body,[side*.57,1.13,.01],[1,1,1],[0,0,side*-.08]);
-   make(new THREE.SphereGeometry(.095,16,12),skin,body,[side*.61,.88,.015],[.8,1.25,.65]);
-  }
-  // legs
-  for(const side of [-1,1]){
-   const leg=capsule(.17,.72,mat('#303039'),body,[side*.205,.62,0],[1,1,1]);
-   bottomMeshes.push(leg);
-   const shoe=make(new THREE.CapsuleGeometry(.115,.34,5,12),mat('#eeeeee'),body,[side*.205,.12,.12],[1,.72,1.4],[Math.PI/2,0,0]);shoeMeshes.push(shoe);
-  }
-  // shirt/hoodie over torso
-  topMesh=capsule(.405,.58,mat('#d7ff1f'),body,[0,1.68,.005],[1.04,.98,.62]);
-  topMesh.material.side=THREE.DoubleSide;
-  // trousers waist and leg overlays
-  const waist=make(new THREE.CylinderGeometry(.34,.38,.16,32),mat('#24242a'),body,[0,1.18,0],[1,.6,.75]);bottomMeshes.push(waist);
-  for(const side of [-1,1]){
-   const pant=capsule(.185,.72,mat('#24242a'),body,[side*.205,.61,0],[1.04,1.02,1.03]);bottomMeshes.push(pant);
-  }
-  // Hoodie pocket and drawstrings
-  const pocket=make(new THREE.BoxGeometry(.36,.16,.025),mat('#b4d51a'),body,[0,1.48,.235],[1,1,1]);pocket.material.side=THREE.DoubleSide;
-  for(const x of [-.055,.055])make(new THREE.CylinderGeometry(.008,.008,.18,8),seam,body,[x,1.89,.245]);
-  body.userData.pocket=pocket;
+  camera=new THREE.PerspectiveCamera(29,1,.1,100);camera.position.set(0,1.65,5.2);camera.lookAt(0,1.05,0);
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  scene.add(new THREE.HemisphereLight('#e4e9f4','#332b2b',2.2));
+  const key=new THREE.DirectionalLight('#fff0df',3.1);key.position.set(-3,5,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
+  const fill=new THREE.DirectionalLight('#c3d4ff',1.25);fill.position.set(3,2,-3);scene.add(fill);
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(1.7,48),new THREE.MeshStandardMaterial({color:'#25252a',roughness:.92}));
+  floor.rotation.x=-Math.PI/2;floor.position.y=0;floor.receiveShadow=true;scene.add(floor);
+  const halo=new THREE.Mesh(new THREE.TorusGeometry(1.25,.009,6,80),new THREE.MeshStandardMaterial({color:'#d7ff1f',metalness:.25,roughness:.55}));
+  halo.rotation.x=Math.PI/2;halo.position.y=.008;scene.add(halo);
+  resize();window.addEventListener('resize',resize);
  }
  function resize(){if(!renderer||!camera)return;const w=canvas.clientWidth||600,h=canvas.clientHeight||480;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
- function colorMesh(mesh,color){mesh.material.color.set(color);}
- function update(){
-  if(!ready)return;
-  const h=Number(document.getElementById('tryHeight').value||175),shape=document.getElementById('tryShape').value;
-  model.scale.setScalar(.9+(h-150)/50*.2);
-  const wide=shape==='oversize'?1.16:shape==='slim'?.9:1;
-  topMesh.scale.set(1.04*wide,.98,.62*wide);
-  colorMesh(topMesh,document.getElementById('tryTop').value);
-  bottomMeshes.forEach(m=>colorMesh(m,document.getElementById('tryBottom').value));
-  shoeMeshes.forEach(m=>colorMesh(m,document.getElementById('tryShoes').value));
-  const gender=document.getElementById('tryGender').value;
-  headGroup.scale.set(gender==='fem'?.97:1,1,1);
-  const favKey=document.getElementById('tryFavorite').value;
-  const fav=(window.GHOSTLINE_ITEMS||[]).find(x=>x.key===favKey);
-  const note=document.getElementById('tryProductNote');
-  if(fav){
-   const cat=(fav.category||'').toLowerCase();
-   note.textContent='Wybrano: '+fav.name+'. Podgląd pokazuje przybliżony fason/kategorię; nie jest to skan 3D produktu.';
-   if(/but|sneak|obuw/.test(cat)){shoeMeshes.forEach(m=>colorMesh(m,document.getElementById('tryShoes').value));}
-   else if(/spodn|jeans|dres|short/.test(cat)){bottomMeshes.forEach(m=>colorMesh(m,document.getElementById('tryBottom').value));}
-   else if(/czap|cap|beanie/.test(cat)){headGroup.children[1].material.color.set(document.getElementById('tryTop').value);}
-   else {colorMesh(topMesh,document.getElementById('tryTop').value);}
-  } else note.textContent='Wybierz zapisany produkt, aby dopasować typ elementu garderoby w podglądzie 3D.';
+ function loadAvatar(){
+  if(loading||avatarRoot)return;loading=true;status.textContent='POBIERANIE MODELU 3D…';
+  loader.load(MODEL_URL,gltf=>{
+   avatarRoot=new THREE.Group();scene.add(avatarRoot);
+   const person=gltf.scene;person.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.side=THREE.FrontSide;}}});
+   const box=new THREE.Box3().setFromObject(person),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
+   const scale=3.0/Math.max(size.y,0.001);person.scale.setScalar(scale);
+   person.position.set(-center.x*scale,-box.min.y*scale,-center.z*scale);
+   avatarRoot.add(person);
+   if(gltf.animations&&gltf.animations.length){mixer=new THREE.AnimationMixer(person);mixer.clipAction(gltf.animations[0]).play();}
+   camera.position.set(0,1.58,5.1);camera.lookAt(0,1.42,0);
+   ready=true;loading=false;status.textContent='MODEL REAL 3D · GOTOWY';
+   updateHeight();
+   document.getElementById('tryProductNote').textContent='Załadowano teksturowaną postać 3D. Wybór produktu zapisuje go jako stylizację do podglądu — nie zmienia jeszcze siatki ubrania na dokładny model produktu.';
+  },xhr=>{
+   if(xhr.total){const p=Math.round(xhr.loaded/xhr.total*100);status.textContent='MODEL 3D '+p+'%';}
+  },err=>{
+   loading=false;status.textContent='NIE UDAŁO SIĘ ZAŁADOWAĆ 3D';
+   document.getElementById('tryProductNote').textContent='Model zewnętrzny nie odpowiedział. Sprawdź połączenie i odśwież stronę.';
+   console.error('GHOSTLINE avatar GLB load error',err);
+  });
  }
- function animate(){requestAnimationFrame(animate);if(model)model.rotation.y=turn;renderer.render(scene,camera);}
+ function updateHeight(){
+  if(!avatarRoot)return;
+  const h=Number(document.getElementById('tryHeight').value||175);
+  avatarRoot.scale.setScalar(.9+(h-150)/50*.2);
+ }
+ function updateSelection(){
+  const key=document.getElementById('tryFavorite').value;
+  const item=(window.GHOSTLINE_ITEMS||[]).find(x=>x.key===key);
+  const note=document.getElementById('tryProductNote');
+  if(item)note.textContent='Wybrano: '+item.name+'. Model człowieka jest prawdziwym modelem GLB, ale dokładne ubranie produktu wymaga osobnego pliku 3D od producenta — zdjęcie sklepu nie wystarczy do wiernego dopasowania.';
+  updateHeight();
+ }
+ function animate(){requestAnimationFrame(animate);const dt=clock.getDelta();if(mixer)mixer.update(Math.min(dt,.05));if(avatarRoot)avatarRoot.rotation.y=turn;if(renderer&&scene&&camera)renderer.render(scene,camera);}
  function init(){
-  if(ready||!window.GHOSTLINE_ITEMS||!canvas)return;
+  if(ready||loading||!window.GHOSTLINE_ITEMS)return;
   try{
    const favSel=document.getElementById('tryFavorite'),favs=window.GHOSTLINE_ITEMS.filter(i=>(window.GHOSTLINE_FAVS||new Set()).has(i.key));
    favSel.innerHTML='<option value="">Wybierz produkt z ♥ Ulubione</option>'+favs.map(i=>'<option value="'+String(i.key).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'+String(i.name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</option>').join('');
-   build();update();
-   window.addEventListener('gl-tryon-change',update);
-   window.addEventListener('gl-tryon-rotate',()=>{turn+=Math.PI;});
+   favSel.addEventListener('change',updateSelection);
+   document.getElementById('tryHeight').addEventListener('input',()=>{document.getElementById('heightOut').textContent=document.getElementById('tryHeight').value+' cm';updateHeight();});
+   document.getElementById('tryGender').addEventListener('change',()=>{document.getElementById('tryGender').value='neutral';document.getElementById('tryProductNote').textContent='W tej wersji dostępny jest jeden teksturowany model bazowy. Kolejne warianty postaci wymagają osobnych modeli 3D.';});
+   document.getElementById('rotateModel').addEventListener('click',()=>turn+=Math.PI);
+   document.getElementById('resetTryon').addEventListener('click',()=>{turn=0;document.getElementById('tryHeight').value=175;document.getElementById('heightOut').textContent='175 cm';updateHeight();});
    canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId);});
-   canvas.addEventListener('pointermove',e=>{if(!drag)return;turn+=(e.clientX-lastX)*.012;lastX=e.clientX;});
+   canvas.addEventListener('pointermove',e=>{if(!drag)return;turn+=(e.clientX-lastX)*.01;lastX=e.clientX;});
    canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
-  }catch(e){status.textContent='3D NIEDOSTĘPNE';console.error('GHOSTLINE 3D',e);}
+   initScene();loadAvatar();animate();
+  }catch(e){status.textContent='BŁĄD 3D';console.error(e);}
  }
  window.addEventListener('gl-products-ready',init);if(window.GHOSTLINE_ITEMS)init();
 })();
