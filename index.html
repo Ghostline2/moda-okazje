@@ -227,22 +227,15 @@
         <div class="stage-bottom"><span>PRZECIĄGNIJ, ABY OBRÓCIĆ MODEL</span><button type="button" class="chip" id="rotateModel">Obróć ↻</button></div>
       </div>
       <div class="tryon-controls">
-        <h3>Model</h3>
-        <label>Prezentacja <select id="tryGender"><option value="neutral">Neutralna</option><option value="fem">Damska</option><option value="masc">Męska</option></select></label>
-        <label>Wzrost <output id="heightOut">175 cm</output><input id="tryHeight" type="range" min="150" max="200" value="175"></label>
-        <label>Budowa ubrań <select id="tryShape"><option value="regular">Regular fit</option><option value="oversize">Oversize</option><option value="slim">Slim fit</option></select></label>
+        <h3>Postać 3D</h3>
+        <label>Wysokość podglądu <output id="heightOut">175 cm</output><input id="tryHeight" type="range" min="150" max="200" value="175"></label>
         <div class="try-divider"></div>
-        <h3>Załóż produkt</h3>
-        <label>Twoje ulubione <select id="tryFavorite"><option value="">Wybierz produkt z ♥ Ulubione</option></select></label>
-        <p class="try-note" id="tryProductNote">Wybierz zapisany produkt, aby dopasować typ elementu garderoby w podglądzie 3D.</p>
-        <div class="try-divider"></div>
-        <h3>Kolory stylizacji</h3>
-        <label>Góra <select id="tryTop"><option value="#d7ff1f">Limonkowa</option><option value="#eeeeee">Biała</option><option value="#24242a">Czarna</option><option value="#6687a9">Niebieska</option><option value="#986b50">Brązowa</option></select></label>
-        <label>Dół <select id="tryBottom"><option value="#24242a">Czarne spodnie</option><option value="#52769a">Niebieski denim</option><option value="#d2c8b7">Beżowe</option><option value="#77777d">Szare</option></select></label>
-        <label>Buty <select id="tryShoes"><option value="#eeeeee">Białe</option><option value="#24242a">Czarne</option><option value="#d7ff1f">Limonkowe</option><option value="#a66c42">Brązowe</option></select></label>
-        <button type="button" class="try-reset" id="resetTryon">Resetuj stylizację</button>
-        <p class="try-note">Postać korzysta z zewnętrznego modelu GLB CC0 (Innerscene / MakeHuman). Plik ma ok. 20 MB i pobiera się przy pierwszym uruchomieniu. Dokładne ubrania produktów wymagają osobnych modeli 3D.</p>
-      </div>
+        <h3>Twoje produkty</h3>
+        <label>Wybierz z ulubionych <select id="tryFavorite"><option value="">Wybierz produkt z ♥ Ulubione</option></select></label>
+        <p class="try-note" id="tryProductNote">Wczytuję teksturowaną postać 3D i Twoje zapisane produkty.</p>
+        <button type="button" class="try-reset" id="resetTryon">Resetuj widok</button>
+        <p class="try-note">Model postaci: Innerscene / MakeHuman, licencja CC0. Model pobiera się z zewnętrznego serwera (około 20 MB). Produkty ze sklepu nie mają automatycznie gotowych modeli 3D, więc ich wierne przymierzanie wymaga osobnych plików 3D.</p>
+      </div>/div>
     </div>
   </section>
 
@@ -491,17 +484,7 @@ $('brand').addEventListener('change', e => { brand = e.target.value; renderGrid(
 $('gender').addEventListener('change', e => { gender = e.target.value; renderGrid(); });
 
 
-function initTryon(){
- const ids=['tryGender','tryHeight','tryShape','tryTop','tryBottom','tryShoes','tryFavorite'];
- ids.forEach(id=>$(id).addEventListener('change',()=>window.dispatchEvent(new Event('gl-tryon-change'))));
- $('tryHeight').addEventListener('input',()=>{$('heightOut').textContent=$('tryHeight').value+' cm';window.dispatchEvent(new Event('gl-tryon-change'));});
- $('rotateModel').addEventListener('click',()=>window.dispatchEvent(new Event('gl-tryon-rotate')));
- $('resetTryon').addEventListener('click',()=>{
-  $('tryGender').value='neutral';$('tryHeight').value=175;$('tryShape').value='regular';
-  $('tryTop').value='#d7ff1f';$('tryBottom').value='#24242a';$('tryShoes').value='#eeeeee';$('tryFavorite').value='';
-  $('heightOut').textContent='175 cm';window.dispatchEvent(new Event('gl-tryon-change'));
- });
-}
+function initTryon(){}
 
 const msg = ['GHOSTLINE', 'Najniższe ceny', 'Streetwear i sneakersy', 'Porównujemy sklepy', 'Ceny odświeżane automatycznie'];
 $('tick').innerHTML = [0, 1].map(() => msg.map(m => `<span>${m} ///</span>`).join('')).join('');
