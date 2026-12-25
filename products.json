@@ -8,12 +8,6 @@
         "url": "https://eobuwie.com.pl/p/sneakersy-adidas-samba-og-ie3678-czarny-0000305189189",
         "aff": "https://low-prices.eu/a/v2WNquAAkOuEjvg?dl=3MCSrE5y",
         "price": 228.99
-      },
-      {
-        "shop": "siezeer",
-        "url": "https://sklep.sizeer.com/adidas-samba-og-dla-malych-dzieci-sneakersy-czarny-ie3678",
-        "aff": "https://sklep.sizeer.com/adidas-samba-og-dla-malych-dzieci-sneakersy-czarny-ie3678",
-        "price": null
       }
     ]
   },
@@ -110,15 +104,10 @@
         "shop": "50style",
         "url": "https://50style.pl/jordan-kurtka-zimowa-m-j-brooklyn-puffer-b-mlodziezowe-kurtki-zimowe-czarny-95f014-023",
         "aff": "",
-        "price": null
-      },
-      {
-        "shop": "goradar",
-        "url": "https://goradar.xyz/a/n5LBQimQrPFPN9y?dl=nF1Br72M",
-        "aff": "",
-        "price": null
+        "price": 389.99
       }
-    ]
+    ],
+    "brand": "Jordan"
   },
   {
     "name": "NIKE BLUZA Z KAPTUREM M NK CLUB BB PO HOODIE (FN3859-010) czarny",
@@ -126,18 +115,13 @@
     "image": "https://50style.pl/media/cache/gallery/rc/s1h4vfbu/nike-bluza-z-kapturem-m-nk-club-bb-po-hoodie-meskie-bluzy-czarny-fn3859-010.jpg",
     "offers": [
       {
-        "shop": "50style",
-        "url": "https://50style.pl/nike-bluza-z-kapturem-m-nk-club-bb-po-hoodie-meskie-bluzy-czarny-fn3859-010",
+        "shop": "Sizeer",
+        "url": "https://sklep.sizeer.com/nike-bluza-z-kapturem-m-nk-club-bb-po-hoodie-meskie-bluzy-czarny-fn3859-010",
         "aff": "",
-        "price": null
-      },
-      {
-        "shop": "goradar",
-        "url": "https://goradar.xyz/a/n5LBQimQrPFPN9y?dl=EIy2UIS6",
-        "aff": "",
-        "price": null
+        "price": 279.99
       }
-    ]
+    ],
+    "brand": "Nike"
   },
   {
     "name": "Carhartt WIP GEORGIA",
@@ -153,16 +137,18 @@
     ]
   },
   {
-    "name": "The North FaceRETRO",
+    "name": "The North Face 1996 Retro Nuptse Jacket",
     "image": "https://img01.ztat.net/article/spp-media-p1/9491df9bfd2c47f8a2b2d784729493a8/6e77b27d4822405ab487a2a73cbffac9.jpg?imwidth=156&filter=packshot",
     "offers": [
       {
-        "shop": "zalando",
-        "url": "https://www.zalando.pl/the-north-face-1996-retro-nuptse-jacket-kurtka-puchowa-summit-navyblack-th321u01e-e11.html",
+        "shop": "Rock Point",
+        "url": "https://www.rockpoint.pl/kurtka-meska-the-north-face-m-1996-retro-nuptse-jacket_z185805/",
         "aff": "",
-        "price": null
+        "price": 1424.95
       }
-    ]
+    ],
+    "category": "Kurtki",
+    "brand": "The North Face"
   },
   {
     "name": "adidas Handball Spezial \"Brown\" IF6490",
@@ -217,6 +203,48 @@
         "url": "https://www.cropp.com/pl/pl/jeansy-mega-baggy-z-efektem-sprania-757dd-99j",
         "aff": "",
         "price": 69.99
+      }
+    ]
+  },
+  {
+    "name": "New Balance 9060 U9060GRY Szary",
+    "category": "Buty",
+    "brand": "New Balance",
+    "image": "https://sklep.sizeer.com/api/images/offer-1052562508/seo/gallery/thumbnails/images/44/4401090/mb771f2d04d5cb7318ceebdb6b5417988_499804_z_1.jpg",
+    "offers": [
+      {
+        "shop": "Sizeer",
+        "url": "https://sklep.sizeer.com/new-balance-9060-meskie-sneakersy-szary-u9060gry",
+        "aff": "",
+        "price": 589.99
+      }
+    ]
+  },
+  {
+    "name": "Jordan Air 4 Retro IX8180-001 Czarny",
+    "category": "Buty",
+    "brand": "Jordan",
+    "image": "https://sklep.sizeer.com/api/images/offer-1052691379/seo/gallery/thumbnails/images/57/5773568/m01581eaa290444a6b0d2ce88dcc41686_538741_z_1.jpg",
+    "offers": [
+      {
+        "shop": "Sizeer",
+        "url": "https://sklep.sizeer.com/jordan-air-4-retro-meskie-sneakersy-czarny-ix8180-001",
+        "aff": "",
+        "price": 919.99
+      }
+    ]
+  },
+  {
+    "name": "Nike W Shox TL SE IB1087-002 Szary",
+    "category": "Buty",
+    "brand": "Nike",
+    "image": "https://sklep.sizeer.com/api/images/offer-1052580904/seo/gallery/thumbnails/images/54/5449404/me7d486b3cb93bf362a2979dc314a0878_531942_z_1.jpg",
+    "offers": [
+      {
+        "shop": "Sizeer",
+        "url": "https://sklep.sizeer.com/nike-w-shox-tl-se-damskie-sneakersy-szary-ib1087-002",
+        "aff": "",
+        "price": 619.99
       }
     ]
   }
