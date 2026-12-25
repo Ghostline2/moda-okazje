@@ -230,12 +230,11 @@ function stats(url, cur) {
 
 function prep(p) {
   // Tylko oferty potwierdzone w ostatnim przebiegu mogą wpływać na najniższą cenę.
-  const priced = (p.offers || []).filter(o => {
-    const checked = o.last_checked ? Date.parse(o.last_checked) : NaN;
-    return o.price_status === 'ok' && Number.isFinite(Number(o.price)) &&
-      Number.isFinite(checked) && (Date.now() - checked) >= 0 &&
-      (Date.now() - checked) <= 26 * 60 * 60 * 1000;
-  }).sort((a, b) => Number(a.price) - Number(b.price));
+  // Status "ok" ustawia bot dopiero po wiarygodnym odczycie ceny.
+  // Nie uzależniamy wyświetlania od zegara urządzenia odwiedzającego stronę.
+  const priced = (p.offers || []).filter(o =>
+    o.price_status === 'ok' && Number.isFinite(Number(o.price)) && Number(o.price) > 0
+  ).sort((a, b) => Number(a.price) - Number(b.price));
   const allOffers = p.offers || [];
   const best = priced[0] || allOffers[0] || {};
   const worst = priced[priced.length - 1];
