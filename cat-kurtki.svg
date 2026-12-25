@@ -1,20 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="OUTER">
 <defs>
-<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1740"/><stop offset="1" stop-color="#07061a"/></linearGradient>
-<radialGradient id="r" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#9d8cff" stop-opacity=".42"/><stop offset="1" stop-color="#9d8cff" stop-opacity="0"/></radialGradient>
-<pattern id="d" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="13" cy="13" r="3.4" fill="#9d8cff"/></pattern>
-<linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
-<mask id="mk"><rect width="800" height="1000" fill="url(#m)"/></mask>
+<linearGradient id="c" x1="200" y1="220" x2="600" y2="720" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a998ff"/><stop offset="1" stop-color="#5b47c9"/></linearGradient>
+<radialGradient id="r" cx=".5" cy=".46" r=".55"><stop offset="0" stop-color="#a998ff" stop-opacity=".34"/><stop offset="1" stop-color="#a998ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a998ff"/><stop offset="1" stop-color="#a998ff" stop-opacity=".35"/></linearGradient>
 </defs>
-<rect width="800" height="1000" fill="url(#g)"/>
+<rect width="800" height="1000" fill="#101013"/>
 <rect width="800" height="1000" fill="url(#r)"/>
-<rect width="800" height="1000" fill="url(#d)" opacity=".28" mask="url(#mk)"/>
-<text x="400" y="360" text-anchor="middle" textLength="720" lengthAdjust="spacingAndGlyphs" font-family="Archivo Black,Impact,Arial Black,Helvetica,sans-serif" font-weight="900" font-size="240" fill="none" stroke="#9d8cff" stroke-width="3" opacity=".45">OUTER</text>
-<g transform="translate(115 170) scale(8.6)" stroke-linejoin="round" stroke-linecap="round">
-<g transform="translate(1.6 1.8)" opacity=".55"><path d="M22 8 10 14 4 30l8 3 2-7v30h36V26l2 7 8-3-6-16-12-6-10 8z" fill="#000" stroke="#000" stroke-width="2.1"/><path d="M22 8l10 10 10-10" fill="#000" stroke="#000" stroke-width="2.1"/><path d="M32 18v38" fill="#000" stroke="#000" stroke-width="2.6"/><path d="M19 44h7M38 44h7" fill="#000" stroke="#000" stroke-width="2.6"/></g>
-<path d="M22 8 10 14 4 30l8 3 2-7v30h36V26l2 7 8-3-6-16-12-6-10 8z" fill="#9d8cff" stroke="#0b0b0c" stroke-width="2.1"/><path d="M22 8l10 10 10-10" fill="#f2f2f2" stroke="#0b0b0c" stroke-width="2.1"/><path d="M32 18v38" fill="none" stroke="#f2f2f2" stroke-width="2.6"/><path d="M19 44h7M38 44h7" fill="none" stroke="#f2f2f2" stroke-width="2.6"/>
-</g>
-<g transform="rotate(-7 190 195)"><rect x="40" y="166" width="300" height="58" fill="#f2f2f2"/><text x="190" y="207" text-anchor="middle" font-family="Archivo Black,Impact,Arial Black,Helvetica,sans-serif" font-weight="900" font-size="32" letter-spacing="3" fill="#0b0b0c">LAYER UP</text></g>
-<g transform="rotate(10 690 215)"><circle cx="690" cy="215" r="56" fill="#9d8cff" stroke="#0b0b0c" stroke-width="5"/><text x="690" y="228" text-anchor="middle" font-family="Archivo Black,Impact,Arial Black,Helvetica,sans-serif" font-weight="900" font-size="38" fill="#0b0b0c">ICE</text></g>
-<rect x="24" y="24" width="752" height="952" fill="none" stroke="#9d8cff" stroke-opacity=".35" stroke-width="3"/>
+<circle cx="400" cy="465" r="285" fill="none" stroke="#a998ff" stroke-opacity=".22" stroke-width="3"/>
+<text x="400" y="145" text-anchor="middle" textLength="675" lengthAdjust="spacingAndGlyphs" font-family="Archivo Black,Arial Black,Impact,sans-serif" font-weight="900" font-size="120" fill="url(#t)">OUTER</text>
+<ellipse cx="400" cy="735" rx="220" ry="20" fill="#000" opacity=".6"/>
+<g stroke-linejoin="round" stroke-linecap="round"><path d="M305 275L225 315L145 620L225 650L270 480L265 700H535L530 480L575 650L655 620L575 315L495 275Z" fill="url(#c)" stroke="#0b0b0c" stroke-width="10"/><path d="M495 275L575 315L655 620L575 650L530 480L535 700H470Z" fill="#000" fill-opacity=".2"/><path d="M268 420Q400 450 532 420M266 520Q400 550 534 520M266 615Q400 645 534 615" fill="none" stroke="#0b0b0c" stroke-width="7" stroke-opacity="1"/><path d="M205 397L282 418M180 493L255 515M595 397L518 418M620 493L545 515" fill="none" stroke="#0b0b0c" stroke-width="7" stroke-opacity="1"/><path d="M305 275L312 215Q400 190 488 215L495 275Q400 310 305 275Z" fill="url(#c)" stroke="#0b0b0c" stroke-width="10"/><path d="M400 290V700" fill="none" stroke="#0b0b0c" stroke-width="18" stroke-opacity="1"/><path d="M400 290V700" fill="none" stroke="#f4f4f4" stroke-width="7" stroke-opacity="1" stroke-dasharray="9 6"/><path d="M389 320h22l5 46h-32Z" fill="#f4f4f4" stroke="#0b0b0c" stroke-width="6"/><path d="M300 560l30 60M500 560l-30 60" fill="none" stroke="#f4f4f4" stroke-width="9" stroke-opacity="1"/></g>
 </svg>
