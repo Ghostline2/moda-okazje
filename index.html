@@ -172,12 +172,43 @@
     .tile .go{right:10px;bottom:10px;font-size:18px}
   }
   @media (hover:none){.tile:hover{transform:none}.tile:hover:not([aria-pressed="true"]){box-shadow:none;border-color:var(--line)}}
+
+  /* ===== Virtual Try-On ===== */
+  #tryonSec{scroll-margin-top:100px;margin-top:38px}
+  .tryon-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);gap:16px;margin-top:16px}
+  .tryon-stage{position:relative;min-height:510px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 42%,#29292d 0,#171719 48%,#101012 100%);display:flex;flex-direction:column;justify-content:space-between;padding:15px}
+  .stage-label,.stage-bottom{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .avatar-wrap{height:410px;display:flex;align-items:center;justify-content:center;perspective:900px;overflow:visible}
+  .avatar{width:190px;height:370px;position:relative;transform-style:preserve-3d;transform:rotateY(0deg) scale(var(--avatar-scale,1));transition:transform .65s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(18px 22px 13px #0008)}
+  .avatar-head{position:absolute;width:62px;height:75px;border-radius:48% 48% 43% 43%;background:linear-gradient(90deg,#9b684c,#d5a17e 48%,#87583f);left:64px;top:3px;box-shadow:inset -8px 0 0 #0002}
+  .avatar-head:before{content:"";position:absolute;inset:-5px -2px 38px;border-radius:50% 50% 20% 20%;background:#242126}
+  .avatar-neck{position:absolute;left:85px;top:68px;width:22px;height:27px;background:#b98060}
+  .avatar-body{position:absolute;left:43px;top:88px;width:105px;height:145px;background:#b98060;clip-path:polygon(25% 0,75% 0,100% 14%,88% 100%,12% 100%,0 14%);border-radius:18px}
+  .avatar-top{position:absolute;inset:0;background:#d7ff1f;clip-path:polygon(25% 0,75% 0,100% 14%,88% 100%,12% 100%,0 14%);border-bottom:5px solid #0002}
+  .avatar-arm{position:absolute;top:101px;width:31px;height:145px;border-radius:18px;background:linear-gradient(90deg,#9c6a50,#d0a080);transform-origin:top center}
+  .avatar-arm.left{left:28px;transform:rotate(8deg)}.avatar-arm.right{right:25px;transform:rotate(-8deg)}
+  .avatar-arm:after{content:"";position:absolute;inset:0 0 40px;border-radius:18px 18px 7px 7px;background:var(--top-color,#d7ff1f)}
+  .avatar-leg{position:absolute;top:220px;width:51px;height:130px;border-radius:10px 10px 13px 13px;background:linear-gradient(90deg,#202027,#4a4a50 55%,#1b1b20);transform-origin:top center}
+  .avatar-leg.left{left:45px}.avatar-leg.right{right:43px}
+  .avatar-leg:before{content:"";position:absolute;inset:0;background:var(--bottom-color,#24242a);border-radius:8px}
+  .avatar-shoe{position:absolute;bottom:-10px;left:-9px;width:70px;height:24px;border-radius:17px 9px 5px 5px;background:#eee;box-shadow:inset 0 -5px 0 #0002}
+  .avatar-waist{position:absolute;left:45px;top:217px;width:100px;height:17px;background:var(--bottom-color,#24242a);z-index:2}
+  .tryon-controls{border:1px solid var(--line);background:var(--panel);padding:20px;display:flex;flex-direction:column;gap:13px}
+  .tryon-controls h3{font-family:var(--head);font-size:15px;text-transform:uppercase;margin:0}
+  .tryon-controls label{display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+  .tryon-controls select{width:100%;padding:11px;background:#0d0d0f;color:var(--text);border:1px solid var(--line);font:inherit}
+  .tryon-controls output{color:var(--acc);font-size:13px}
+  .tryon-controls input{width:100%;accent-color:var(--acc)}
+  .try-divider{height:1px;background:var(--line);margin:3px 0}
+  .try-reset{padding:13px;background:var(--acc);color:#000;border:0;font:700 12px var(--body);text-transform:uppercase;cursor:pointer}
+  @media(max-width:700px){.tryon-layout{grid-template-columns:1fr}.tryon-stage{min-height:440px}.avatar-wrap{height:340px}.avatar{transform:rotateY(0deg) scale(calc(var(--avatar-scale,1)*.86))}}
+
 </style>
 </head>
 <body>
 <header>
   <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
-  <div class="bar"><a class="logo" href="#top" aria-label="GHOSTLINE – strona główna"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M20 2C10.6 2 4.5 8.8 4.5 17.5V40l5.2-4.4L14.9 40l5.1-4.4 5.1 4.4 5.2-4.4 5.2 4.4V17.5C35.5 8.8 29.4 2 20 2Z" fill="currentColor"/><rect x="11.5" y="14" width="5.2" height="8" rx="2.6" fill="#0b0b0c"/><rect x="23.3" y="14" width="5.2" height="8" rx="2.6" fill="#0b0b0c"/><path d="M0 27.5h40" stroke="#0b0b0c" stroke-width="2.4"/></svg>GHOST<span>LINE</span></a><nav class="nav" aria-label="Nawigacja"><a href="#trendsSec" class="nav-hot">Trendy ↗</a><a href="#dealsSec">Promki</a><a href="#favSec">Ulubione ♥</a><a href="#catH">Kategorie</a></nav><a class="favbtn" id="favBtn" href="#favSec" hidden aria-label="Przejdź do ulubionych">♥ <span id="favN">0</span></a></div>
+  <div class="bar"><a class="logo" href="#top" aria-label="GHOSTLINE – strona główna"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M20 2C10.6 2 4.5 8.8 4.5 17.5V40l5.2-4.4L14.9 40l5.1-4.4 5.1 4.4 5.2-4.4 5.2 4.4V17.5C35.5 8.8 29.4 2 20 2Z" fill="currentColor"/><rect x="11.5" y="14" width="5.2" height="8" rx="2.6" fill="#0b0b0c"/><rect x="23.3" y="14" width="5.2" height="8" rx="2.6" fill="#0b0b0c"/><path d="M0 27.5h40" stroke="#0b0b0c" stroke-width="2.4"/></svg>GHOST<span>LINE</span></a><nav class="nav" aria-label="Nawigacja"><a href="#trendsSec" class="nav-hot">Trendy ↗</a><a href="#dealsSec">Promki</a><a href="#favSec">Ulubione ♥</a><a href="#catH">Kategorie</a><a href="#tryonSec" class="nav-hot">Virtual Try-On ✦</a></nav><a class="favbtn" id="favBtn" href="#favSec" hidden aria-label="Przejdź do ulubionych">♥ <span id="favN">0</span></a></div>
 </header>
 
 <main class="wrap" id="top">
@@ -196,6 +227,39 @@
     <div class="section-head"><h2 id="trendsH">✦ Trendy teraz</h2><a class="section-link" href="#listH">Zobacz wszystkie →</a></div>
     <p class="section-intro">Popularne modele i fasony, które warto sprawdzić.</p>
     <div class="trend-strip" id="trendStrip"></div>
+  </section>
+
+  <section id="tryonSec" aria-labelledby="tryonH" class="tryon">
+    <div class="section-head"><h2 id="tryonH">✦ Virtual Try-On</h2><span class="section-link">STYLIZUJ MODEL</span></div>
+    <p class="section-intro">Zmieniaj ubrania i obracaj podgląd modelu. To wizualna zabawa stylizacją, nie dokładna symulacja dopasowania materiału.</p>
+    <div class="tryon-layout">
+      <div class="tryon-stage">
+        <div class="stage-label">GHOSTLINE / 3D PREVIEW</div>
+        <div class="avatar-wrap" id="avatarWrap">
+          <div class="avatar" id="avatar">
+            <div class="avatar-head"></div><div class="avatar-neck"></div>
+            <div class="avatar-body"><div class="avatar-top" id="avatarTop"></div></div>
+            <div class="avatar-arm left"></div><div class="avatar-arm right"></div>
+            <div class="avatar-leg left"><div class="avatar-shoe" id="shoeLeft"></div></div>
+            <div class="avatar-leg right"><div class="avatar-shoe" id="shoeRight"></div></div>
+            <div class="avatar-waist" id="avatarWaist"></div>
+          </div>
+        </div>
+        <div class="stage-bottom"><span>PRZÓD / PODGLĄD</span><button type="button" class="chip" id="rotateModel">Obróć model ↻</button></div>
+      </div>
+      <div class="tryon-controls">
+        <h3>Skonfiguruj model</h3>
+        <label>Prezentacja <select id="tryGender"><option value="neutral">Neutralna</option><option value="fem">Damska</option><option value="masc">Męska</option></select></label>
+        <label>Wzrost <output id="heightOut">175 cm</output><input id="tryHeight" type="range" min="150" max="200" value="175"></label>
+        <label>Proporcje sylwetki <select id="tryShape"><option value="standard">Standardowe</option><option value="straight">Proste</option><option value="relaxed">Luźniejszy fason</option></select></label>
+        <div class="try-divider"></div>
+        <h3>Dobierz ubrania</h3>
+        <label>Góra <select id="tryTop"><option value="#d7ff1f">Limonkowy hoodie</option><option value="#eeeeee">Biały T-shirt</option><option value="#24242a">Czarna bluza</option><option value="#a6b8cf">Niebieska kurtka</option><option value="#9b6748">Brązowy longsleeve</option></select></label>
+        <label>Dół <select id="tryBottom"><option value="#24242a">Czarne baggy</option><option value="#52769a">Niebieskie jeansy</option><option value="#d2c8b7">Beżowe spodnie</option><option value="#77777d">Szare dresy</option></select></label>
+        <label>Buty <select id="tryShoes"><option value="#eeeeee">Białe sneakersy</option><option value="#24242a">Czarne sneakersy</option><option value="#d7ff1f">Limonkowe sneakersy</option><option value="#a66c42">Brązowe sneakersy</option></select></label>
+        <button type="button" class="try-reset" id="resetTryon">Resetuj stylizację</button>
+      </div>
+    </div>
   </section>
 
   <section id="favSec" aria-labelledby="favH" hidden>
@@ -442,6 +506,29 @@ $('sort').addEventListener('change', e => { sort = e.target.value; renderGrid();
 $('brand').addEventListener('change', e => { brand = e.target.value; renderGrid(); });
 $('gender').addEventListener('change', e => { gender = e.target.value; renderGrid(); });
 
+
+function initTryon(){
+ const $t=id=>document.getElementById(id);
+ const top=$t('avatarTop'), legs=document.querySelectorAll('.avatar-leg'), arms=document.querySelectorAll('.avatar-arm');
+ const apply=()=>{
+  const tc=$t('tryTop').value,bc=$t('tryBottom').value,sc=$t('tryShoes').value;
+  top.style.background=tc;document.documentElement.style.setProperty('--top-color',tc);
+  document.documentElement.style.setProperty('--bottom-color',bc);
+  $t('avatarWaist').style.background=bc;legs.forEach(x=>x.style.background=bc);
+  document.querySelectorAll('.avatar-shoe').forEach(x=>x.style.background=sc);
+  const h=Number($t('tryHeight').value);$t('heightOut').textContent=h+' cm';
+  const scale=.88+(h-150)/50*.24;document.getElementById('avatar').style.setProperty('--avatar-scale',scale);
+  const shape=$t('tryShape').value;
+  document.getElementById('avatar').style.width=shape==='relaxed'?'210px':shape==='straight'?'175px':'190px';
+  const gender=$t('tryGender').value;
+  document.querySelector('.avatar-head').style.borderRadius=gender==='fem'?'48% 48% 44% 44%':'48% 48% 40% 40%';
+ };
+ ['tryTop','tryBottom','tryShoes','tryHeight','tryShape','tryGender'].forEach(id=>$t(id).addEventListener('input',apply));
+ $t('rotateModel').addEventListener('click',()=>{const a=document.getElementById('avatar');a.style.transform=a.dataset.turned==='1'?'rotateY(0deg) scale(var(--avatar-scale,1))':'rotateY(180deg) scale(var(--avatar-scale,1))';a.dataset.turned=a.dataset.turned==='1'?'0':'1';});
+ $t('resetTryon').addEventListener('click',()=>{ $t('tryGender').value='neutral';$t('tryHeight').value=175;$t('tryShape').value='standard';$t('tryTop').value='#d7ff1f';$t('tryBottom').value='#24242a';$t('tryShoes').value='#eeeeee';apply();const a=document.getElementById('avatar');a.style.transform='rotateY(0deg) scale(var(--avatar-scale,1))';a.dataset.turned='0';});
+ apply();
+}
+
 const msg = ['GHOSTLINE', 'Najniższe ceny', 'Streetwear i sneakersy', 'Porównujemy sklepy', 'Ceny odświeżane automatycznie'];
 $('tick').innerHTML = [0, 1].map(() => msg.map(m => `<span>${m} ///</span>`).join('')).join('');
 
@@ -454,7 +541,7 @@ Promise.all([
 ]).then(([data, h, c]) => {
   hist = h || {}; catCfg = c || {};
   items = data.map(prep).filter(Boolean);
-  fillBrands(); renderChips(); renderTiles(); renderTrends(); renderFavs(); renderDeals(); renderGrid();
+  fillBrands(); renderChips(); renderTiles(); renderTrends(); renderFavs(); renderDeals(); renderGrid(); initTryon();
 }).catch(() => { $('grid').innerHTML = '<div class="empty">Nie udało się wczytać produktów. Spróbuj odświeżyć stronę.</div>'; });
 </script>
 </body>
