@@ -177,5 +177,47 @@
         "price": 334.99
       }
     ]
+  },
+  {
+    "name": "Spodnie baggy Cropp 740MK-99X",
+    "category": "Spodnie",
+    "brand": "Cropp",
+    "image": "https://static.cropp.com/media/catalog/product/cache/1200/a4e40ebdc3e371adff845072e1c73f37/7/4/740MK-99X-001-1-1381245.jpg",
+    "offers": [
+      {
+        "shop": "Cropp",
+        "url": "https://www.cropp.com/pl/pl/spodnie-baggy-740mk-99x",
+        "aff": "",
+        "price": 119.99
+      }
+    ]
+  },
+  {
+    "name": "Hoodie z ozdobnym haftem Cropp 470KD-01X",
+    "category": "Bluzy",
+    "brand": "Cropp",
+    "image": "https://static.cropp.com/media/catalog/product/cache/1200/a4e40ebdc3e371adff845072e1c73f37/4/7/470KD-01X-001-1-1390926.jpg",
+    "offers": [
+      {
+        "shop": "Cropp",
+        "url": "https://www.cropp.com/pl/pl/hoodie-z-ozdobnym-haftem-470kd-01x",
+        "aff": "",
+        "price": 129.99
+      }
+    ]
+  },
+  {
+    "name": "Jeansy mega baggy z efektem sprania Cropp 757DD-99J",
+    "category": "Spodnie",
+    "brand": "Cropp",
+    "image": "https://static.cropp.com/media/catalog/product/cache/1200/a4e40ebdc3e371adff845072e1c73f37/7/5/757DD-99J-001-1-1357034.jpg",
+    "offers": [
+      {
+        "shop": "Cropp",
+        "url": "https://www.cropp.com/pl/pl/jeansy-mega-baggy-z-efektem-sprania-757dd-99j",
+        "aff": "",
+        "price": 69.99
+      }
+    ]
   }
 ]
