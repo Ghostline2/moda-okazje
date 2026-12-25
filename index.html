@@ -503,6 +503,23 @@ Promise.all([
 }).catch(() => { $('grid').innerHTML = '<div class="empty">Nie udało się wczytać produktów. Spróbuj odświeżyć stronę.</div>'; });
 </script>
 
+<script>
+(function(){
+ const slider=document.getElementById('tryHeight');
+ const output=document.getElementById('heightOut');
+ const status=document.getElementById('threeStatus');
+ if(slider&&output) slider.addEventListener('input',function(){
+   output.textContent=this.value+' cm';
+   window.dispatchEvent(new CustomEvent('ghostline-height-change',{detail:{height:Number(this.value)}}));
+ });
+ window.addEventListener('error',function(e){
+   if(status&&status.textContent==='ŁADOWANIE 3D…') status.textContent='BŁĄD ŁADOWANIA SILNIKA 3D';
+ });
+ setTimeout(function(){
+   if(status&&status.textContent==='ŁADOWANIE 3D…') status.textContent='SILNIK 3D NIE ODPOWIADA — odśwież stronę';
+ },18000);
+})();
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
