@@ -148,7 +148,7 @@
         "shop": "zalando",
         "url": "https://www.zalando.pl/carhartt-wip-georgia-shirt-bluzka-black-destroy-wash-c1421e02w-q11.html",
         "aff": "",
-        "price": 360.0
+        "price": 360
       }
     ]
   },
@@ -161,6 +161,20 @@
         "url": "https://www.zalando.pl/the-north-face-1996-retro-nuptse-jacket-kurtka-puchowa-summit-navyblack-th321u01e-e11.html",
         "aff": "",
         "price": null
+      }
+    ]
+  },
+  {
+    "name": "adidas Handball Spezial \"Brown\" IF6490",
+    "category": "Buty",
+    "brand": "adidas",
+    "image": "https://a.allegroimg.com/original/117bd3/f5ab5444405e92b27b771f98d2b7/Buty-damskie-Adidas-Handball-Spezial-IF6490-brazowe-zamszowe-40-2-3",
+    "offers": [
+      {
+        "shop": "Warsaw Sneaker Store",
+        "url": "https://warsawsneakerstore.com/adidas-handball-spezial-brown-if6490.html",
+        "aff": "",
+        "price": 334.99
       }
     ]
   }
