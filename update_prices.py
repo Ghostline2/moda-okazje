@@ -19,6 +19,9 @@ MIN_PRICE = 1.0
 MAX_PRICE = 10000.0
 ALERT_DROP = 0.10
 MAX_CHANGE_RATIO = 0.70
+# po tylu timeoutach z rzedu pomijamy reszte ofert sklepu, zeby przebieg zdazyl sie zapisac
+MAX_TIMEOUTS = 5
+TIMEOUT_MSG = "przekroczono limit czasu odpowiedzi"
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
 
@@ -225,7 +228,7 @@ def fetch(url):
             return None, "odpowiedź nie jest stroną HTML"
         return response.text, "OK"
     except requests.Timeout:
-        return None, "przekroczono limit czasu odpowiedzi"
+        return None, TIMEOUT_MSG
     except requests.RequestException as error:
         return None, f"błąd połączenia: {type(error).__name__}"
 
@@ -261,6 +264,7 @@ def main():
 
     total = updated = failed = review = 0
     by_shop = {}
+    timeouts = {}
 
     for product in products:
         for offer in product.get("offers", []):
@@ -277,7 +281,16 @@ def main():
                 stats["fail"] += 1
                 continue
 
+            host = urlparse(url).netloc
+            if timeouts.get(host, 0) >= MAX_TIMEOUTS:
+                offer["price_status"] = "not_found"
+                offer["last_error"] = "sklep nie odpowiada botowi"
+                failed += 1
+                stats["fail"] += 1
+                continue
+
             page, fetch_status = fetch(url)
+            timeouts[host] = timeouts.get(host, 0) + 1 if fetch_status == TIMEOUT_MSG else 0
             if page and not product.get("image"):
                 discovered_image = extract_image(page, url)
                 if discovered_image:
