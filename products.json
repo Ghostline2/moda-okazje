@@ -822,5 +822,110 @@
         "price_status": "pending"
       }
     ]
+  },
+  {
+    "name": "Niebieskie jeansy baggy Cropp 531HX-55J",
+    "category": "Spodnie",
+    "brand": "Cropp",
+    "gender": "Damskie",
+    "image": "https://static.cropp.com/media/catalog/product/cache/1200/a4e40ebdc3e371adff845072e1c73f37/5/3/531HX-55J-060-1-1176883_1.jpg",
+    "offers": [
+      {
+        "shop": "Cropp",
+        "url": "https://www.cropp.com/pl/pl/niebieskie-jeansy-baggy-531hx-55j",
+        "aff": "",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jeansy super baggy Cropp 822FO-50J",
+    "category": "Spodnie",
+    "brand": "Cropp",
+    "gender": "Męskie",
+    "image": "https://static.cropp.com/media/catalog/product/cache/1200/a4e40ebdc3e371adff845072e1c73f37/8/2/822FO-50J-002-1-1279431.jpg",
+    "offers": [
+      {
+        "shop": "Cropp",
+        "url": "https://www.cropp.com/pl/pl/jeansy-super-baggy-822fo-50j",
+        "aff": "",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jeansy boyfriend loose fit Cropp 017KA-59M",
+    "category": "Spodnie",
+    "brand": "Cropp",
+    "gender": "Damskie",
+    "image": "https://static.cropp.com/media/catalog/product/cache/1200/a4e40ebdc3e371adff845072e1c73f37/0/1/017KA-59M-060-1-1302946_1.jpg",
+    "offers": [
+      {
+        "shop": "Cropp",
+        "url": "https://www.cropp.com/pl/pl/jeansy-boyfriend-loose-fit-017ka-59m",
+        "aff": "",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Czarne jeansy regular Cropp 061ML-99J",
+    "category": "Spodnie",
+    "brand": "Cropp",
+    "gender": "Męskie",
+    "image": "https://static.cropp.com/media/catalog/product/cache/1200/a4e40ebdc3e371adff845072e1c73f37/0/6/061ML-99J-001-1-1390907.jpg",
+    "offers": [
+      {
+        "shop": "Cropp",
+        "url": "https://www.cropp.com/pl/pl/czarne-jeansy-regular-z-efektem-sprania-061ml-99j",
+        "aff": "",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jasnoniebieskie jeansy regular Cropp 061ML-50J",
+    "category": "Spodnie",
+    "brand": "Cropp",
+    "gender": "Męskie",
+    "image": "https://static.cropp.com/media/catalog/product/cache/1200/a4e40ebdc3e371adff845072e1c73f37/0/6/061ML-50J-060-1-1373512_1.jpg",
+    "offers": [
+      {
+        "shop": "Cropp",
+        "url": "https://www.cropp.com/pl/pl/jasnoniebieskie-jeansy-regular-z-efektem-sprania-061ml-50j",
+        "aff": "",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jeansy super baggy Cropp 822FO-50X",
+    "category": "Spodnie",
+    "brand": "Cropp",
+    "gender": "Męskie",
+    "image": "https://static.cropp.com/media/catalog/product/cache/1200/a4e40ebdc3e371adff845072e1c73f37/8/2/822FO-50X-002-1-1318914.jpg",
+    "offers": [
+      {
+        "shop": "Cropp",
+        "url": "https://www.cropp.com/pl/pl/jeansy-super-baggy-822fo-50x",
+        "aff": "",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Czarne jeansy super baggy Cropp 737HX-99J",
+    "category": "Spodnie",
+    "brand": "Cropp",
+    "gender": "Męskie",
+    "image": "https://static.cropp.com/media/catalog/product/cache/1200/a4e40ebdc3e371adff845072e1c73f37/7/3/737HX-99J-030-2-1355231.jpg",
+    "offers": [
+      {
+        "shop": "Cropp",
+        "url": "https://www.cropp.com/pl/pl/czarne-jeansy-super-baggy-2-737hx-99j",
+        "aff": "",
+        "price_status": "pending"
+      }
+    ]
   }
 ]
