@@ -24,5 +24,14 @@
   },
   "Czapki": {
     "image": "cat-czapki.svg"
+  },
+  "Skarpetki": {
+    "label": "Skarpetki"
+  },
+  "Torby": {
+    "label": "Torby i saszetki"
+  },
+  "Plecaki": {
+    "label": "Plecaki"
   }
 }
