@@ -375,5 +375,47 @@
         "last_attempt_at": "2026-12-25T20:32:23+00:00"
       }
     ]
+  },
+  {
+    "name": "Jeansy super baggy Cropp 822FO-09J",
+    "category": "Spodnie",
+    "brand": "Cropp",
+    "image": "https://static.cropp.com/media/catalog/product/cache/1200/a4e40ebdc3e371adff845072e1c73f37/8/2/822FO-09J-001-1-1320584.jpg",
+    "offers": [
+      {
+        "shop": "Cropp",
+        "url": "https://www.cropp.com/pl/pl/jeansy-super-baggy-822fo-09j",
+        "aff": "",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jeansy super baggy Cropp 822FO-99J",
+    "category": "Spodnie",
+    "brand": "Cropp",
+    "image": "https://static.cropp.com/media/catalog/product/cache/1200/a4e40ebdc3e371adff845072e1c73f37/8/2/822FO-99J-001-1-1283848.jpg",
+    "offers": [
+      {
+        "shop": "Cropp",
+        "url": "https://www.cropp.com/pl/pl/jeansy-super-baggy-822fo-99j",
+        "aff": "",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Niebieska bluza basic z kapturem Cropp 096ML-57X",
+    "category": "Bluzy",
+    "brand": "Cropp",
+    "image": "https://static.cropp.com/media/catalog/product/cache/1200/a4e40ebdc3e371adff845072e1c73f37/0/9/096ML-57X-001-1-1381233.jpg",
+    "offers": [
+      {
+        "shop": "Cropp",
+        "url": "https://www.cropp.com/pl/pl/niebieska-bluza-basic-z-kapturem-096ml-57x",
+        "aff": "",
+        "price_status": "pending"
+      }
+    ]
   }
 ]
