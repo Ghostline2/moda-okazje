@@ -779,7 +779,7 @@
         "url": "https://www.footlocker.pl/en/product/~/319222926480.html",
         "price_status": "ok",
         "last_attempt_at": "2026-12-25T21:03:51+00:00",
-        "price": 29.0,
+        "price": 29,
         "last_checked": "2026-12-25T21:03:51+00:00",
         "price_source": "JSON-LD Offer"
       }
@@ -813,7 +813,7 @@
         "url": "https://www.footlocker.pl/en/product/~/319643519401.html",
         "price_status": "ok",
         "last_attempt_at": "2026-12-25T21:03:51+00:00",
-        "price": 144.0,
+        "price": 144,
         "last_checked": "2026-12-25T21:03:51+00:00",
         "price_source": "JSON-LD Offer"
       }
@@ -831,7 +831,7 @@
         "url": "https://www.footlocker.pl/en/product/~/319222177110.html",
         "price_status": "ok",
         "last_attempt_at": "2026-12-25T21:03:51+00:00",
-        "price": 109.0,
+        "price": 109,
         "last_checked": "2026-12-25T21:03:51+00:00",
         "price_source": "JSON-LD Offer"
       }
@@ -849,7 +849,7 @@
         "url": "https://www.footlocker.pl/en/product/~/319251146010.html",
         "price_status": "ok",
         "last_attempt_at": "2026-12-25T21:03:51+00:00",
-        "price": 69.0,
+        "price": 69,
         "last_checked": "2026-12-25T21:03:51+00:00",
         "price_source": "JSON-LD Offer"
       }
@@ -1048,10 +1048,10 @@
         "url": "https://www.footlocker.pl/en/product/~/314218484104.html",
         "price_status": "ok",
         "last_attempt_at": "2026-12-25T21:03:51+00:00",
-        "price": 400.0,
+        "price": 400,
         "last_checked": "2026-12-25T21:03:51+00:00",
         "price_source": "JSON-LD Offer",
-        "regular_price": 799.0
+        "regular_price": 799
       }
     ]
   },
@@ -1067,10 +1067,10 @@
         "url": "https://www.footlocker.pl/en/product/~/314218837004.html",
         "price_status": "ok",
         "last_attempt_at": "2026-12-25T21:03:51+00:00",
-        "price": 270.0,
+        "price": 270,
         "last_checked": "2026-12-25T21:03:51+00:00",
         "price_source": "JSON-LD Offer",
-        "regular_price": 549.0
+        "regular_price": 549
       }
     ]
   },
@@ -1102,7 +1102,7 @@
         "url": "https://www.footlocker.pl/en/product/~/314219260404.html",
         "price_status": "ok",
         "last_attempt_at": "2026-12-25T21:03:51+00:00",
-        "price": 269.0,
+        "price": 269,
         "last_checked": "2026-12-25T21:03:51+00:00",
         "price_source": "JSON-LD Offer"
       }
@@ -1152,10 +1152,10 @@
         "url": "https://www.footlocker.pl/en/product/~/314109848904.html",
         "price_status": "ok",
         "last_attempt_at": "2026-12-25T21:03:51+00:00",
-        "price": 270.0,
+        "price": 270,
         "last_checked": "2026-12-25T21:03:51+00:00",
         "price_source": "JSON-LD Offer",
-        "regular_price": 619.0
+        "regular_price": 619
       }
     ]
   },
@@ -1188,6 +1188,214 @@
         "price_status": "not_found",
         "last_attempt_at": "2026-12-25T21:03:51+00:00",
         "last_error": "źródła strony podają różne ceny"
+      }
+    ]
+  },
+  {
+    "name": "Nike bluza Studio Fleece Oversize IM8502-001 czarna",
+    "category": "Bluzy",
+    "brand": "Nike",
+    "gender": "Damskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/bluzy/nike-bluza-z-kapturem-studio-fleece-oversize-czarny-im8502-001",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike bluza Studio Fleece Oversize IM8502-236 beżowa",
+    "category": "Bluzy",
+    "brand": "Nike",
+    "gender": "Damskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/bluzy/nike-bluza-z-kapturem-studio-fleece-oversize-bezowy-im8502-236",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike bluza Studio Fleece Oversize IM8502-658 bordowa",
+    "category": "Bluzy",
+    "brand": "Nike",
+    "gender": "Damskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/bluzy/nike-bluza-z-kapturem-studio-fleece-oversize-bordowy-im8502-658",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike bluza Studio Fleece Oversize GLS IU3725-237 brązowa",
+    "category": "Bluzy",
+    "brand": "Nike",
+    "gender": "Damskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/bluzy/nike-bluza-z-kapturem-studio-fleece-oversize-gls-brazowy-iu3725-237",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike bluza Studio Fleece Oversize GLS IU3725-051 szara",
+    "category": "Bluzy",
+    "brand": "Nike",
+    "gender": "Damskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/bluzy/nike-bluza-z-kapturem-studio-fleece-oversize-gls-szary-iu3725-051",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike P-6000 IO3496-103 białe",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Damskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/sneakersy/nike-p-6000-bialy-io3496-103",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike W P-6000 FV6603-101 srebrne",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Damskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/sneakersy/nike-w-p-6000-srebrny-fv6603-101",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Campus 00s W ID3172 szare",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/sneakersy/adidas-campus-00s-w-szary-id3172",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Campus 00s W JR3407 brązowe",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/sneakersy/adidas-campus-00s-w-brazowy-jr3407",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Campus 00s W IH4336 beżowe",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/sneakersy/adidas-campus-00s-w-bezowy-ih4336",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Campus 00s W GY0042 beżowe",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/sneakersy/adidas-campus-00s-w-bezowy-gy0042",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Campus 00s W KK0129 czarne",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/sneakersy/adidas-campus-00s-w-czarny-kk0129",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas bluza rozpinana Firebird TT KD3841 granatowa",
+    "category": "Bluzy",
+    "brand": "adidas",
+    "gender": "Męskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/adidas-bluza-rozpinana-firebird-tt-granatowy-kd3841",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
       }
     ]
   }
