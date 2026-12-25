@@ -224,7 +224,8 @@ function stats(url, cur) {
   let prev = null;
   for (let k = days.length - 1; k >= 0; k--) { if (Math.abs(h[days[k]] - cur) > 0.009) { prev = h[days[k]]; break; } }
   const drop = prev && prev > cur ? Math.round((prev - cur) / prev * 100) : 0;
-  const low = days.length >= 3 && cur <= Math.min(...days.map(d => h[d])) + 0.009;
+  const recent = days.slice(-30).map(d => Number(h[d])).filter(n => Number.isFinite(n) && n > 0);
+  const low = recent.length >= 3 && cur <= Math.min(...recent) + 0.009;
   return {drop, prev, low};
 }
 
@@ -243,7 +244,16 @@ function prep(p) {
     name: p.name || 'Produkt', image: p.image || '', category: p.category || DEFAULT_CAT,
     brand: p.brand || (BRAND_RE.find(([, re]) => re.test(nm)) || [''])[0],
     best, others: priced.slice(1), verified: true,
-    st: stats(best.url, best.price),
+    st: (() => {
+      const s = stats(best.url, best.price);
+      const regular = Number(best.regular_price);
+      if (Number.isFinite(regular) && regular > Number(best.price)) {
+        s.prev = regular;
+        s.drop = Math.round((regular - Number(best.price)) / regular * 100);
+      }
+      return s;
+    })(),
+    promo: (Number(best.regular_price) > Number(best.price)) || stats(best.url, best.price).drop >= 3,
     saving: priced.length > 1 && worst.price - priced[0].price >= 1 ? {amount: worst.price - priced[0].price, shop: worst.shop} : null
   };
 }
@@ -251,7 +261,7 @@ function prep(p) {
 function cardHTML(i, tag) {
   const link = safe(i.best.aff || i.best.url);
   const img = i.image ? `<img src="${esc(i.image)}" alt="${esc(i.name)}" loading="lazy">` : esc(i.category);
-  const badges = (tag ? `<span class="bdg hot">${tag}</span>` : '') + (i.st.drop >= 3 ? `<span class="bdg">-${i.st.drop}%</span>` : '') + (i.st.low ? '<span class="bdg low">Najniższa cena</span>' : '');
+  const badges = (tag ? `<span class="bdg hot">${tag}</span>` : '') + (i.promo ? `<span class="bdg">PROMOCJA -${i.st.drop}%</span>` : '') + (i.st.low ? '<span class="bdg low">Najniższa cena</span>' : '');
   const on = favs.has(i.key);
   return `<article class="card">
     <div class="pic">${img}<div class="bdgs">${badges}</div><button type="button" class="fav" data-key="${esc(i.key)}" aria-pressed="${on}" aria-label="${on ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'}">${on ? '♥' : '♡'}</button></div>
@@ -338,7 +348,7 @@ function fillBrands() {
 }
 
 function renderDeals() {
-  const d = items.filter(i => i.st.drop >= 5).sort((a, b) => b.st.drop - a.st.drop).slice(0, 8);
+  const d = items.filter(i => i.promo && i.st.drop >= 5).sort((a, b) => b.st.drop - a.st.drop).slice(0, 8);
   $('dealsSec').hidden = !d.length;
   $('deals').innerHTML = d.map((i, n) => cardHTML(i, n === 0 ? '🔥 Hit dnia' : '')).join('');
   bindImgs($('deals'));
