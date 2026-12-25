@@ -147,16 +147,20 @@ def extract_price(page):
     if not candidates:
         return None, None
 
-    best_priority = min(item[0] for item in candidates)
-    best = candidates
-    best = [item for item in best if item[0] == best_priority]
-    unique_prices = {round(item[1], 2) for item in best}
-    # Sprzeczne ceny z równie wiarygodnych źródeł = brak odczytu, nigdy wybór minimum.
-    if len(unique_prices) != 1:
-        return None, "sprzeczne źródła cen"
-    price = unique_prices.pop()
-    sources = ", ".join(sorted({item[2] for item in best}))
-    return round(price, 2), sources
+    # Potwierdzenie wymaga zgodności co najmniej dwóch niezależnych rodzin danych:
+    # metadane produktu, JSON-LD Offer i itemprop. Sam OG/meta nie wystarcza.
+    by_price = {}
+    for _, value, source in candidates:
+        family = "meta" if source in ("product:price:amount", "og:price:amount") else (
+            "jsonld" if source == "JSON-LD Offer" else "itemprop"
+        )
+        by_price.setdefault(round(value, 2), set()).add(family)
+
+    confirmed = [(price, families) for price, families in by_price.items() if len(families) >= 2]
+    if len(confirmed) != 1:
+        return None, "brak dwóch zgodnych, niezależnych źródeł ceny" if not confirmed else "sprzeczne źródła cen"
+    price, families = confirmed[0]
+    return price, "potwierdzone: " + " + ".join(sorted(families))
 
 
 def fetch(url):
