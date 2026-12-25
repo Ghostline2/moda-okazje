@@ -124,7 +124,7 @@ def extract_price(page):
             if isinstance(value, (dict, list)):
                 collect_offer(value)
 
-    script_pattern = r"""<script[^>]*type=["']application/ld\\+json["'][^>]*>(.*?)</script>"""
+    script_pattern = r"""<script[^>]*type=["']application/ld\+json["'][^>]*>(.*?)</script>"""
     for match in re.finditer(script_pattern, page, re.I | re.S):
         try:
             collect_offer(json.loads(html_lib.unescape(match.group(1)).strip()))
