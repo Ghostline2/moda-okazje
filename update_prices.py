@@ -105,12 +105,12 @@ def extract_price(page):
     parser = PageData()
     parser.feed(page)
     candidates = []
+    regular_candidates = []
 
-    # JSON-LD: konkretna oferta produktu, w walucie PLN.
+    # JSON-LD: aktywna cena oraz opcjonalna cena przekreślona.
     for payload in parser.jsonld:
         for node in walk(payload):
-            kinds = types_of(node)
-            if "offer" not in kinds:
+            if "offer" not in types_of(node):
                 continue
             currency = str(node.get("priceCurrency", "")).upper()
             availability = str(node.get("availability", "")).lower()
@@ -119,34 +119,49 @@ def extract_price(page):
             price = number(node.get("price"))
             if price is not None:
                 candidates.append((price, "JSON-LD Offer"))
+            specs = node.get("priceSpecification", [])
+            specs = specs if isinstance(specs, list) else [specs]
+            for spec in specs:
+                if not isinstance(spec, dict):
+                    continue
+                spec_currency = str(spec.get("priceCurrency") or currency).upper()
+                price_type = str(spec.get("priceType", "")).lower()
+                spec_price = number(spec.get("price"))
+                if spec_currency != "PLN" or spec_price is None:
+                    continue
+                if any(mark in price_type for mark in ("strikethroughprice", "listprice", "regularprice")):
+                    regular_candidates.append(spec_price)
+                elif price is None:
+                    candidates.append((spec_price, "JSON-LD PriceSpecification"))
 
     # Jawne metadane produktu. Wymagamy podanej waluty PLN.
     currencies = parser.meta.get("product:price:currency", []) + parser.meta.get("og:price:currency", [])
     if any(str(x).strip().upper() in ("PLN", "ZŁ", "PLN ") for x in currencies):
         for key in ("product:price:amount", "og:price:amount"):
             for raw in parser.meta.get(key, []):
-                price = number(raw)
-                if price is not None:
-                    candidates.append((price, "metadane ceny + PLN"))
+                value = number(raw)
+                if value is not None:
+                    candidates.append((value, "metadane ceny + PLN"))
 
     # Microdata: cena oraz waluta muszą być jawnie oznaczone.
     micro_currencies = parser.micro.get("pricecurrency", [])
     if any(str(x).strip().upper() == "PLN" for x in micro_currencies):
         for raw in parser.micro.get("price", []):
-            price = number(raw)
-            if price is not None:
-                candidates.append((price, "microdata price + PLN"))
+            value = number(raw)
+            if value is not None:
+                candidates.append((value, "microdata price + PLN"))
 
     if not candidates:
-        return None, "strona nie udostępnia obsługiwanej, jednoznacznej ceny PLN"
+        return None, "strona nie udostępnia obsługiwanej, jednoznacznej ceny PLN", None
 
-    # Gdy źródła się zgadzają, cena jest wiarygodna. Przy konflikcie nie zgadujemy.
-    distinct = {round(price, 2) for price, _ in candidates}
+    distinct = {round(value, 2) for value, _ in candidates}
     if len(distinct) != 1:
-        return None, "źródła strony podają różne ceny"
+        return None, "źródła strony podają różne ceny", None
     price = distinct.pop()
+    regular_distinct = {round(value, 2) for value in regular_candidates if value > price}
+    regular_price = regular_distinct.pop() if len(regular_distinct) == 1 else None
     sources = sorted({source for value, source in candidates if round(value, 2) == price})
-    return price, " / ".join(sources)
+    return price, " / ".join(sources), regular_price
 
 
 def fetch(url):
@@ -212,7 +227,7 @@ def main():
                 continue
 
             page, fetch_status = fetch(url)
-            price, source = extract_price(page) if page else (None, None)
+            price, source, regular_price = extract_price(page) if page else (None, None, None)
 
             if price is None:
                 offer["price_status"] = "not_found"
@@ -239,6 +254,10 @@ def main():
             offer["price_status"] = "ok"
             offer["last_checked"] = checked_at
             offer["price_source"] = source
+            if regular_price is not None and regular_price > price:
+                offer["regular_price"] = regular_price
+            else:
+                offer.pop("regular_price", None)
             offer.pop("last_error", None)
             offer.pop("detected_price", None)
             offer.pop("detected_price_source", None)
