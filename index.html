@@ -229,24 +229,21 @@ function stats(url, cur) {
 }
 
 function prep(p) {
-  // Najpierw pokazujemy ceny potwierdzone w ostatnim przebiegu.
-  // Gdy sklep chwilowo nie odpowiada, zachowujemy ostatnią znaną cenę,
-  // ale wyraźnie oznaczamy ją jako niepotwierdzoną.
+  // Pokazujemy wyłącznie oferty z ceną potwierdzoną podczas ostatniego sprawdzania.
   const allOffers = p.offers || [];
   const validPrice = o => Number.isFinite(Number(o.price)) && Number(o.price) > 0;
   const priced = allOffers.filter(o => o.price_status === 'ok' && validPrice(o))
     .sort((a, b) => Number(a.price) - Number(b.price));
-  const stale = allOffers.filter(o => o.price_status !== 'ok' && validPrice(o))
-    .sort((a, b) => Number(a.price) - Number(b.price));
-  const best = priced[0] || stale[0] || allOffers[0] || {};
+  if (!priced.length) return null;
+  const best = priced[0];
   const worst = priced[priced.length - 1];
   const nm = norm(p.name);
   return {
     key: (allOffers[0] && allOffers[0].url) || p.name,
     name: p.name || 'Produkt', image: p.image || '', category: p.category || DEFAULT_CAT,
     brand: p.brand || (BRAND_RE.find(([, re]) => re.test(nm)) || [''])[0],
-    best, others: priced.slice(1), verified: priced.length > 0, stale: priced.length === 0 && stale.length > 0,
-    st: priced.length ? stats(best.url, best.price) : {drop: 0, prev: null, low: false},
+    best, others: priced.slice(1), verified: true,
+    st: stats(best.url, best.price),
     saving: priced.length > 1 && worst.price - priced[0].price >= 1 ? {amount: worst.price - priced[0].price, shop: worst.shop} : null
   };
 }
@@ -261,8 +258,8 @@ function cardHTML(i, tag) {
     <div class="info">
       <div class="cat">${esc(i.category)}${i.brand ? ' · ' + esc(i.brand) : ''}</div>
       <div class="name">${esc(i.name)}</div>
-      <div class="price">${i.verified ? money(i.best.price) : i.stale ? 'Ostatnia znana: ' + money(i.best.price) : 'cena niezweryfikowana'}${i.st.prev && i.st.drop >= 3 ? `<s class="was">${money(i.st.prev)}</s>` : ''}</div>
-      <div class="shop">${i.verified ? 'Potwierdzono: ' + esc(i.best.shop) : i.stale ? 'Nie udało się teraz potwierdzić ceny · ' + esc(i.best.shop) : (i.best.shop ? 'Ostatni sklep: ' + esc(i.best.shop) : 'Brak potwierdzonej oferty')}</div>
+      <div class="price">${money(i.best.price)}${i.st.prev && i.st.drop >= 3 ? `<s class="was">${money(i.st.prev)}</s>` : ''}</div>
+      <div class="shop">Potwierdzono: ${esc(i.best.shop)}</div>
       ${i.saving ? `<div class="save">Taniej o ${money(i.saving.amount)} niż w ${esc(i.saving.shop)}</div>` : ''}
       <a class="btn" href="${esc(link)}" target="_blank" rel="sponsored nofollow noopener">Zobacz ofertę</a>
       ${i.others.length ? `<div class="others">Inne sprawdzone: ${i.others.map(o => esc(o.shop) + ' ' + money(o.price)).join(' · ')}</div>` : ''}
@@ -391,7 +388,7 @@ Promise.all([
   getJson('categories.json')
 ]).then(([data, h, c]) => {
   hist = h || {}; catCfg = c || {};
-  items = data.map(prep);
+  items = data.map(prep).filter(Boolean);
   fillBrands(); renderChips(); renderTiles(); renderFavs(); renderDeals(); renderGrid();
 }).catch(() => { $('grid').innerHTML = '<div class="empty">Nie udało się wczytać produktów. Spróbuj odświeżyć stronę.</div>'; });
 </script>
