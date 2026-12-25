@@ -531,7 +531,7 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
  const loader=new GLTFLoader();
  function initScene(){
   scene=new THREE.Scene();scene.background=new THREE.Color('#171719');
-  camera=new THREE.PerspectiveCamera(29,1,.1,100);camera.position.set(0,1.65,5.2);camera.lookAt(0,1.05,0);
+  camera=new THREE.PerspectiveCamera(29,1,.1,100);camera.position.set(0,1.75,7.1);camera.lookAt(0,1.6,0);
   renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
   renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -547,9 +547,38 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
   resize();window.addEventListener('resize',resize);
  }
  function resize(){if(!renderer||!camera)return;const w=canvas.clientWidth||600,h=canvas.clientHeight||480;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ let standIn=null;
+ function showMannequin(msg){
+  if(avatarRoot)return;
+  avatarRoot=new THREE.Group();standIn=avatarRoot;scene.add(avatarRoot);
+  const mat=new THREE.MeshPhysicalMaterial({color:'#cfc8be',roughness:.45,clearcoat:.4,clearcoatRoughness:.5});
+  const add=(geo,x,y,z=0)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;avatarRoot.add(m);return m;};
+  const limb=(a,b,r1,r2)=>{
+   const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);
+   const m=add(new THREE.CylinderGeometry(r2,r1,d.length(),32),0,0);
+   m.position.copy(A).add(B).multiplyScalar(.5);
+   m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
+   add(new THREE.SphereGeometry(r1,32,16),...a);add(new THREE.SphereGeometry(r2,32,16),...b);
+  };
+  const torso=[[0,1.42],[.23,1.45],[.27,1.58],[.21,1.82],[.27,2.1],[.33,2.3],[.27,2.42],[.1,2.48],[0,2.49]].map(p=>new THREE.Vector2(...p));
+  add(new THREE.LatheGeometry(torso,48),0,0).scale.z=.62;
+  add(new THREE.SphereGeometry(.19,48,32),0,2.76).scale.set(.9,1.18,.95);
+  limb([0,2.44,0],[0,2.62,0],.085,.075);
+  for(const s of [-1,1]){
+   limb([s*.33,2.3,0],[s*.45,1.86,0],.1,.07);limb([s*.45,1.86,0],[s*.53,1.42,.04],.07,.045);
+   add(new THREE.SphereGeometry(.065,24,16),s*.55,1.33,.05).scale.set(.75,1.4,.55);
+   limb([s*.14,1.5,0],[s*.19,.82,0],.135,.085);limb([s*.19,.82,0],[s*.23,.14,0],.085,.055);
+   add(new THREE.SphereGeometry(.1,32,16),s*.23,.07,.07).scale.set(.85,.65,1.7);
+  }
+  ready=true;status.textContent='MANEKIN 3D · GOTOWY';
+  document.getElementById('tryProductNote').textContent=msg;
+  updateHeight();
+ }
  function loadAvatar(){
   if(loading||avatarRoot)return;loading=true;status.textContent='POBIERANIE MODELU 3D…';
+  const slow=setTimeout(()=>showMannequin('Model postaci ładuje się długo, więc na razie pokazujemy manekin.'),12000);
   loader.load(MODEL_URL,gltf=>{
+   clearTimeout(slow);if(standIn){scene.remove(standIn);standIn=null;}
    avatarRoot=new THREE.Group();scene.add(avatarRoot);
    const person=gltf.scene;person.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.side=THREE.FrontSide;}}});
    const box=new THREE.Box3().setFromObject(person),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
@@ -557,15 +586,14 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
    person.position.set(-center.x*scale,-box.min.y*scale,-center.z*scale);
    avatarRoot.add(person);
    if(gltf.animations&&gltf.animations.length){mixer=new THREE.AnimationMixer(person);mixer.clipAction(gltf.animations[0]).play();}
-   camera.position.set(0,1.58,5.1);camera.lookAt(0,1.42,0);
-   ready=true;loading=false;status.textContent='MODEL REAL 3D · GOTOWY';
+      ready=true;loading=false;status.textContent='MODEL REAL 3D · GOTOWY';
    updateHeight();
    document.getElementById('tryProductNote').textContent='Załadowano teksturowaną postać 3D. Wybór produktu zapisuje go jako stylizację do podglądu — nie zmienia jeszcze siatki ubrania na dokładny model produktu.';
   },xhr=>{
-   if(xhr.total){const p=Math.round(xhr.loaded/xhr.total*100);status.textContent='MODEL 3D '+p+'%';}
+   if(!standIn&&xhr.total){const p=Math.round(xhr.loaded/xhr.total*100);status.textContent='MODEL 3D '+p+'%';}
   },err=>{
-   loading=false;status.textContent='NIE UDAŁO SIĘ ZAŁADOWAĆ 3D';
-   document.getElementById('tryProductNote').textContent='Model zewnętrzny nie odpowiedział. Sprawdź połączenie i odśwież stronę.';
+   clearTimeout(slow);loading=false;
+   showMannequin('Nie udało się pobrać modelu postaci, więc pokazujemy manekin.');
    console.error('GHOSTLINE avatar GLB load error',err);
   });
  }
@@ -585,8 +613,14 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
  function init(){
   if(ready||loading||!window.GHOSTLINE_ITEMS)return;
   try{
-   const favSel=document.getElementById('tryFavorite'),favs=window.GHOSTLINE_ITEMS.filter(i=>(window.GHOSTLINE_FAVS||new Set()).has(i.key));
+   const favSel=document.getElementById('tryFavorite');
+   const fillFavs=()=>{
+    const favs=window.GHOSTLINE_ITEMS.filter(i=>(window.GHOSTLINE_FAVS||new Set()).has(i.key)),cur=favSel.value;
    favSel.innerHTML='<option value="">Wybierz produkt z ♥ Ulubione</option>'+favs.map(i=>'<option value="'+String(i.key).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'+String(i.name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</option>').join('');
+    favSel.value=favs.some(i=>i.key===cur)?cur:'';
+   };
+   fillFavs();
+   document.addEventListener('click',e=>{if(e.target.closest('.fav'))setTimeout(fillFavs,0);});
    favSel.addEventListener('change',updateSelection);
    document.getElementById('tryHeight').addEventListener('input',()=>{document.getElementById('heightOut').textContent=document.getElementById('tryHeight').value+' cm';updateHeight();});
    document.getElementById('rotateModel').addEventListener('click',()=>turn+=Math.PI);
