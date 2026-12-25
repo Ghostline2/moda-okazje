@@ -174,47 +174,12 @@
   }
   @media (hover:none){.tile:hover{transform:none}.tile:hover:not([aria-pressed="true"]){box-shadow:none;border-color:var(--line)}}
 
-  /* ===== Kreator fitow ===== */
-  #fitSec{scroll-margin-top:100px;margin-top:38px}
-  [hidden]{display:none!important}
-  .fit-bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-  .fit-presets{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:10px;overflow-x:auto;padding-bottom:8px}
-  .fit-preset{text-align:left;background:var(--panel);color:var(--text);border:2px solid var(--line);padding:8px;font:inherit;cursor:pointer}
-  .fit-preset:hover{border-color:var(--acc)}
-  .fit-preset b{display:block;font-family:var(--head);text-transform:uppercase;font-size:14px;margin-top:8px}
-  .fit-preset small{color:var(--muted)}
-  .fit-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
-  .fit-thumbs img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff}
-  .fit-rows{list-style:none;margin:14px 0 0;padding:0;border:1px solid var(--line);background:var(--panel)}
-  .fit-row{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
-  .fit-slot{font-family:var(--head);font-size:12px;text-transform:uppercase}
-  .fit-empty{color:var(--muted)}
-  .fit-item{display:flex;gap:12px;align-items:center;min-width:0;font-size:13px;overflow-wrap:anywhere}
-  .fit-item img{width:64px;height:64px;object-fit:contain;background:#fff;flex:none}
-  .fit-item small{display:block;color:var(--acc);margin-top:4px}
-  .fit-actions{display:flex;gap:6px}
-  .fit-buy{background:var(--acc);color:#000;border-color:var(--acc);text-decoration:none;font-weight:700}
-  .fit-sum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 14px;border:2px solid var(--acc);margin-top:10px}
-  .fit-sum strong{font-family:var(--head);font-size:26px;color:var(--acc)}
-  .fit-sum p{margin:4px 0 0;color:var(--muted);font-size:12px}
-  #fitDialog{width:min(900px,94vw);max-height:86vh;background:var(--bg);color:var(--text);border:2px solid var(--acc);padding:16px}
-  #fitDialog::backdrop{background:rgba(0,0,0,.75)}
-  .fit-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .fit-head h3{font-family:var(--head);text-transform:uppercase;margin:0;font-size:16px}
-  #fitSearch{width:100%;margin:12px 0;padding:11px;background:var(--panel);color:var(--text);border:1px solid var(--line);font:inherit}
-  #fitList{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-  .fit-card{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--panel);color:var(--text);border:2px solid var(--line);padding:8px;font:inherit;font-size:12px;cursor:pointer}
-  .fit-card:hover{border-color:var(--acc)}
-  .fit-card img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff}
-  .fit-card b{color:var(--acc);margin-top:auto}
-  @media(max-width:700px){.fit-row{grid-template-columns:minmax(0,1fr)}.fit-actions{justify-content:flex-start}}
-
 </style>
 </head>
 <body>
 <header>
   <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
-  <div class="bar"><a class="logo" href="#top" aria-label="GHOSTLINE – strona główna"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M20 2C10.6 2 4.5 8.8 4.5 17.5V40l5.2-4.4L14.9 40l5.1-4.4 5.1 4.4 5.2-4.4 5.2 4.4V17.5C35.5 8.8 29.4 2 20 2Z" fill="currentColor"/><rect x="11.5" y="14" width="5.2" height="8" rx="2.6" fill="#0b0b0c"/><rect x="23.3" y="14" width="5.2" height="8" rx="2.6" fill="#0b0b0c"/><path d="M0 27.5h40" stroke="#0b0b0c" stroke-width="2.4"/></svg>GHOST<span>LINE</span></a><nav class="nav" aria-label="Nawigacja"><a href="#trendsSec" class="nav-hot">Trendy ↗</a><a href="#dealsSec">Promki</a><a href="#favSec">Ulubione ♥</a><a href="#catH">Kategorie</a><a href="#fitSec" class="nav-hot">Zbuduj fit ✦</a></nav><a class="favbtn" id="favBtn" href="#favSec" hidden aria-label="Przejdź do ulubionych">♥ <span id="favN">0</span></a></div>
+  <div class="bar"><a class="logo" href="#top" aria-label="GHOSTLINE – strona główna"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M20 2C10.6 2 4.5 8.8 4.5 17.5V40l5.2-4.4L14.9 40l5.1-4.4 5.1 4.4 5.2-4.4 5.2 4.4V17.5C35.5 8.8 29.4 2 20 2Z" fill="currentColor"/><rect x="11.5" y="14" width="5.2" height="8" rx="2.6" fill="#0b0b0c"/><rect x="23.3" y="14" width="5.2" height="8" rx="2.6" fill="#0b0b0c"/><path d="M0 27.5h40" stroke="#0b0b0c" stroke-width="2.4"/></svg>GHOST<span>LINE</span></a><nav class="nav" aria-label="Nawigacja"><a href="#trendsSec" class="nav-hot">Trendy ↗</a><a href="#dealsSec">Promki</a><a href="#favSec">Ulubione ♥</a><a href="#catH">Kategorie</a></nav><a class="favbtn" id="favBtn" href="#favSec" hidden aria-label="Przejdź do ulubionych">♥ <span id="favN">0</span></a></div>
 </header>
 
 <main class="wrap" id="top">
@@ -235,21 +200,7 @@
     <div class="trend-strip" id="trendStrip"></div>
   </section>
 
-  <section id="fitSec" aria-labelledby="fitH">
-    <div class="section-head"><h2 id="fitH">✦ Zbuduj swój fit</h2><span class="section-link">JAK KONFIGURATOR PC</span></div>
-    <p class="section-intro">Wybierz gotowy zestaw albo złóż własny. Każdą rzecz kupujesz w jej sklepie.</p>
-    <div class="fit-bar" role="group" aria-label="Dla kogo i skróty"><button type="button" class="chip" data-who="Męskie">Męskie</button><button type="button" class="chip" data-who="Damskie">Damskie</button><button type="button" class="chip" id="fitFromFavs">♥ Złóż z ulubionych</button></div>
-    <div class="fit-presets" id="fitPresets"></div>
-    <ul class="fit-rows" id="fitRows"></ul>
-    <div class="fit-sum"><div><strong id="fitTotal">0,00 zł</strong><p id="fitInfo" aria-live="polite"></p><p>Ceny bez dostawy, mogą się zmienić w sklepie.</p></div><button type="button" class="chip" id="fitClear">Wyczyść fit</button></div>
-    <dialog id="fitDialog" aria-labelledby="fitDialogTitle">
-      <div class="fit-head"><h3 id="fitDialogTitle">Wybierz</h3><button type="button" class="chip" id="fitClose">Zamknij ✕</button></div>
-      <input type="search" id="fitSearch" placeholder="Szukaj: jordan, nike, dunk..." aria-label="Szukaj w kategorii">
-      <div id="fitList"></div>
-    </dialog>
-  </section>
-
-  <section id="favSec" aria-labelledby="favH" hidden>
+  <section id="favSec" aria-labelledby="favH">
     <h2 id="favH">♥ Twoje ulubione</h2>
     <div class="deals" id="favs"></div>
   </section>
@@ -430,8 +381,8 @@ function renderTrends() {
 }
 function renderFavs() {
   const f = items.filter(i => favs.has(i.key));
-  $('favSec').hidden = !f.length; $('favBtn').hidden = !f.length; $('favN').textContent = f.length;
-  $('favs').innerHTML = f.map(i => cardHTML(i)).join('');
+  $('favBtn').hidden = !f.length; $('favN').textContent = f.length;
+  $('favs').innerHTML = f.length ? f.map(i => cardHTML(i)).join('') : '<div class="empty">Nie masz jeszcze ulubionych. Kliknij ♡ przy produkcie, a pojawi się tutaj.</div>';
   bindImgs($('favs'));
 }
 
@@ -512,7 +463,6 @@ Promise.all([
 }).catch(() => { $('grid').innerHTML = '<div class="empty">Nie udało się wczytać produktów. Spróbuj odświeżyć stronę.</div>'; });
 </script>
 
-<script src="fit.js?v=1"></script>
 
 </body>
 </html>
