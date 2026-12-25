@@ -927,5 +927,173 @@
         "price_status": "pending"
       }
     ]
+  },
+  {
+    "name": "Nike Air Force 1 Low",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://assets.footlocker.com/is/image/FLDM/314109772104_01?bfc=on&fmt=webp-alpha&hei=500&wid=500",
+    "offers": [
+      {
+        "shop": "Foot Locker",
+        "url": "https://www.footlocker.pl/en/product/~/314109772104.html",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "New Balance 740",
+    "category": "Buty",
+    "brand": "New Balance",
+    "gender": "Męskie",
+    "image": "https://assets.footlocker.com/is/image/FLDM/314218753904_02?bfc=on&fmt=webp-alpha&hei=500&wid=500",
+    "offers": [
+      {
+        "shop": "Foot Locker",
+        "url": "https://www.footlocker.pl/en/product/~/314218753904.html",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike P-6000",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://assets.footlocker.com/is/image/FLDM/314207585804_01?bfc=on&fmt=webp-alpha&hei=500&wid=500",
+    "offers": [
+      {
+        "shop": "Foot Locker",
+        "url": "https://www.footlocker.pl/en/product/~/314207585804.html",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "New Balance M1000",
+    "category": "Buty",
+    "brand": "New Balance",
+    "gender": "Męskie",
+    "image": "https://assets.footlocker.com/is/image/FLDM/314218484104_01?bfc=on&fmt=webp-alpha&hei=500&wid=500",
+    "offers": [
+      {
+        "shop": "Foot Locker",
+        "url": "https://www.footlocker.pl/en/product/~/314218484104.html",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Puma Fade Nitro LS",
+    "category": "Buty",
+    "brand": "Puma",
+    "gender": "Męskie",
+    "image": "https://assets.footlocker.com/is/image/FLDM/314218837004_01?bfc=on&fmt=webp-alpha&hei=500&wid=500",
+    "offers": [
+      {
+        "shop": "Foot Locker",
+        "url": "https://www.footlocker.pl/en/product/~/314218837004.html",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan AJ1 Mid",
+    "category": "Buty",
+    "brand": "Jordan",
+    "gender": "Męskie",
+    "image": "https://assets.footlocker.com/is/image/FLDM/314110025104_01?bfc=on&fmt=webp-alpha&hei=500&wid=500",
+    "offers": [
+      {
+        "shop": "Foot Locker",
+        "url": "https://www.footlocker.pl/en/product/~/314110025104.html",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Revolution 8",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://assets.footlocker.com/is/image/FLDM/314219260404_01?bfc=on&fmt=webp-alpha&hei=500&wid=500",
+    "offers": [
+      {
+        "shop": "Foot Locker",
+        "url": "https://www.footlocker.pl/en/product/~/314219260404.html",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "New Balance 2010",
+    "category": "Buty",
+    "brand": "New Balance",
+    "gender": "Męskie",
+    "image": "https://assets.footlocker.com/is/image/FLDM/314209850404_01?bfc=on&fmt=webp-alpha&hei=500&wid=500",
+    "offers": [
+      {
+        "shop": "Foot Locker",
+        "url": "https://www.footlocker.pl/en/product/~/314209850404.html",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 Mid",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://assets.footlocker.com/is/image/FLDM/314102223204_01?bfc=on&fmt=webp-alpha&hei=500&wid=500",
+    "offers": [
+      {
+        "shop": "Foot Locker",
+        "url": "https://www.footlocker.pl/en/product/~/314102223204.html",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Puma Hali 1",
+    "category": "Buty",
+    "brand": "Puma",
+    "gender": "Męskie",
+    "image": "https://assets.footlocker.com/is/image/FLDM/314109848904_01?bfc=on&fmt=webp-alpha&hei=500&wid=500",
+    "offers": [
+      {
+        "shop": "Foot Locker",
+        "url": "https://www.footlocker.pl/en/product/~/314109848904.html",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Purechill",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Męskie",
+    "image": "https://assets.footlocker.com/is/image/FLDM/314218358704_01?bfc=on&fmt=webp-alpha&hei=500&wid=500",
+    "offers": [
+      {
+        "shop": "Foot Locker",
+        "url": "https://www.footlocker.pl/en/product/~/314218358704.html",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Ava Edge",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://assets.footlocker.com/is/image/FLDM/314218698604_03?bfc=on&fmt=webp-alpha&hei=500&wid=500",
+    "offers": [
+      {
+        "shop": "Foot Locker",
+        "url": "https://www.footlocker.pl/en/product/~/314218698604.html",
+        "price_status": "pending"
+      }
+    ]
   }
 ]
