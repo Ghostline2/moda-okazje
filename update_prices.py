@@ -124,7 +124,7 @@ def extract_price(page):
             if isinstance(value, (dict, list)):
                 collect_offer(value)
 
-    script_pattern = r"<script[^>]*type=['\\"]application/ld\\+json['\\"][^>]*>(.*?)</script>"
+    script_pattern = r"""<script[^>]*type=["']application/ld\\+json["'][^>]*>(.*?)</script>"""
     for match in re.finditer(script_pattern, page, re.I | re.S):
         try:
             collect_offer(json.loads(html_lib.unescape(match.group(1)).strip()))
@@ -133,12 +133,12 @@ def extract_price(page):
 
     # itemprop=price jest użyteczne tylko wtedy, gdy podano PLN w tym samym elemencie.
     for match in re.finditer(
-        r"<[^>]*itemprop=['\\"]price['\\"][^>]*>",
+        r"""<[^>]*itemprop=["']price["'][^>]*>""",
         page, re.I
     ):
         tag = match.group(0)
-        currency = re.search(r"itemprop=['\\"]priceCurrency['\\"][^>]*content=['\\"]PLN['\\"]", page, re.I)
-        value_match = re.search(r"content=['\\"]([^'\\"]+)['\\"]", tag, re.I)
+        currency = re.search(r"""itemprop=["']priceCurrency["'][^>]*content=["']PLN["']""", page, re.I)
+        value_match = re.search(r"""content=["']([^"']+)["']""", tag, re.I)
         if value_match and currency:
             value = to_float(value_match.group(1))
             if value is not None:
