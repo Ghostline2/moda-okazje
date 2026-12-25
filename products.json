@@ -1398,5 +1398,341 @@
         "price_status": "pending"
       }
     ]
+  },
+  {
+    "name": "Nike Air Force 1 '07 LV8 IW3476-001 czarne",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_800311_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-lv8-czarny-iw3476-001",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike spodnie Club BB Jogger FN3787-014 czarne",
+    "category": "Spodnie",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_801009_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/spodnie/nike-spodnie-club-bb-jogger-czarny-fn3787-014",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Max 95 Big Bubble IM9605-001 czarne",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_IM9605001M_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-max-95-big-bubble-czarny-im9605-001",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Polar P OH HD LF7031 khaki",
+    "category": "Bluzy",
+    "brand": "adidas",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_809741_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/adidas-polar-p-oh-hd-khaki-lf7031",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike skarpety 3PPK Value Cotton Crew SX4508-101",
+    "category": "Skarpetki",
+    "brand": "Nike",
+    "gender": "Unisex",
+    "image": "https://i1.adis.ws/i/jpl/jd_SX4508101_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/akcesoria/skarpetki/nike-skarpety-3ppk-value-cotton-crew-bialy-sx4508-101",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike T-shirt Sportswear Club FD1184-015 czarny",
+    "category": "Koszulki",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_780040_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/t-shirty/nike-t-shirt-sportswear-club-czarny-fd1184-015",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan bluza z kapturem M J BRK ST PO HD BB IU0249-054 szara",
+    "category": "Bluzy",
+    "brand": "Jordan",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_800417_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/jordan-bluza-z-kapturem-m-j-brk-st-po-hd-bb-szary-iu0249-054",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike bluza M NK Club BB Crew FN3886-084 szara",
+    "category": "Bluzy",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_801010_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/bluzy/nike-bluza-m-nk-club-bb-crew-szary-fn3886-084",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "The North Face Glenclyffe NF0A8DAPP4W1 brązowe",
+    "category": "Buty",
+    "brand": "The North Face",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_NF0A8DAPP4W1MM_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/buty/buty-outdoor/the-north-face-glenclyffe-brazowy-nf0a8dapp4w1",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas spodnie SST Loose LL0838 brązowe",
+    "category": "Spodnie",
+    "brand": "adidas",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_819198_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/spodnie/adidas-spodnie-sst-loose-brazowy-ll0838",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "The North Face kurtka zimowa M High Shine NF0A8KS7JK31 czarna",
+    "category": "Kurtki",
+    "brand": "The North Face",
+    "gender": "Męskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_797329_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/ubrania/kurtki/the-north-face-kurtka-zimowa-m-high-shine-czarny-nf0a8ks7jk31",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 '07 LE CW2288-111 białe",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "https://sklep.sizeer.com/api/images/offer-1456997/seo/gallery/thumbnails/images/20/2027856/m2ce691b19858d90f2c0dbefd681b254c_454195_z_1.jpg",
+    "offers": [
+      {
+        "shop": "Sizeer",
+        "url": "https://sklep.sizeer.com/nike-air-force-1-07-le-meskie-sneakersy-bialy-cw2288-111",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan szorty Diamond HF9910-010 czarne",
+    "category": "Szorty",
+    "brand": "Jordan",
+    "gender": "Męskie",
+    "image": "https://sklep.sizeer.com/api/images/offer-1052209998/seo/gallery/thumbnails/images/47/4770764/m15bd96a1ed1d3a188c0dfbc669808ba5_520553_z_1.jpg",
+    "offers": [
+      {
+        "shop": "Sizeer",
+        "url": "https://sklep.sizeer.com/jordan-szorty-diamond-meskie-szorty-czarny-hf9910-010",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Handball Spezial W IF6490 brązowe",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "https://sklep.sizeer.com/api/images/offer-1029799460/seo/gallery/thumbnails/images/47/4741640/m42f479bc30e90ff3fc3dba0df39c2a19_509563_z_1.jpg",
+    "offers": [
+      {
+        "shop": "Sizeer",
+        "url": "https://sklep.sizeer.com/adidas-handball-spezial-w-damskie-sneakersy-brazowy-if6490",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 Low DD8959-100 białe",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Damskie",
+    "image": "https://sklep.sizeer.com/api/images/offer-1419995/seo/gallery/thumbnails/images/20/2040230/me7ba150b58b775b5393b2f6c18a741bf_454308_z_1.jpg",
+    "offers": [
+      {
+        "shop": "Sizeer",
+        "url": "https://sklep.sizeer.com/nike-air-force-1-low-damskie-sneakersy-bialy-dd8959-100",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Air Force 1 Flyknit 2.0 AV3042-001 multicolor",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Męskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "Sizeer",
+        "url": "https://sklep.sizeer.com/nike-air-force-1-flyknit-2-0-meskie-sneakersy-multicolor-av3042-001",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Reebok Club C 85 Vintage 100000317 kremowe",
+    "category": "Buty",
+    "brand": "Reebok",
+    "gender": "Męskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "Sizeer",
+        "url": "https://sklep.sizeer.com/reebok-club-c-85-vintage-meskie-sneakersy-kremowy-100000317",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Superstar II JI0079 czarne",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Męskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "Sizeer",
+        "url": "https://sklep.sizeer.com/adidas-superstar-ii-meskie-sneakersy-czarny-ji0079",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Samba Jane W JR1402 białe",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "Sizeer",
+        "url": "https://sklep.sizeer.com/adidas-samba-jane-w-damskie-sneakersy-bialy-jr1402",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Superstar II IH8659 białe",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Męskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "Sizeer",
+        "url": "https://sklep.sizeer.com/adidas-superstar-ii-meskie-sneakersy-bialy-ih8659",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Adistar XLG 2.0 KZ9155 czarne",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Męskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "Sizeer",
+        "url": "https://sklep.sizeer.com/adidas-adistar-xlg-2-0-meskie-sneakersy-czarny-kz9155",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
   }
 ]
