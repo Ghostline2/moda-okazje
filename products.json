@@ -7526,5 +7526,437 @@
         "price_status": "pending"
       }
     ]
+  },
+  {
+    "name": "UGG W Lo Lowmel 1168890-BLK czarne",
+    "category": "Buty",
+    "brand": "UGG",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_1168890BLKW_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/buty-casual/ugg-w-lo-lowmel-czarny-1168890blk",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike kurtka Therma-FIT Synfl Classic Puffer GLS IU3729-237 brązowa",
+    "category": "Kurtki",
+    "brand": "Nike",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_809013_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/kurtki-zimowe/nike-kurtka-therma-fit-synfl-classic-puffer-gls-brazowy-iu3729-237",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas spodnie Satin Zebra LI8295 multicolor",
+    "category": "Spodnie",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_812572_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/spodnie/adidas-spodnie-satin-zebra-multicolor-li8295",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas bluza rozpinana Satin Zebra LI8289 multicolor",
+    "category": "Bluzy",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_812571_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/bluzy/adidas-bluza-rozpinana-satin-zebra-multicolor-li8289",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan bluza z kapturem W Brooklyn Fleece IM7285-064 szara",
+    "category": "Bluzy",
+    "brand": "Jordan",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_IM7285064W_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/bluzy/jordan-bluza-z-kapturem-w-brooklyn-fleece-szary-im7285-064",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Hoodrich spodnie HA HW04260253 czarne",
+    "category": "Spodnie",
+    "brand": "Hoodrich",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_812620_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/spodnie/hoodrich-spodnie-ha-czarny-hw04260253",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Superstar II W LA5332 beżowe",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_LA5332WW_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/sneakersy/adidas-superstar-ii-w-bezowy-la5332",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Hoodrich bluza rozpinana z kapturem Pantha HW04260251 czarna",
+    "category": "Bluzy",
+    "brand": "Hoodrich",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_812619_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/bluzy/hoodrich-bluza-rozpinana-z-kapturem-pantha-czarny-hw04260251",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan WMNS Air Jordan 4 Retro HV0823-001 czarne",
+    "category": "Buty",
+    "brand": "Jordan",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_809098_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/sneakersy/jordan-wmns-air-jordan-4-retro-czarny-hv0823-001",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike bluza z kapturem Studio Fleece Oversize IZ0035-010 czarna",
+    "category": "Bluzy",
+    "brand": "Nike",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_809011_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/bluzy/nike-bluza-z-kapturem-studio-fleece-oversize-czarny-iz0035-010",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike bluza rozpinana Studio Fleece Crop IZ0036-051 szara",
+    "category": "Bluzy",
+    "brand": "Nike",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_809003_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/bluzy/nike-bluza-rozpinana-z-kapturem-studio-fleece-crop-szary-iz0036-051",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike spodnie Studio Fleece MR OH GLS IU3726-237 brązowe",
+    "category": "Spodnie",
+    "brand": "Nike",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_808994_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/spodnie/nike-spodnie-studio-fleece-mr-oh-gls-brazowy-iu3726-237",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan spodnie W Brooklyn Fleece Jogger IM7314-063 szare",
+    "category": "Spodnie",
+    "brand": "Jordan",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_IM7314063W_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/spodnie/jordan-spodnie-w-brooklyn-fleece-jogger-szary-im7314-063",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike W Shox TL AR3566-100 białe",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_133159_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/sneakersy/nike-shox-tl-bialy-ar3566-100",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike P-6000 IX7361-070 szare",
+    "category": "Buty",
+    "brand": "Nike",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_809565_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/sneakersy/nike-p-6000-szary-ix7361-070",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas spodnie Barrel Denim KX3671 niebieskie",
+    "category": "Spodnie",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_KX3671W_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/jeansy/adidas-spodnie-barrel-denim-niebieski-kx3671",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Vans Knu Skool VN0009QC6BT1 czarne damskie",
+    "category": "Buty",
+    "brand": "Vans",
+    "gender": "Damskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/trampki-i-tenisowki/vans-knu-skool-czarny-vn0009qc6bt1-5",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Unlike Humans sweter Thea ULHTW10924104 beżowy",
+    "category": "Swetry",
+    "brand": "Unlike Humans",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_812792_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/swetry/unlike-humans-sweter-thea-bezowy-ulhtw10924104",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Handball Spezial W LB0901 beżowe",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_LB0901WW_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/sneakersy/adidas-handball-spezial-w-bezowy-lb0901",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike T-shirt W NSW NK CHLL KNT MD CRP FV5508-010 czarny",
+    "category": "Koszulki",
+    "brand": "Nike",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_700669_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/t-shirty/nike-t-shirt-w-nsw-nk-chll-knt-md-crp-czarny-fv5508-010",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Superstar II W KZ7684 fioletowe",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_KZ7684WW_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/sneakersy/adidas-superstar-ii-w-fioletowy-kz7684",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Handball Spezial W KZ7620 beżowe",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/sneakersy/adidas-handball-spezial-w-bezowy-kz7620",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Samba OG W KZ7759 beżowe",
+    "category": "Buty",
+    "brand": "adidas",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_KZ7759WW_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/sneakersy/adidas-samba-og-w-bezowy-kz7759",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "UGG Tazzelle 1171393-CHE brązowe",
+    "category": "Buty",
+    "brand": "UGG",
+    "gender": "Damskie",
+    "image": "",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/buty/buty-zimowe/ugg-tazzelle-brazowy-1171393-che",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan T-shirt Essentials FN4500-101 biały",
+    "category": "Koszulki",
+    "brand": "Jordan",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_752054_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/t-shirty/jordan-t-shirt-essentials-bialy-fn4500-101",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Jordan T-shirt Essentials FN4500-011 czarny",
+    "category": "Koszulki",
+    "brand": "Jordan",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_762009_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/t-shirty/jordan-t-shirt-essentials-czarny-fn4500-011",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Unlike Humans spodnie Thea ULHTW10923358 brązowe",
+    "category": "Spodnie",
+    "brand": "Unlike Humans",
+    "gender": "Damskie",
+    "image": "https://i1.adis.ws/i/jpl/jd_812790_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/ubrania/spodnie/unlike-humans-spodnie-thea-brazowy-ulhtw10923358",
+        "aff": "",
+        "price": null,
+        "price_status": "pending"
+      }
+    ]
   }
 ]
