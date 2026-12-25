@@ -571,7 +571,6 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
    favSel.innerHTML='<option value="">Wybierz produkt z ♥ Ulubione</option>'+favs.map(i=>'<option value="'+String(i.key).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'+String(i.name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</option>').join('');
    favSel.addEventListener('change',updateSelection);
    document.getElementById('tryHeight').addEventListener('input',()=>{document.getElementById('heightOut').textContent=document.getElementById('tryHeight').value+' cm';updateHeight();});
-   document.getElementById('tryGender').addEventListener('change',()=>{document.getElementById('tryGender').value='neutral';document.getElementById('tryProductNote').textContent='W tej wersji dostępny jest jeden teksturowany model bazowy. Kolejne warianty postaci wymagają osobnych modeli 3D.';});
    document.getElementById('rotateModel').addEventListener('click',()=>turn+=Math.PI);
    document.getElementById('resetTryon').addEventListener('click',()=>{turn=0;document.getElementById('tryHeight').value=175;document.getElementById('heightOut').textContent='175 cm';updateHeight();});
    canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId);});
