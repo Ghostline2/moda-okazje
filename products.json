@@ -624,5 +624,173 @@
         "price_status": "pending"
       }
     ]
+  },
+  {
+    "name": "The North Face Rev Highline Beanie NF0A7WLA5IV1 Multikolor",
+    "category": "Czapki",
+    "brand": "The North Face",
+    "gender": "Unisex",
+    "image": "https://i1.adis.ws/i/jpl/jd_765269_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/akcesoria/czapki-zimowe/the-north-face-czapka-rev-highline-beanie-multicolor-nf0a7wla5iv1",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Peak Beanie HF0186-063 Szara",
+    "category": "Czapki",
+    "brand": "Nike",
+    "gender": "Unisex",
+    "image": "https://i1.adis.ws/i/jpl/jd_HF0186063_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/akcesoria/czapki-zimowe/nike-czapka-zimowa-u-nk-peak-beanie-tc-fut-f24-l-szary-hf0186-063",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Skarpety 3 Pack Low SX7678-100",
+    "category": "Skarpetki",
+    "brand": "Nike",
+    "gender": "Unisex",
+    "image": "https://i1.adis.ws/i/jpl/jd_120872_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/akcesoria/skarpetki/nike-skarpety-3-pack-low-bialy-sx7678-100",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Plecak Adicolor IJ0761 Czarny",
+    "category": "Plecaki",
+    "brand": "adidas",
+    "gender": "Unisex",
+    "image": "https://i1.adis.ws/i/jpl/jd_666860_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/akcesoria/plecaki/adidas-plecak-adicolor-czarny-ij0761",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas Torebka AC Festival KD7862 Brązowa",
+    "category": "Torby",
+    "brand": "adidas",
+    "gender": "Unisex",
+    "image": "https://i1.adis.ws/i/jpl/jd_KD7862_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/damskie/akcesoria/torby-i-torebki/adidas-torebka-ac-festival-brazowy-kd7862",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Plecak Heritage DC4244-364 Zielony",
+    "category": "Plecaki",
+    "brand": "Nike",
+    "gender": "Unisex",
+    "image": "https://i1.adis.ws/i/jpl/jd_DC4244364_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+    "offers": [
+      {
+        "shop": "JD Sports",
+        "url": "https://jdsports.pl/meskie/akcesoria/plecaki/nike-plecak-nk-heritage-zielony-dc4244-364",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "New Era 9FORTY MLB New York Yankees Black",
+    "category": "Czapki",
+    "brand": "New Era",
+    "gender": "Unisex",
+    "image": "https://assets.footlocker.com/is/image/FLDM/319330246680_01?bfc=on&fmt=webp-alpha&hei=500&wid=500",
+    "offers": [
+      {
+        "shop": "Foot Locker",
+        "url": "https://www.footlocker.pl/en/product/~/319330246680.html",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Foot Locker 3 Pack Active Dry Quarter Socks",
+    "category": "Skarpetki",
+    "brand": "Foot Locker",
+    "gender": "Unisex",
+    "image": "https://assets.footlocker.com/is/image/FLDM/319222926480_01?bfc=on&fmt=webp-alpha&hei=500&wid=500",
+    "offers": [
+      {
+        "shop": "Foot Locker",
+        "url": "https://www.footlocker.pl/en/product/~/319222926480.html",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "adidas 3 Pack Crew Socks",
+    "category": "Skarpetki",
+    "brand": "adidas",
+    "gender": "Unisex",
+    "image": "https://assets.footlocker.com/is/image/FLDM/319221073310_01?bfc=on&fmt=webp-alpha&hei=500&wid=500",
+    "offers": [
+      {
+        "shop": "Foot Locker",
+        "url": "https://www.footlocker.pl/en/product/~/319221073310.html",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Aura Cross-body Bag HF7038-013",
+    "category": "Torby",
+    "brand": "Nike",
+    "gender": "Unisex",
+    "image": "https://assets.footlocker.com/is/image/FLDM/319643519401_01?bfc=on&fmt=webp-alpha&hei=500&wid=500",
+    "offers": [
+      {
+        "shop": "Foot Locker",
+        "url": "https://www.footlocker.pl/en/product/~/319643519401.html",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "New Balance Quarter 6 Pack Socks",
+    "category": "Skarpetki",
+    "brand": "New Balance",
+    "gender": "Unisex",
+    "image": "https://images.footlocker.com/is/image/FLEU/319222177110?hei=250&wid=250",
+    "offers": [
+      {
+        "shop": "Foot Locker",
+        "url": "https://www.footlocker.pl/en/product/~/319222177110.html",
+        "price_status": "pending"
+      }
+    ]
+  },
+  {
+    "name": "Nike Everyday Cushioned Crew 3 Pack Socks",
+    "category": "Skarpetki",
+    "brand": "Nike",
+    "gender": "Unisex",
+    "image": "https://assets.footlocker.com/is/image/FLDM/319251146010_01?bfc=on&fmt=webp-alpha&hei=500&wid=500",
+    "offers": [
+      {
+        "shop": "Foot Locker",
+        "url": "https://www.footlocker.pl/en/product/~/319251146010.html",
+        "price_status": "pending"
+      }
+    ]
   }
 ]
