@@ -174,23 +174,28 @@
   }
   @media (hover:none){.tile:hover{transform:none}.tile:hover:not([aria-pressed="true"]){box-shadow:none;border-color:var(--line)}}
 
-  /* ===== Virtual Try-On: scena 3D ===== */
+  /* ===== Przymierzalnia 3D ===== */
   #tryonSec{scroll-margin-top:100px;margin-top:38px}
-  .tryon-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:16px;margin-top:16px}
-  .tryon-stage{position:relative;min-height:570px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 42%,#303036 0,#171719 53%,#0d0d0f 100%);display:flex;flex-direction:column;justify-content:space-between;padding:15px}
-  .stage-label,.stage-bottom{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}
-  #avatar3d{display:block;width:100%;height:490px;touch-action:pan-y;cursor:grab}
-  #avatar3d:active{cursor:grabbing}
-  .tryon-controls{border:1px solid var(--line);background:var(--panel);padding:20px;display:flex;flex-direction:column;gap:13px}
-  .tryon-controls h3{font-family:var(--head);font-size:15px;text-transform:uppercase;margin:0}
-  .tryon-controls label{display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
-  .tryon-controls select{width:100%;padding:11px;background:#0d0d0f;color:var(--text);border:1px solid var(--line);font:inherit}
-  .tryon-controls output{color:var(--acc);font-size:13px}
-  .tryon-controls input{width:100%;accent-color:var(--acc)}
-  .try-divider{height:1px;background:var(--line);margin:3px 0}
+  .try-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:16px;margin-top:16px;align-items:start}
+  .try-stage{position:relative;border:1px solid var(--line);background:#141417}
+  #tryCanvas{display:block;width:100%;height:640px;touch-action:pan-y;cursor:grab}
+  #tryCanvas:active{cursor:grabbing}
+  .try-top,.try-bottom{position:absolute;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--muted);pointer-events:none}
+  .try-top{top:14px}.try-bottom{bottom:12px}.try-bottom button{pointer-events:auto}
+  .try-panel{border:1px solid var(--line);background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+  .try-panel label{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+  .try-row{display:flex;gap:8px;margin-top:6px}
+  .try-row select{flex:1;min-width:0;padding:11px;background:#0d0d0f;color:var(--text);border:1px solid var(--line);font:inherit}
+  .try-row input[type=color]{width:46px;padding:2px;background:#0d0d0f;border:1px solid var(--line);cursor:pointer}
+  .try-panel input[type=range]{width:100%;accent-color:var(--acc)}
+  .try-panel output{color:var(--acc)}
   .try-reset{padding:13px;background:var(--acc);color:#000;border:0;font:700 12px var(--body);text-transform:uppercase;cursor:pointer}
-  .try-note{font-size:11px;color:var(--muted);line-height:1.5}
-  @media(max-width:700px){.tryon-layout{grid-template-columns:1fr}.tryon-stage{min-height:440px}#avatar3d{height:370px}}
+  .try-note{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+  #tryPicked{display:flex;flex-direction:column;gap:8px}
+  #tryPicked a{display:flex;gap:10px;align-items:center;color:var(--text);text-decoration:none;border:1px solid var(--line);padding:6px;font-size:12px}
+  #tryPicked img{width:52px;height:52px;object-fit:contain;background:#fff;flex:none}
+  #tryPicked b{display:block;color:var(--acc);margin-top:3px}
+  @media(max-width:760px){.try-layout{grid-template-columns:minmax(0,1fr)}#tryCanvas{height:480px}}
 
 </style>
 </head>
@@ -218,24 +223,25 @@
     <div class="trend-strip" id="trendStrip"></div>
   </section>
 
-  <section id="tryonSec" aria-labelledby="tryonH" class="tryon">
-    <div class="section-head"><h2 id="tryonH">✦ Virtual Try-On 3D</h2><span class="section-link">OBRACAJ · STYLIZUJ</span></div>
-    <p class="section-intro">Teksturowana, animowana postać 3D z pełnym modelem człowieka. Obracaj ją i wybieraj produkty z ulubionych do swojej listy stylizacji.</p>
-    <div class="tryon-layout">
-      <div class="tryon-stage">
-        <div class="stage-label"><span>GHOSTLINE / 3D FITTING ROOM</span><span id="threeStatus">ŁADOWANIE 3D…</span></div>
-        <canvas id="avatar3d" aria-label="Trójwymiarowy model do podglądu stylizacji"></canvas>
-        <div class="stage-bottom"><span>PRZECIĄGNIJ, ABY OBRÓCIĆ MODEL</span><button type="button" class="chip" id="rotateModel">Obróć ↻</button></div>
+  <section id="tryonSec" aria-labelledby="tryonH">
+    <div class="section-head"><h2 id="tryonH">✦ Przymierzalnia 3D</h2><span class="section-link">OBRACAJ · STYLIZUJ</span></div>
+    <p class="section-intro">Złóż zestaw z produktów ze sklepu i obejrzyj go na manekinie z każdej strony.</p>
+    <div class="try-layout">
+      <div class="try-stage">
+        <canvas id="tryCanvas" aria-label="Manekin 3D w wybranych ubraniach"></canvas>
+        <div class="try-top"><span>GHOSTLINE / FITTING ROOM</span><span id="tryStatus">ŁADOWANIE…</span></div>
+        <div class="try-bottom"><span>PRZECIĄGNIJ, ABY OBRÓCIĆ</span><button type="button" class="chip" id="tryRotate">Obróć ↻</button></div>
       </div>
-      <div class="tryon-controls">
-        <h3>Postać 3D</h3>
-        <label>Wysokość podglądu <output id="heightOut">175 cm</output><input id="tryHeight" type="range" min="150" max="200" value="175"></label>
-        <div class="try-divider"></div>
-        <h3>Twoje produkty</h3>
-        <label>Wybierz z ulubionych <select id="tryFavorite"><option value="">Wybierz produkt z ♥ Ulubione</option></select></label>
-        <p class="try-note" id="tryProductNote">Wczytuję teksturowaną postać 3D i Twoje zapisane produkty.</p>
-        <button type="button" class="try-reset" id="resetTryon">Resetuj widok</button>
-        <p class="try-note">Model postaci: Innerscene / MakeHuman, licencja CC0. Model pobiera się z zewnętrznego serwera (około 20 MB). Produkty ze sklepu nie mają automatycznie gotowych modeli 3D, więc ich wierne przymierzanie wymaga osobnych plików 3D.</p>
+      <div class="try-panel">
+        <label>Góra<span class="try-row"><select id="tryTop"><option value="basic">Bluza podstawowa</option><option value="none">Bez góry</option></select><input type="color" id="tryTopC" value="#2b2b30" aria-label="Kolor: Góra"></span></label>
+        <label>Dół<span class="try-row"><select id="tryBot"><option value="basic">Spodnie podstawowe</option><option value="none">Bez dołu</option></select><input type="color" id="tryBotC" value="#3d4f6b" aria-label="Kolor: Dół"></span></label>
+        <label>Buty<span class="try-row"><select id="tryShoe"><option value="basic">Buty podstawowe</option><option value="none">Bez butów</option></select><input type="color" id="tryShoeC" value="#e9e7e2" aria-label="Kolor: Buty"></span></label>
+        <label>Czapka<span class="try-row"><select id="tryCap"><option value="none">Bez czapki</option><option value="basic">Czapka podstawowa</option></select><input type="color" id="tryCapC" value="#1c1c1f" aria-label="Kolor: Czapka"></span></label>
+        <label>Wzrost <output id="heightOut">178 cm</output><input id="tryHeight" type="range" min="155" max="198" value="178"></label>
+        <label>Sylwetka<input id="tryBuild" type="range" min="88" max="122" value="100"></label>
+        <p class="try-note" id="tryNote">To poglądowa wizualizacja: pokazuje krój i kolor, bez nadruków i logo.</p>
+        <div id="tryPicked"></div>
+        <button type="button" class="try-reset" id="tryReset">Resetuj widok</button>
       </div>
     </div>
   </section>
@@ -485,7 +491,6 @@ $('brand').addEventListener('change', e => { brand = e.target.value; renderGrid(
 $('gender').addEventListener('change', e => { gender = e.target.value; renderGrid(); });
 
 
-function initTryon(){}
 
 const msg = ['GHOSTLINE', 'Najniższe ceny', 'Streetwear i sneakersy', 'Porównujemy sklepy', 'Ceny odświeżane automatycznie'];
 $('tick').innerHTML = [0, 1].map(() => msg.map(m => `<span>${m} ///</span>`).join('')).join('');
@@ -500,140 +505,11 @@ Promise.all([
   hist = h || {}; catCfg = c || {};
   items = data.map(prep).filter(Boolean);
   window.GHOSTLINE_ITEMS = items; window.GHOSTLINE_FAVS = favs;
-  fillBrands(); renderChips(); renderTiles(); renderTrends(); renderFavs(); renderDeals(); renderGrid(); initTryon(); window.dispatchEvent(new Event('gl-products-ready'));
+  fillBrands(); renderChips(); renderTiles(); renderTrends(); renderFavs(); renderDeals(); renderGrid(); window.dispatchEvent(new Event('gl-products-ready'));
 }).catch(() => { $('grid').innerHTML = '<div class="empty">Nie udało się wczytać produktów. Spróbuj odświeżyć stronę.</div>'; });
 </script>
 
-<script>
-(function(){
- const slider=document.getElementById('tryHeight');
- const output=document.getElementById('heightOut');
- const status=document.getElementById('threeStatus');
- if(slider&&output) slider.addEventListener('input',function(){
-   output.textContent=this.value+' cm';
-   window.dispatchEvent(new CustomEvent('ghostline-height-change',{detail:{height:Number(this.value)}}));
- });
- window.addEventListener('error',function(e){
-   if(status&&status.textContent==='ŁADOWANIE 3D…') status.textContent='BŁĄD ŁADOWANIA SILNIKA 3D';
- });
- setTimeout(function(){
-   if(status&&status.textContent==='ŁADOWANIE 3D…') status.textContent='SILNIK 3D NIE ODPOWIADA — odśwież stronę';
- },18000);
-})();
-</script>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
-(() => {
- const canvas=document.getElementById('avatar3d'),status=document.getElementById('threeStatus');
- let renderer,scene,camera,avatarRoot,turn=0,drag=false,lastX=0,mixer=null,clock=new THREE.Clock(),ready=false,loading=false;
- const MODEL_URL='https://www.innerscene.com/api/library/idle-standing-sam-3d-person-animated-1f9f1217/download';
- const loader=new GLTFLoader();
- function initScene(){
-  scene=new THREE.Scene();scene.background=new THREE.Color('#171719');
-  camera=new THREE.PerspectiveCamera(29,1,.1,100);camera.position.set(0,1.75,7.1);camera.lookAt(0,1.6,0);
-  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
-  renderer.outputColorSpace=THREE.SRGBColorSpace;
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
-  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  scene.add(new THREE.HemisphereLight('#e4e9f4','#332b2b',2.2));
-  const key=new THREE.DirectionalLight('#fff0df',3.1);key.position.set(-3,5,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
-  const fill=new THREE.DirectionalLight('#c3d4ff',1.25);fill.position.set(3,2,-3);scene.add(fill);
-  const floor=new THREE.Mesh(new THREE.CircleGeometry(1.7,48),new THREE.MeshStandardMaterial({color:'#25252a',roughness:.92}));
-  floor.rotation.x=-Math.PI/2;floor.position.y=0;floor.receiveShadow=true;scene.add(floor);
-  const halo=new THREE.Mesh(new THREE.TorusGeometry(1.25,.009,6,80),new THREE.MeshStandardMaterial({color:'#d7ff1f',metalness:.25,roughness:.55}));
-  halo.rotation.x=Math.PI/2;halo.position.y=.008;scene.add(halo);
-  resize();window.addEventListener('resize',resize);
- }
- function resize(){if(!renderer||!camera)return;const w=canvas.clientWidth||600,h=canvas.clientHeight||480;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
- let standIn=null;
- function showMannequin(msg){
-  if(avatarRoot)return;
-  avatarRoot=new THREE.Group();standIn=avatarRoot;scene.add(avatarRoot);
-  const mat=new THREE.MeshPhysicalMaterial({color:'#cfc8be',roughness:.45,clearcoat:.4,clearcoatRoughness:.5});
-  const add=(geo,x,y,z=0)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;avatarRoot.add(m);return m;};
-  const limb=(a,b,r1,r2)=>{
-   const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);
-   const m=add(new THREE.CylinderGeometry(r2,r1,d.length(),32),0,0);
-   m.position.copy(A).add(B).multiplyScalar(.5);
-   m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
-   add(new THREE.SphereGeometry(r1,32,16),...a);add(new THREE.SphereGeometry(r2,32,16),...b);
-  };
-  const torso=[[0,1.42],[.23,1.45],[.27,1.58],[.21,1.82],[.27,2.1],[.33,2.3],[.27,2.42],[.1,2.48],[0,2.49]].map(p=>new THREE.Vector2(...p));
-  add(new THREE.LatheGeometry(torso,48),0,0).scale.z=.62;
-  add(new THREE.SphereGeometry(.19,48,32),0,2.76).scale.set(.9,1.18,.95);
-  limb([0,2.44,0],[0,2.62,0],.085,.075);
-  for(const s of [-1,1]){
-   limb([s*.33,2.3,0],[s*.45,1.86,0],.1,.07);limb([s*.45,1.86,0],[s*.53,1.42,.04],.07,.045);
-   add(new THREE.SphereGeometry(.065,24,16),s*.55,1.33,.05).scale.set(.75,1.4,.55);
-   limb([s*.14,1.5,0],[s*.19,.82,0],.135,.085);limb([s*.19,.82,0],[s*.23,.14,0],.085,.055);
-   add(new THREE.SphereGeometry(.1,32,16),s*.23,.07,.07).scale.set(.85,.65,1.7);
-  }
-  ready=true;status.textContent='MANEKIN 3D · GOTOWY';
-  document.getElementById('tryProductNote').textContent=msg;
-  updateHeight();
- }
- function loadAvatar(){
-  if(loading||avatarRoot)return;loading=true;status.textContent='POBIERANIE MODELU 3D…';
-  const slow=setTimeout(()=>showMannequin('Model postaci ładuje się długo, więc na razie pokazujemy manekin.'),12000);
-  loader.load(MODEL_URL,gltf=>{
-   clearTimeout(slow);if(standIn){scene.remove(standIn);standIn=null;}
-   avatarRoot=new THREE.Group();scene.add(avatarRoot);
-   const person=gltf.scene;person.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.side=THREE.FrontSide;}}});
-   const box=new THREE.Box3().setFromObject(person),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
-   const scale=3.0/Math.max(size.y,0.001);person.scale.setScalar(scale);
-   person.position.set(-center.x*scale,-box.min.y*scale,-center.z*scale);
-   avatarRoot.add(person);
-   if(gltf.animations&&gltf.animations.length){mixer=new THREE.AnimationMixer(person);mixer.clipAction(gltf.animations[0]).play();}
-      ready=true;loading=false;status.textContent='MODEL REAL 3D · GOTOWY';
-   updateHeight();
-   document.getElementById('tryProductNote').textContent='Załadowano teksturowaną postać 3D. Wybór produktu zapisuje go jako stylizację do podglądu — nie zmienia jeszcze siatki ubrania na dokładny model produktu.';
-  },xhr=>{
-   if(!standIn&&xhr.total){const p=Math.round(xhr.loaded/xhr.total*100);status.textContent='MODEL 3D '+p+'%';}
-  },err=>{
-   clearTimeout(slow);loading=false;
-   showMannequin('Nie udało się pobrać modelu postaci, więc pokazujemy manekin.');
-   console.error('GHOSTLINE avatar GLB load error',err);
-  });
- }
- function updateHeight(){
-  if(!avatarRoot)return;
-  const h=Number(document.getElementById('tryHeight').value||175);
-  avatarRoot.scale.setScalar(.9+(h-150)/50*.2);
- }
- function updateSelection(){
-  const key=document.getElementById('tryFavorite').value;
-  const item=(window.GHOSTLINE_ITEMS||[]).find(x=>x.key===key);
-  const note=document.getElementById('tryProductNote');
-  if(item)note.textContent='Wybrano: '+item.name+'. Model człowieka jest prawdziwym modelem GLB, ale dokładne ubranie produktu wymaga osobnego pliku 3D od producenta — zdjęcie sklepu nie wystarczy do wiernego dopasowania.';
-  updateHeight();
- }
- function animate(){requestAnimationFrame(animate);const dt=clock.getDelta();if(mixer)mixer.update(Math.min(dt,.05));if(avatarRoot)avatarRoot.rotation.y=turn;if(renderer&&scene&&camera)renderer.render(scene,camera);}
- function init(){
-  if(ready||loading||!window.GHOSTLINE_ITEMS)return;
-  try{
-   const favSel=document.getElementById('tryFavorite');
-   const fillFavs=()=>{
-    const favs=window.GHOSTLINE_ITEMS.filter(i=>(window.GHOSTLINE_FAVS||new Set()).has(i.key)),cur=favSel.value;
-   favSel.innerHTML='<option value="">Wybierz produkt z ♥ Ulubione</option>'+favs.map(i=>'<option value="'+String(i.key).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'+String(i.name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</option>').join('');
-    favSel.value=favs.some(i=>i.key===cur)?cur:'';
-   };
-   fillFavs();
-   document.addEventListener('click',e=>{if(e.target.closest('.fav'))setTimeout(fillFavs,0);});
-   favSel.addEventListener('change',updateSelection);
-   document.getElementById('tryHeight').addEventListener('input',()=>{document.getElementById('heightOut').textContent=document.getElementById('tryHeight').value+' cm';updateHeight();});
-   document.getElementById('rotateModel').addEventListener('click',()=>turn+=Math.PI);
-   document.getElementById('resetTryon').addEventListener('click',()=>{turn=0;document.getElementById('tryHeight').value=175;document.getElementById('heightOut').textContent='175 cm';updateHeight();});
-   canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId);});
-   canvas.addEventListener('pointermove',e=>{if(!drag)return;turn+=(e.clientX-lastX)*.01;lastX=e.clientX;});
-   canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
-   initScene();loadAvatar();animate();
-  }catch(e){status.textContent='BŁĄD 3D';console.error(e);}
- }
- window.addEventListener('gl-products-ready',init);if(window.GHOSTLINE_ITEMS)init();
-})();
-</script>
+<script src="tryon.js?v=2"></script>
 
 </body>
 </html>
