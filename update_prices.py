@@ -3,6 +3,9 @@ import os
 import re
 import time
 import datetime
+import csv
+import gzip
+import io
 import html as html_lib
 from html.parser import HTMLParser
 from urllib.parse import urlparse, urljoin
@@ -250,7 +253,52 @@ def notify(message):
         print(f"TELEGRAM ERROR: {type(error).__name__}")
 
 
+def url_key(url):
+    """Ten sam produkt niezaleznie od www, parametrow i koncowego ukosnika."""
+    parts = urlparse((url or "").strip())
+    host = parts.netloc.lower()
+    return (host[4:] if host.startswith("www.") else host) + parts.path.rstrip("/").lower()
+
+
+def parse_feed(raw):
+    """Plik produktow Awin (CSV, czesto spakowany gzip) -> {klucz adresu: (cena, link afiliacyjny)}."""
+    if raw[:2] == b"\x1f\x8b":
+        raw = gzip.decompress(raw)
+    prices = {}
+    for row in csv.DictReader(io.StringIO(raw.decode("utf-8-sig", errors="replace"))):
+        if (row.get("currency") or "").strip().upper() != "PLN":
+            continue
+        if (row.get("in_stock") or "").strip() == "0":
+            continue
+        price = number(row.get("search_price"))
+        link = row.get("merchant_deep_link")
+        if price is None or not link:
+            continue
+        key = url_key(link)
+        # kilka rozmiarow pod jednym adresem: bierzemy najnizsza cene
+        if key not in prices or price < prices[key][0]:
+            prices[key] = (price, (row.get("aw_deep_link") or "").strip())
+    return prices
+
+
+def load_feed():
+    url = os.environ.get("AWIN_FEED_URL")
+    if not url:
+        return {}
+    try:
+        response = requests.get(url, timeout=120)
+        response.raise_for_status()
+        prices = parse_feed(response.content)
+        print(f"AWIN: wczytano {len(prices)} produktow")
+        return prices
+    except (requests.RequestException, OSError, csv.Error) as error:
+        # adres zawiera prywatny klucz, wiec nie wypisujemy go w logu
+        print(f"AWIN ERROR: {type(error).__name__}")
+        return {}
+
+
 def main():
+    feed = load_feed()
     checked_at = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
 
@@ -282,21 +330,29 @@ def main():
                 continue
 
             host = urlparse(url).netloc
-            if timeouts.get(host, 0) >= MAX_TIMEOUTS:
+            if url_key(url) not in feed and timeouts.get(host, 0) >= MAX_TIMEOUTS:
                 offer["price_status"] = "not_found"
                 offer["last_error"] = "sklep nie odpowiada botowi"
                 failed += 1
                 stats["fail"] += 1
                 continue
 
-            page, fetch_status = fetch(url)
-            timeouts[host] = timeouts.get(host, 0) + 1 if fetch_status == TIMEOUT_MSG else 0
+            from_feed = feed.get(url_key(url))
+            if from_feed:
+                page, fetch_status = None, "OK"
+                if from_feed[1]:
+                    offer["aff"] = from_feed[1]
+            else:
+                page, fetch_status = fetch(url)
+                timeouts[host] = timeouts.get(host, 0) + 1 if fetch_status == TIMEOUT_MSG else 0
             if page and not product.get("image"):
                 discovered_image = extract_image(page, url)
                 if discovered_image:
                     product["image"] = discovered_image
                     print(f"ZDJĘCIE OK | {shop} | {product.get('name', '')[:48]}")
             price, source, regular_price = extract_price(page) if page else (None, None, None)
+            if from_feed:
+                price, source = from_feed[0], "plik produktow Awin"
 
             if price is None:
                 offer["price_status"] = "not_found"
@@ -346,7 +402,8 @@ def main():
             print(f"OK | {shop} | {product.get('name', '')[:48]} | {price:.2f} PLN | {source}")
             updated += 1
             stats["ok"] += 1
-            time.sleep(1)
+            if not from_feed:
+                time.sleep(1)
 
     with open("products.json", "w", encoding="utf-8") as f:
         json.dump(products, f, ensure_ascii=False, indent=2)

@@ -29,6 +29,7 @@ jobs:
       - name: Sprawdź ceny
         run: python update_prices.py
         env:
+          AWIN_FEED_URL: ${{ secrets.AWIN_FEED_URL }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - name: Zapisz zmiany
