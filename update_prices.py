@@ -97,7 +97,7 @@ def extract_price(page):
     for key in ("product:price:amount", "og:price:amount"):
         value = to_float(meta_value(page, key))
         if value:
-            candidates.append((1, value, key))
+            candidates.append((2, value, key))
 
     script_pattern = r"<script[^>]*type=['\"]application/ld\+json['\"][^>]*>(.*?)</script>"
     for match in re.finditer(script_pattern, page, re.I | re.S):
@@ -122,7 +122,7 @@ def extract_price(page):
         for match in re.finditer(pattern, page, re.I):
             value = to_float(match.group(1))
             if value:
-                candidates.append((2, value, "JSON " + key))
+                candidates.append((1, value, "JSON " + key))
 
     visible_patterns = (
         (r"(?:aktualna cena|cena promocyjna|nasza cena)\s*[:：]?\s*(?:<[^>]*>\s*){0,3}([0-9][0-9\s\xa0]*(?:[,.][0-9]{2}))\s*(?:zł|PLN)", "widoczna cena promocyjna"),
@@ -133,7 +133,7 @@ def extract_price(page):
         if match:
             value = to_float(match.group(1))
             if value:
-                candidates.append((3 if index == 0 else 4, value, source))
+                candidates.append((1 if index == 0 else 4, value, source))
 
     if not candidates:
         return None, None
