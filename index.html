@@ -230,31 +230,29 @@ function stats(url, cur) {
 }
 
 function prep(p) {
-  // Pokazujemy wyłącznie oferty z ceną potwierdzoną podczas ostatniego sprawdzania.
-  const allOffers = p.offers || [];
-  const validPrice = o => Number.isFinite(Number(o.price)) && Number(o.price) > 0;
-  const priced = allOffers.filter(o => o.price_status === 'ok' && validPrice(o))
-    .sort((a, b) => Number(a.price) - Number(b.price));
-  if (!priced.length) return null;
-  const best = priced[0];
+  // Produkt pokazujemy także wtedy, gdy sklep nie udostępnia automatycznie ceny.
+  const allOffers = (p.offers || []).filter(o => o && (o.url || o.aff));
+  const validPrice = o => o.price_status === 'ok' && Number.isFinite(Number(o.price)) && Number(o.price) > 0;
+  const priced = allOffers.filter(validPrice).sort((a, b) => Number(a.price) - Number(b.price));
+  if (!allOffers.length) return null;
+  const best = priced[0] || allOffers[0];
+  const hasPrice = priced.length > 0;
   const worst = priced[priced.length - 1];
   const nm = norm(p.name);
+  const st = hasPrice ? stats(best.url, best.price) : {drop: 0, prev: null, low: false};
+  const regular = Number(best.regular_price);
+  if (hasPrice && Number.isFinite(regular) && regular > Number(best.price)) {
+    st.prev = regular;
+    st.drop = Math.round((regular - Number(best.price)) / regular * 100);
+  }
   return {
     key: (allOffers[0] && allOffers[0].url) || p.name,
     name: p.name || 'Produkt', image: p.image || '', category: p.category || DEFAULT_CAT,
     brand: p.brand || (BRAND_RE.find(([, re]) => re.test(nm)) || [''])[0],
-    best, others: priced.slice(1), verified: true,
-    st: (() => {
-      const s = stats(best.url, best.price);
-      const regular = Number(best.regular_price);
-      if (Number.isFinite(regular) && regular > Number(best.price)) {
-        s.prev = regular;
-        s.drop = Math.round((regular - Number(best.price)) / regular * 100);
-      }
-      return s;
-    })(),
-    promo: (Number(best.regular_price) > Number(best.price)) || stats(best.url, best.price).drop >= 3,
-    saving: priced.length > 1 && worst.price - priced[0].price >= 1 ? {amount: worst.price - priced[0].price, shop: worst.shop} : null
+    best, others: hasPrice ? priced.filter(o => o !== best) : [], hasPrice, verified: hasPrice,
+    st,
+    promo: hasPrice && ((Number(best.regular_price) > Number(best.price)) || st.drop >= 3),
+    saving: hasPrice && priced.length > 1 && worst.price - priced[0].price >= 1 ? {amount: worst.price - priced[0].price, shop: worst.shop} : null
   };
 }
 
@@ -268,8 +266,8 @@ function cardHTML(i, tag) {
     <div class="info">
       <div class="cat">${esc(i.category)}${i.brand ? ' · ' + esc(i.brand) : ''}</div>
       <div class="name">${esc(i.name)}</div>
-      <div class="price">${money(i.best.price)}${i.st.prev && i.st.drop >= 3 ? `<s class="was">${money(i.st.prev)}</s>` : ''}</div>
-      <div class="shop">Potwierdzono: ${esc(i.best.shop)}</div>
+      <div class="price">${i.hasPrice ? money(Number(i.best.price)) + (i.st.prev && i.st.drop >= 3 ? `<s class="was">${money(i.st.prev)}</s>` : '') : 'Cena niedostępna'}</div>
+      <div class="shop">${i.hasPrice ? 'Cena potwierdzona: ' : 'Nie udało się odczytać ceny · '}${esc(i.best.shop)}</div>
       ${i.saving ? `<div class="save">Taniej o ${money(i.saving.amount)} niż w ${esc(i.saving.shop)}</div>` : ''}
       <a class="btn" href="${esc(link)}" target="_blank" rel="sponsored nofollow noopener">Zobacz ofertę</a>
       ${i.others.length ? `<div class="others">Inne sprawdzone: ${i.others.map(o => esc(o.shop) + ' ' + money(o.price)).join(' · ')}</div>` : ''}
@@ -358,7 +356,7 @@ function renderGrid() {
   const words = norm(q).split(/\s+/).filter(Boolean);
   let list = items.filter(i =>
     (cat === 'all' || i.category === cat) &&
-    (budget === null || (i.best.price && (budget === 501 ? i.best.price > 500 : i.best.price <= budget))) &&
+    (budget === null || (i.hasPrice && (budget === 501 ? Number(i.best.price) > 500 : Number(i.best.price) <= budget))) &&
     (!brand || i.brand === brand) &&
     words.every(w => norm(i.name + ' ' + i.category + ' ' + i.brand + ' ' + (i.best.shop || '')).includes(w)));
   if (sort !== 'def') {
