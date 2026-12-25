@@ -26,12 +26,15 @@
     "image": "cat-czapki.svg"
   },
   "Skarpetki": {
-    "label": "Skarpetki"
+    "label": "Skarpetki",
+    "image": "cat-skarpetki.svg"
   },
   "Torby": {
-    "label": "Torby i saszetki"
+    "label": "Torby i saszetki",
+    "image": "cat-torby.svg"
   },
   "Plecaki": {
-    "label": "Plecaki"
+    "label": "Plecaki",
+    "image": "cat-plecaki.svg"
   }
 }
