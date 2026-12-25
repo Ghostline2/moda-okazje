@@ -177,7 +177,7 @@
   /* ===== Przymierzalnia 3D ===== */
   #tryonSec{scroll-margin-top:100px;margin-top:38px}
   .try-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:16px;margin-top:16px;align-items:start}
-  .try-stage{position:sticky;top:90px;border:1px solid var(--line);background:#141417}
+  .try-stage{position:relative;border:1px solid var(--line);background:#141417}
   #tryCanvas{display:block;width:100%;height:640px;touch-action:pan-y;cursor:grab}
   #tryCanvas:active{cursor:grabbing}
   .try-top,.try-bottom{position:absolute;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--muted);pointer-events:none}
@@ -189,6 +189,15 @@
   .try-row input[type=color]{width:46px;padding:2px;background:#0d0d0f;border:1px solid var(--line);cursor:pointer}
   .try-panel input[type=range]{width:100%;accent-color:var(--acc)}
   .try-panel output{color:var(--acc)}
+  .try-view{min-width:0}
+  .try-tabs{display:flex;gap:8px;margin-bottom:8px}
+  [hidden]{display:none!important}
+  #tryBoard{background:#fff;color:#111;min-height:640px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+  #tryBoard figure{margin:0;width:100%;display:flex;flex-direction:column;align-items:center}
+  #tryBoard img{max-width:100%;height:220px;object-fit:contain}
+  #tryBoard .p-cap img{height:100px}
+  #tryBoard .p-shoe img{height:150px}
+  #tryBoard figcaption{font-size:11px;color:#555}
   .try-h{font-family:var(--head);font-size:14px;text-transform:uppercase;margin:6px 0 0}
   .try-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px}
   .try-grid input,.try-grid select{width:100%;margin-top:6px;padding:10px;background:#0d0d0f;color:var(--text);border:1px solid var(--line);font:inherit}
@@ -231,10 +240,14 @@
     <div class="section-head"><h2 id="tryonH">✦ Przymierzalnia 3D</h2><span class="section-link">OBRACAJ · STYLIZUJ</span></div>
     <p class="section-intro">Złóż zestaw z produktów ze sklepu i obejrzyj go na manekinie z każdej strony.</p>
     <div class="try-layout">
+      <div class="try-view">
+      <div class="try-tabs" role="group" aria-label="Widok"><button type="button" class="chip" id="tabPhoto" aria-pressed="false">Prawdziwe zdjęcia</button><button type="button" class="chip" id="tab3d" aria-pressed="true">Manekin 3D</button></div>
+      <div id="tryBoard" hidden></div>
       <div class="try-stage">
         <canvas id="tryCanvas" aria-label="Manekin 3D w wybranych ubraniach"></canvas>
         <div class="try-top"><span>GHOSTLINE / FITTING ROOM</span><span id="tryStatus">ŁADOWANIE…</span></div>
         <div class="try-bottom"><span>PRZECIĄGNIJ, ABY OBRÓCIĆ</span><button type="button" class="chip" id="tryRotate">Obróć ↻</button></div>
+      </div>
       </div>
       <div class="try-panel">
         <label>Góra<span class="try-row"><select id="tryTop"><option value="basic">Bluza podstawowa</option><option value="none">Bez góry</option></select><input type="color" id="tryTopC" value="#2b2b30" aria-label="Kolor: Góra"></span></label>
@@ -518,7 +531,7 @@ Promise.all([
 }).catch(() => { $('grid').innerHTML = '<div class="empty">Nie udało się wczytać produktów. Spróbuj odświeżyć stronę.</div>'; });
 </script>
 
-<script src="tryon.js?v=4"></script>
+<script src="tryon.js?v=5"></script>
 
 </body>
 </html>

@@ -353,6 +353,23 @@ function showPicked() {
   }).join('');
 }
 
+/* zestaw ze zdjec sklepowych, ulozony od glowy do stop */
+function showBoard() {
+  const html = ['cap', 'top', 'bot', 'shoe'].map(slot => {
+    const i = chosen[slot];
+    return i && i.image ? `<figure class="p-${slot}"><img src="${esc(i.image)}" alt="${esc(i.name)}"><figcaption>${esc(i.name)}</figcaption></figure>` : '';
+  }).join('');
+  $('tryBoard').innerHTML = html || '<p>Wybierz produkty z list, a zobaczysz tu ich prawdziwe zdjęcia.</p>';
+  $('tryBoard').querySelectorAll('img').forEach(im => im.addEventListener('error', () => im.replaceWith(document.createTextNode('brak zdjęcia'))));
+}
+function view(photo) {
+  $('tryBoard').hidden = !photo;
+  canvas.parentElement.hidden = photo;
+  $('tabPhoto').setAttribute('aria-pressed', String(photo));
+  $('tab3d').setAttribute('aria-pressed', String(!photo));
+  if (!photo) draw();
+}
+
 function choose(slot) {
   const v = $(SLOTS[slot]).value;
   chosen[slot] = null;
@@ -367,11 +384,14 @@ function choose(slot) {
     if (c) { state.col[slot] = c; $(SLOTS[slot] + 'C').value = c; }
     $('tryNote').textContent = c ? 'Krój i kolor to przybliżenie na podstawie nazwy produktu.' : 'Nazwa produktu nie podaje koloru. Ustaw go w kwadracie obok listy, patrząc na zdjęcie.';
   }
-  showPicked(); draw();
+  showPicked(); showBoard(); if (chosen[slot]) view(true); else draw();
 }
 
 function init() {
-  if (!setup()) return;
+  $('tabPhoto').addEventListener('click', () => view(true));
+  $('tab3d').addEventListener('click', () => view(false));
+  showBoard();
+  if (!setup()) view(true);
   for (const slot in SLOTS) {
     $(SLOTS[slot]).addEventListener('change', () => choose(slot));
     $(SLOTS[slot] + 'C').addEventListener('input', e => { state.col[slot] = e.target.value; draw(); });
