@@ -1,196 +1,292 @@
-import json, os, re, time, datetime, html as ihtml, requests
+import json
+import os
+import re
+import time
+import datetime
+import html as html_lib
+from email.utils import parsedate_to_datetime
+
+import requests
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                  "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "User-Agent": "GHOSTLINE-price-checker/1.0 (contact: repository owner)",
+    "Accept": "text/html,application/xhtml+xml,application/ld+json;q=0.9,*/*;q=0.8",
     "Accept-Language": "pl-PL,pl;q=0.9,en;q=0.8",
 }
-S = requests.Session()
-S.headers.update(HEADERS)
+SESSION = requests.Session()
+SESSION.headers.update(HEADERS)
+TIMEOUT = (8, 20)
+MIN_PRICE = 1.0
+MAX_PRICE = 10000.0
+ALERT_DROP = 0.10
+# Duże skoki są zapisywane jako wymagające kontroli, a nie automatycznie publikowane.
+MAX_CHANGE_RATIO = 0.70
 
 
-def to_float(v):
-    s = str(v).replace("\xa0", "").replace(" ", "").replace(",", ".")
+def to_float(value):
+    if value is None or isinstance(value, bool):
+        return None
+    s = str(value).replace("\\xa0", "").replace(" ", "").strip()
+    if not s:
+        return None
+    if "," in s and "." in s:
+        # W polskich cenach kropka/ przecinek może być separatorem tysięcy.
+        if s.rfind(",") > s.rfind("."):
+            s = s.replace(".", "").replace(",", ".")
+        else:
+            s = s.replace(",", "")
+    else:
+        s = s.replace(",", ".")
     try:
-        x = float(s)
-        return x if x > 0 else None
-    except ValueError:
+        number = float(s)
+        return number if MIN_PRICE <= number <= MAX_PRICE else None
+    except (TypeError, ValueError):
         return None
 
 
-def collect(o, out):
-    """Zbiera (cena, czy_dostepne) ze wszystkich ofert w JSON-LD."""
-    if isinstance(o, dict):
-        p = o.get("price", o.get("lowPrice"))
-        if p is not None:
-            f = to_float(p)
-            if f:
-                out.append((f, "OutOfStock" not in str(o.get("availability", ""))))
-        for v in o.values():
-            collect(v, out)
-    elif isinstance(o, list):
-        for v in o:
-            collect(v, out)
-
-
-def meta(page, prop):
-    for pat in (
-        rf'<meta[^>]+(?:property|name)="{prop}"[^>]+content="([^"]+)"',
-        rf'<meta[^>]+content="([^"]+)"[^>]+(?:property|name)="{prop}"',
-    ):
-        m = re.search(pat, page)
-        if m:
-            return ihtml.unescape(m.group(1))
+def meta_value(page, key):
+    patterns = [
+        rf'<meta[^>]+(?:property|name)=["\\']{re.escape(key)}["\\'][^>]+content=["\\']([^"\\']+)',
+        rf'<meta[^>]+content=["\\']([^"\\']+)["\\'][^>]+(?:property|name)=["\\']{re.escape(key)}["\\']',
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, page, re.I)
+        if match:
+            return html_lib.unescape(match.group(1)).strip()
     return None
 
 
-def price_from_html(page):
-    found = []
-    for m in re.finditer(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', page, re.S):
-        try:
-            collect(json.loads(m.group(1)), found)
-        except Exception:
-            continue
-    if found:
-        in_stock = [p for p, ok in found if ok]
-        return min(in_stock or [p for p, _ in found]), "JSON-LD"
-    for prop in ("product:price:amount", "og:price:amount"):
-        v = meta(page, prop)
-        if v and to_float(v):
-            return to_float(v), prop
-    for pat, name in (
-        (r'itemprop="price"[^>]*content="([\d.,]+)"', "itemprop"),
-        (r'content="([\d.,]+)"[^>]*itemprop="price"', "itemprop"),
-        (r'"(?:price|salePrice|finalPrice|currentPrice|priceGross|special_price)"\s*:\s*"?([\d]+(?:[.,]\d+)?)"?', "json"),
-        (r'data-price="([\d.,]+)"', "data-price"),
-        (r'class="[^"]*(?:price|cena)[^"]*"[^>]*>\s*(?:<[^>]+>\s*)*([\d\s\u00a0]+[.,]\d{2})\s*(?:zł|PLN)?', "html-cena"),
+def walk_jsonld(node, candidates):
+    if isinstance(node, list):
+        for item in node:
+            walk_jsonld(item, candidates)
+        return
+    if not isinstance(node, dict):
+        return
+
+    types = node.get("@type", [])
+    if isinstance(types, str):
+        types = [types]
+    types = [str(t).lower() for t in types]
+
+    if any(t.endswith("offer") or t.endswith("aggregateoffer") for t in types):
+        currency = str(node.get("priceCurrency", "PLN")).upper()
+        availability = str(node.get("availability", "")).lower()
+        if currency in ("PLN", "ZŁ", "") and "outofstock" not in availability:
+            # Zwykła oferta ma pierwszeństwo przed widełkami AggregateOffer.
+            raw = node.get("price")
+            source = "JSON-LD Offer"
+            if raw is None and any(t.endswith("aggregateoffer") for t in types):
+                raw = node.get("lowPrice")
+                source = "JSON-LD AggregateOffer lowPrice"
+            price = to_float(raw)
+            if price is not None:
+                candidates.append((2, price, source))
+
+        spec = node.get("priceSpecification")
+        if isinstance(spec, dict):
+            spec_currency = str(spec.get("priceCurrency", "PLN")).upper()
+            spec_price = to_float(spec.get("price"))
+            if spec_price and spec_currency in ("PLN", "ZŁ", ""):
+                candidates.append((2, spec_price, "JSON-LD priceSpecification"))
+
+    for value in node.values():
+        if isinstance(value, (dict, list)):
+            walk_jsonld(value, candidates)
+
+
+def extract_price(page):
+    candidates = []
+
+    # Metadane produktu – zwykle zawierają cenę bieżącą.
+    for key in ("product:price:amount", "og:price:amount"):
+        value = to_float(meta_value(page, key))
+        if value:
+            candidates.append((1, value, key))
+
+    # JSON-LD: Product -> offers -> Offer/AggregateOffer.
+    for match in re.finditer(
+        r'<script[^>]*type=["\\']application/ld\\+json["\\'][^>]*>(.*?)</script>',
+        page, re.I | re.S
     ):
-        m = re.search(pat, page, re.I)
-        if m and to_float(m.group(1)):
-            return to_float(m.group(1)), name
-    return None, None
+        raw = html_lib.unescape(match.group(1)).strip()
+        try:
+            walk_jsonld(json.loads(raw), candidates)
+        except (ValueError, TypeError):
+            continue
 
+    # itemprop price, także gdy atrybuty są w innej kolejności.
+    for pattern in (
+        r'<[^>]+itemprop=["\\']price["\\'][^>]+content=["\\']([^"\\']+)',
+        r'<[^>]+content=["\\']([^"\\']+)["\\'][^>]+itemprop=["\\']price["\\']',
+    ):
+        for match in re.finditer(pattern, page, re.I):
+            value = to_float(match.group(1))
+            if value:
+                candidates.append((2, value, "itemprop price"))
 
-def price_from_text(text):
-    """Zapasowa metoda: czyta cenę z tekstowej wersji strony."""
-    m = re.search(r'Aktualna cena\s*([\d\s\u00a0]+[.,]\d{2})\s*zł', text)
-    if not m:
-        i = text.find("**Kolor:**")
-        seg = text[i:i + 300] if i >= 0 else text[:3000]
-        m = re.search(r'(\d[\d\s\u00a0]*[.,]\d{2})\s*zł', seg)
-    return to_float(m.group(1)) if m else None
+    # Jawne pola promocyjne w osadzonym JSON.
+    for key in ("salePrice", "finalPrice", "currentPrice", "specialPrice"):
+        pattern = rf'["\\']{key}["\\']\\s*:\\s*["\\']?([0-9]+(?:[.,][0-9]{{1,2}})?)'
+        for match in re.finditer(pattern, page, re.I):
+            value = to_float(match.group(1))
+            if value:
+                candidates.append((2, value, "JSON " + key))
+
+    # Czytelna cena obok słowa „Aktualna cena” / „Cena”.
+    visible_patterns = (
+        (r'(?:aktualna cena|cena promocyjna|nasza cena)\\s*[:：]?\\s*(?:<[^>]*>\\s*){0,3}([0-9][0-9\\s\\u00a0]*(?:[,.][0-9]{2}))\\s*(?:zł|PLN)', "widoczna cena promocyjna"),
+        (r'([0-9][0-9\\s\\u00a0]*(?:[,.][0-9]{2}))\\s*(?:zł|PLN)', "widoczna cena z walutą"),
+    )
+    for index, (pattern, source) in enumerate(visible_patterns):
+        match = re.search(pattern, page, re.I)
+        if match:
+            value = to_float(match.group(1))
+            if value:
+                candidates.append((3 if index == 0 else 4, value, source))
+
+    if not candidates:
+        return None, None
+
+    # Priorytet źródła, potem cena – nie bierzemy przypadkowego „price” z dowolnego JSON.
+    candidates.sort(key=lambda item: (item[0], item[1]))
+    _, price, source = candidates[0]
+    return round(price, 2), source
 
 
 def fetch(url):
-    """Zwraca (tekst, rodzaj) albo (None, powód)."""
-    status = "brak odpowiedzi"
-    for attempt in range(2):
-        try:
-            r = S.get(url, timeout=(8, 15))
-            if r.ok:
-                return r.text, "html"
-            status = f"HTTP {r.status_code}"
-        except Exception as e:
-            status = type(e).__name__
-            if "Timeout" in status:
-                break  # sklep nie odpowiada, nie ma sensu czekać drugi raz
-        time.sleep(2)
-    return None, status
-
-
-def fetch_text_fallback(url):
     try:
-        r = requests.get("https://r.jina.ai/" + url, timeout=30,
-                         headers={"Accept": "text/plain"})
-        if r.ok:
-            return r.text
-    except Exception:
-        pass
-    return None
+        response = SESSION.get(url, timeout=TIMEOUT, allow_redirects=True)
+        if response.status_code in (403, 404, 410, 429):
+            return None, f"HTTP {response.status_code}"
+        if response.status_code >= 500:
+            return None, f"HTTP {response.status_code}"
+        response.raise_for_status()
+        if "text/html" not in response.headers.get("Content-Type", "").lower():
+            return None, "odpowiedź nie jest HTML"
+        return response.text, "OK"
+    except requests.RequestException as error:
+        return None, f"{type(error).__name__}: {error}"
 
 
-TODAY = datetime.date.today().isoformat()
-
-
-def notify(text):
-    """Wysyła alert na Telegram (tylko jeśli ustawiono sekrety TELEGRAM_TOKEN i TELEGRAM_CHAT_ID)."""
-    token, chat = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-    if not (token and chat):
+def notify(message):
+    token = os.environ.get("TELEGRAM_TOKEN")
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID")
+    if not token or not chat_id:
         return
     try:
-        requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
-                      json={"chat_id": chat, "text": text}, timeout=15)
-    except Exception:
-        pass
+        response = requests.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            json={"chat_id": chat_id, "text": message, "disable_web_page_preview": True},
+            timeout=15,
+        )
+        if not response.ok:
+            print(f"TELEGRAM ERROR: HTTP {response.status_code}")
+    except requests.RequestException as error:
+        print(f"TELEGRAM ERROR: {error}")
 
 
 def main():
-    with open("products.json", encoding="utf-8") as f:
-        products = json.load(f)
+    today = datetime.date.today().isoformat()
+    checked_at = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    with open("products.json", encoding="utf-8") as file:
+        products = json.load(file)
     try:
-        with open("history.json", encoding="utf-8") as f:
-            history = json.load(f)
-    except Exception:
+        with open("history.json", encoding="utf-8") as file:
+            history = json.load(file)
+    except (OSError, ValueError):
         history = {}
 
-    for p in products:
-        for o in p["offers"]:
-            url = o["url"]
-            page, kind = fetch(url)
-            price = method = None
-            fb = ""
+    total = updated = failed = review = 0
+    for product in products:
+        offers = product.get("offers", [])
+        for offer in offers:
+            url = offer.get("url", "").strip()
+            if not url.startswith(("https://", "http://")):
+                offer["price_status"] = "invalid_url"
+                offer["last_checked"] = checked_at
+                offer["last_error"] = "Brak poprawnego adresu URL"
+                failed += 1
+                total += 1
+                continue
 
-            if page:
-                price, method = price_from_html(page)
-                if not p.get("image"):
-                    img = meta(page, "og:image")
-                    if img:
-                        p["image"] = img
-                if not p.get("name"):
-                    title = meta(page, "og:title")
-                    if title:
-                        p["name"] = title.split(" | ")[0].strip()
+            total += 1
+            page, status = fetch(url)
+            offer["last_checked"] = checked_at
+            price, source = extract_price(page) if page else (None, None)
 
             if price is None:
-                text = fetch_text_fallback(url)
-                if not text:
-                    fb = "zapas: brak odpowiedzi"
-                else:
-                    price = price_from_text(text)
-                    method = "tekst (zapas)"
-                    if price is None:
-                        fb = "zapas: brak ceny w tekście"
-                    if not p.get("image"):
-                        for im in re.findall(r'!\[[^\]]*\]\((https?://\S+?\.(?:jpg|jpeg|png|webp))\)', text):
-                            if "product" in im:
-                                p["image"] = im
-                                break
-                    if not p.get("name"):
-                        t = re.search(r'^Title:\s*(.+)$', text, re.M)
-                        if t:
-                            p["name"] = t.group(1).split(" | ")[0].strip()
+                offer["price_status"] = "not_found"
+                offer["last_error"] = status if not page else "Nie znaleziono wiarygodnej ceny w HTML"
+                print(f"BRAK  {offer.get('shop', '?')} | {product.get('name', '')[:45]} | {offer['last_error']}")
+                failed += 1
+                time.sleep(2)
+                continue
 
-            label = f'{o.get("shop", "?")} | {p.get("name", "")[:40]}'
-            if price:
-                old = o.get("price")
-                o["price"] = price
-                h = history.setdefault(url, {})
-                h[TODAY] = price
-                for d in sorted(h)[:-45]:
-                    del h[d]
-                if old and price <= old * 0.9:
-                    pct = round((old - price) / old * 100)
-                    notify(f"🔻 -{pct}%  {p.get('name', '')}\n{old:.2f} → {price:.2f} zł ({o.get('shop', '')})\n{o.get('aff') or url}")
-                print(f"OK    {label} -> {price:.2f} zł ({method})")
-            else:
-                print(f"BRAK  {label} -> nie znaleziono ceny (strona: {kind}; {fb})")
-            time.sleep(1)
+            old_price = to_float(offer.get("price"))
+            if old_price and abs(price - old_price) / old_price > MAX_CHANGE_RATIO:
+                offer["price_status"] = "review"
+                offer["last_error"] = f"Podejrzana zmiana: {old_price:.2f} -> {price:.2f} PLN"
+                offer["detected_price"] = price
+                offer["detected_price_source"] = source
+                print(f"KONTROLA {offer.get('shop', '?')} | {product.get('name', '')[:40]} | {offer['last_error']}")
+                review += 1
+                time.sleep(2)
+                continue
 
-    with open("products.json", "w", encoding="utf-8") as f:
-        json.dump(products, f, ensure_ascii=False, indent=2)
-    with open("history.json", "w", encoding="utf-8") as f:
-        json.dump(history, f, ensure_ascii=False, indent=1, sort_keys=True)
+            offer["price"] = price
+            offer["price_status"] = "ok"
+            offer["price_source"] = source
+            offer.pop("last_error", None)
+            offer.pop("detected_price", None)
+            offer.pop("detected_price_source", None)
+
+            price_history = history.setdefault(url, {})
+            price_history[today] = price
+            for day in sorted(price_history)[:-90]:
+                del price_history[day]
+
+            if old_price and price < old_price * (1 - ALERT_DROP):
+                percent = round((old_price - price) / old_price * 100)
+                notify(
+                    f"🔻 GHOSTLINE: -{percent}%\n{product.get('name', '')}\n"
+                    f"{old_price:.2f} -> {price:.2f} zł ({offer.get('shop', '')})\n{url}"
+                )
+
+            print(f"OK    {offer.get('shop', '?')} | {product.get('name', '')[:45]} | {price:.2f} PLN [{source}]")
+            updated += 1
+            time.sleep(2)  # spokojne tempo; nie obchodzimy blokad ani limitów.
+
+    # Zestawienie najtańszych ofert jest wyliczane z wszystkich poprawnie odczytanych sklepów.
+    for product in products:
+        valid = [
+            to_float(offer.get("price"))
+            for offer in product.get("offers", [])
+            if offer.get("price_status") == "ok" and to_float(offer.get("price"))
+        ]
+        if valid:
+            product["lowest_checked_price"] = min(valid)
+            product["offers_checked_at"] = checked_at
+
+    with open("products.json", "w", encoding="utf-8") as file:
+        json.dump(products, file, ensure_ascii=False, indent=2)
+        file.write("\n")
+    with open("history.json", "w", encoding="utf-8") as file:
+        json.dump(history, file, ensure_ascii=False, indent=1, sort_keys=True)
+        file.write("\n")
+
+    summary = (
+        f"GHOSTLINE: sprawdzono {total} ofert; poprawne: {updated}; "
+        f"brak odczytu: {failed}; do kontroli: {review}."
+    )
+    print(summary)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as file:
+            file.write("## Raport aktualizacji cen\n\n")
+            file.write(f"- Sprawdzone oferty: **{total}**\n")
+            file.write(f"- Odczytane ceny: **{updated}**\n")
+            file.write(f"- Brak odczytu: **{failed}**\n")
+            file.write(f"- Wymagają kontroli: **{review}**\n")
 
 
 if __name__ == "__main__":
