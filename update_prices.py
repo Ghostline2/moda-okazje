@@ -92,54 +92,71 @@ def walk_jsonld(node, candidates):
 
 
 def extract_price(page):
+    """Odczytuje wyłącznie jednoznaczne źródła bieżącej ceny; nie zgaduje z tekstu strony."""
     candidates = []
 
+    # Metadane cenowe produktu — zwykle aktualna cena sprzedaży.
     for key in ("product:price:amount", "og:price:amount"):
         value = to_float(meta_value(page, key))
-        if value:
-            candidates.append((2, value, key))
+        if value is not None:
+            candidates.append((1, value, key))
 
-    script_pattern = r"<script[^>]*type=['\"]application/ld\+json['\"][^>]*>(.*?)</script>"
+    # JSON-LD: akceptujemy wyłącznie konkretną ofertę Offer, nie AggregateOffer,
+    # priceSpecification ani lowPrice (mogą oznaczać widełki lub inne ceny).
+    def collect_offer(node):
+        if isinstance(node, list):
+            for item in node:
+                collect_offer(item)
+            return
+        if not isinstance(node, dict):
+            return
+        types = node.get("@type", [])
+        if isinstance(types, str):
+            types = [types]
+        types = [str(t).lower().split("/")[-1] for t in types]
+        if "offer" in types:
+            currency = str(node.get("priceCurrency", "")).upper()
+            availability = str(node.get("availability", "")).lower()
+            price = to_float(node.get("price"))
+            if currency == "PLN" and "outofstock" not in availability and price is not None:
+                candidates.append((2, price, "JSON-LD Offer"))
+        for value in node.values():
+            if isinstance(value, (dict, list)):
+                collect_offer(value)
+
+    script_pattern = r"<script[^>]*type=['\\"]application/ld\\+json['\\"][^>]*>(.*?)</script>"
     for match in re.finditer(script_pattern, page, re.I | re.S):
-        raw = html_lib.unescape(match.group(1)).strip()
         try:
-            walk_jsonld(json.loads(raw), candidates)
+            collect_offer(json.loads(html_lib.unescape(match.group(1)).strip()))
         except (ValueError, TypeError):
             continue
 
-    itemprop_patterns = (
-        r"<[^>]+itemprop=['\"]price['\"][^>]+content=['\"]([^'\"]+)",
-        r"<[^>]+content=['\"]([^'\"]+)['\"][^>]+itemprop=['\"]price['\"]",
-    )
-    for pattern in itemprop_patterns:
-        for match in re.finditer(pattern, page, re.I):
-            value = to_float(match.group(1))
-            if value:
-                candidates.append((2, value, "itemprop price"))
-
-    for key in ("salePrice", "finalPrice", "currentPrice", "specialPrice"):
-        pattern = rf"['\"]{key}['\"]\s*:\s*['\"]?([0-9]+(?:[.,][0-9]{{1,2}})?)"
-        for match in re.finditer(pattern, page, re.I):
-            value = to_float(match.group(1))
-            if value:
-                candidates.append((1, value, "JSON " + key))
-
-    visible_patterns = (
-        (r"(?:aktualna cena|cena promocyjna|nasza cena)\s*[:：]?\s*(?:<[^>]*>\s*){0,3}([0-9][0-9\s\xa0]*(?:[,.][0-9]{2}))\s*(?:zł|PLN)", "widoczna cena promocyjna"),
-        (r"([0-9][0-9\s\xa0]*(?:[,.][0-9]{2}))\s*(?:zł|PLN)", "widoczna cena z walutą"),
-    )
-    for index, (pattern, source) in enumerate(visible_patterns):
-        match = re.search(pattern, page, re.I)
-        if match:
-            value = to_float(match.group(1))
-            if value:
-                candidates.append((1 if index == 0 else 4, value, source))
+    # itemprop=price jest użyteczne tylko wtedy, gdy podano PLN w tym samym elemencie.
+    for match in re.finditer(
+        r"<[^>]*itemprop=['\\"]price['\\"][^>]*>",
+        page, re.I
+    ):
+        tag = match.group(0)
+        currency = re.search(r"itemprop=['\\"]priceCurrency['\\"][^>]*content=['\\"]PLN['\\"]", page, re.I)
+        value_match = re.search(r"content=['\\"]([^'\\"]+)['\\"]", tag, re.I)
+        if value_match and currency:
+            value = to_float(value_match.group(1))
+            if value is not None:
+                candidates.append((3, value, "itemprop price PLN"))
 
     if not candidates:
         return None, None
-    candidates.sort(key=lambda item: (item[0], item[1]))
-    _, price, source = candidates[0]
-    return round(price, 2), source
+
+    best_priority = min(item[0] for item in candidates)
+    best = candidates
+    best = [item for item in best if item[0] == best_priority]
+    unique_prices = {round(item[1], 2) for item in best}
+    # Sprzeczne ceny z równie wiarygodnych źródeł = brak odczytu, nigdy wybór minimum.
+    if len(unique_prices) != 1:
+        return None, "sprzeczne źródła cen"
+    price = unique_prices.pop()
+    sources = ", ".join(sorted({item[2] for item in best}))
+    return round(price, 2), sources
 
 
 def fetch(url):
@@ -190,7 +207,7 @@ def main():
         for offer in product.get("offers", []):
             url = offer.get("url", "").strip()
             total += 1
-            offer["last_checked"] = checked_at
+            offer["last_attempt_at"] = checked_at
 
             if not url.startswith(("https://", "http://")):
                 offer["price_status"] = "invalid_url"
@@ -199,7 +216,12 @@ def main():
                 continue
 
             page, status = fetch(url)
-            price, source = extract_price(page) if page else (None, None)
+            # Jeśli nazwa zawiera kod producenta, strona musi zawierać ten sam kod.
+            code_match = re.search(r"\\b[A-Z0-9]{2,}-[A-Z0-9-]{2,}\\b", product.get("name", "").upper())
+            code_ok = not code_match or (page is not None and code_match.group(0) in page.upper())
+            price, source = extract_price(page) if page and code_ok else (None, None)
+            if page and not code_ok:
+                status = "kod produktu nie zgadza się ze stroną"
 
             if price is None:
                 offer["price_status"] = "not_found"
@@ -222,6 +244,7 @@ def main():
 
             offer["price"] = price
             offer["price_status"] = "ok"
+            offer["last_checked"] = checked_at
             offer["price_source"] = source
             offer.pop("last_error", None)
             offer.pop("detected_price", None)
