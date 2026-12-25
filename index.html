@@ -229,15 +229,19 @@ function stats(url, cur) {
 }
 
 function prep(p) {
-  const priced = (p.offers || []).filter(o => o.price).sort((a, b) => a.price - b.price);
-  const best = priced[0] || (p.offers || [])[0] || {};
+  // Tylko oferty potwierdzone w ostatnim przebiegu mogą wpływać na najniższą cenę.
+  const priced = (p.offers || []).filter(o => o.price_status === 'ok' && Number.isFinite(Number(o.price)) && o.last_checked)
+    .sort((a, b) => Number(a.price) - Number(b.price));
+  const allOffers = p.offers || [];
+  const best = priced[0] || allOffers[0] || {};
   const worst = priced[priced.length - 1];
   const nm = norm(p.name);
   return {
-    key: (p.offers && p.offers[0] && p.offers[0].url) || p.name,
+    key: (allOffers[0] && allOffers[0].url) || p.name,
     name: p.name || 'Produkt', image: p.image || '', category: p.category || DEFAULT_CAT,
     brand: p.brand || (BRAND_RE.find(([, re]) => re.test(nm)) || [''])[0],
-    best, others: priced.slice(1), st: stats(best.url, best.price),
+    best, others: priced.slice(1), verified: priced.length > 0,
+    st: priced.length ? stats(best.url, best.price) : {drop: 0, prev: null, low: false},
     saving: priced.length > 1 && worst.price - priced[0].price >= 1 ? {amount: worst.price - priced[0].price, shop: worst.shop} : null
   };
 }
@@ -252,11 +256,11 @@ function cardHTML(i, tag) {
     <div class="info">
       <div class="cat">${esc(i.category)}${i.brand ? ' · ' + esc(i.brand) : ''}</div>
       <div class="name">${esc(i.name)}</div>
-      <div class="price">${i.best.price ? money(i.best.price) : 'sprawdź cenę'}${i.st.prev && i.st.drop >= 3 ? `<s class="was">${money(i.st.prev)}</s>` : ''}</div>
-      <div class="shop">${i.best.shop ? 'Najtaniej w: ' + esc(i.best.shop) : ''}</div>
+      <div class="price">${i.verified ? money(i.best.price) : 'cena niezweryfikowana'}${i.st.prev && i.st.drop >= 3 ? `<s class="was">${money(i.st.prev)}</s>` : ''}</div>
+      <div class="shop">${i.verified ? 'Potwierdzono: ' + esc(i.best.shop) : (i.best.shop ? 'Ostatni sklep: ' + esc(i.best.shop) : 'Brak potwierdzonej oferty')}</div>
       ${i.saving ? `<div class="save">Taniej o ${money(i.saving.amount)} niż w ${esc(i.saving.shop)}</div>` : ''}
       <a class="btn" href="${esc(link)}" target="_blank" rel="sponsored nofollow noopener">Zobacz ofertę</a>
-      ${i.others.length ? `<div class="others">Inne: ${i.others.map(o => esc(o.shop) + ' ' + money(o.price)).join(' · ')}</div>` : ''}
+      ${i.others.length ? `<div class="others">Inne sprawdzone: ${i.others.map(o => esc(o.shop) + ' ' + money(o.price)).join(' · ')}</div>` : ''}
     </div></article>`;
 }
 
