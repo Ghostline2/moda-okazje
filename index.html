@@ -26,7 +26,25 @@
   .wrap{max-width:1200px;margin:auto;padding:0 18px}
 
   header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
-  .bar{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;max-width:1200px;margin:auto}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 18px;max-width:1200px;margin:auto}
+  .nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .nav a{font-size:13px;font-weight:700;text-decoration:none;text-transform:uppercase;letter-spacing:.5px;padding:9px 11px;color:var(--muted);border:1px solid transparent}
+  .nav a:hover,.nav a:focus-visible{color:var(--acc);border-color:var(--line)}
+  .nav a.nav-hot{color:#000;background:var(--acc);border-color:var(--acc)}
+  .hero-note,.section-intro{color:var(--muted);font-size:14px}
+  .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px}
+  .section-head h2{margin-bottom:14px}
+  .section-link{font-size:13px;font-weight:700;color:var(--acc);text-decoration:none;text-transform:uppercase}
+  .trend-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .trend-card{min-height:145px;position:relative;overflow:hidden;padding:16px;border:1px solid var(--line);background:linear-gradient(145deg,#222226,#101012);text-decoration:none;display:flex;flex-direction:column;justify-content:space-between}
+  .trend-card:after{content:attr(data-mark);position:absolute;right:9px;bottom:-24px;font-family:var(--head);font-size:86px;line-height:1;color:rgba(215,255,31,.13);transform:rotate(-9deg)}
+  .trend-card small,.trend-card b{position:relative;z-index:1}
+  .trend-card small{color:var(--acc);font-weight:700;text-transform:uppercase;letter-spacing:1px}
+  .trend-card b{font-family:var(--head);font-size:clamp(17px,2vw,23px);line-height:1.05;text-transform:uppercase;max-width:190px}
+  .trend-card:hover{border-color:var(--acc);transform:translateY(-2px)}
+  .quicknav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 8px}
+  .quicknav a{font-size:12px;text-transform:uppercase;font-weight:700;text-decoration:none;padding:8px 11px;border:1px solid var(--line);color:var(--muted)}
+  .quicknav a:hover{color:var(--acc);border-color:var(--acc)}
   .logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-size:24px;letter-spacing:1px;text-decoration:none}
   .logo svg{height:34px;width:auto;color:var(--acc);flex:none}
   .logo span{color:var(--acc)}
@@ -85,7 +103,12 @@
   .tile:hover,.tile[aria-pressed="true"]{border-color:var(--tfg,#d7ff1f);box-shadow:6px 6px 0 var(--tfg,#d7ff1f)}
   .tile:hover{transform:translate(-3px,-3px)}
   .favbtn{font-family:var(--head);text-decoration:none;border:2px solid var(--hot);color:var(--hot);padding:6px 12px}
-  #favSec,#dealsSec{scroll-margin-top:90px}
+  #favSec,#dealsSec,#trendsSec,#catH{scroll-margin-top:90px}
+  #favSec,#dealsSec,#trendsSec{margin-top:30px}
+  #favSec .deals,#dealsSec .deals{padding:4px 4px 14px}
+  #catH{margin-top:42px}
+  .grid{align-items:stretch}.card{min-width:0}.pic img{transition:transform .35s}.card:hover .pic img{transform:scale(1.035)}
+  .info .price{letter-spacing:-.7px}.favbtn{white-space:nowrap}
 
   /* ===== obniżki, ulubione, filtry ===== */
   .pic{position:relative}
@@ -116,6 +139,9 @@
     .bar{padding:10px 12px}
     .logo{font-size:20px;gap:8px}
     .logo svg{height:28px}
+    .bar{flex-wrap:wrap;gap:8px}.nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}.nav a{white-space:nowrap;padding:7px 9px;font-size:11px}
+    .trend-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.trend-card{min-height:125px;padding:12px}.trend-card b{font-size:17px}
+    .quicknav{gap:6px}.quicknav a{font-size:10px;padding:7px 8px}
     .ticker{font-size:11px}
     .hero{padding:26px 0 12px}
     h1{font-size:clamp(30px,10.5vw,46px);margin-bottom:16px}
@@ -151,7 +177,7 @@
 <body>
 <header>
   <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
-  <div class="bar"><a class="logo" href="#top" aria-label="GHOSTLINE – strona główna"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M20 2C10.6 2 4.5 8.8 4.5 17.5V40l5.2-4.4L14.9 40l5.1-4.4 5.1 4.4 5.2-4.4 5.2 4.4V17.5C35.5 8.8 29.4 2 20 2Z" fill="currentColor"/><rect x="11.5" y="14" width="5.2" height="8" rx="2.6" fill="#0b0b0c"/><rect x="23.3" y="14" width="5.2" height="8" rx="2.6" fill="#0b0b0c"/><path d="M0 27.5h40" stroke="#0b0b0c" stroke-width="2.4"/></svg>GHOST<span>LINE</span></a><a class="favbtn" id="favBtn" href="#favSec" hidden aria-label="Przejdź do ulubionych">♥ <span id="favN">0</span></a></div>
+  <div class="bar"><a class="logo" href="#top" aria-label="GHOSTLINE – strona główna"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M20 2C10.6 2 4.5 8.8 4.5 17.5V40l5.2-4.4L14.9 40l5.1-4.4 5.1 4.4 5.2-4.4 5.2 4.4V17.5C35.5 8.8 29.4 2 20 2Z" fill="currentColor"/><rect x="11.5" y="14" width="5.2" height="8" rx="2.6" fill="#0b0b0c"/><rect x="23.3" y="14" width="5.2" height="8" rx="2.6" fill="#0b0b0c"/><path d="M0 27.5h40" stroke="#0b0b0c" stroke-width="2.4"/></svg>GHOST<span>LINE</span></a><nav class="nav" aria-label="Nawigacja"><a href="#trendsSec" class="nav-hot">Trendy ↗</a><a href="#dealsSec">Promki</a><a href="#favSec">Ulubione ♥</a><a href="#catH">Kategorie</a></nav><a class="favbtn" id="favBtn" href="#favSec" hidden aria-label="Przejdź do ulubionych">♥ <span id="favN">0</span></a></div>
 </header>
 
 <main class="wrap" id="top">
@@ -161,7 +187,15 @@
       <input id="q" type="search" placeholder="Szukaj: samba, new balance, bluza..." aria-label="Szukaj produktu po nazwie" autocomplete="off">
       <button type="submit">Szukaj</button>
     </form>
+    <p class="hero-note">Sneakersy · streetwear · viralowe modele. Szukaj, porównuj i zapisuj swoje typy.</p>
     <div class="chips" id="chips" role="group" aria-label="Budżet"></div>
+    <nav class="quicknav" aria-label="Szybkie przejścia"><a href="#trendsSec">✦ Trendy teraz</a><a href="#dealsSec">↓ Promocje</a><a href="#favSec">♥ Ulubione</a><a href="#catH">Kategorie</a></nav>
+  </section>
+
+  <section id="trendsSec" aria-labelledby="trendsH">
+    <div class="section-head"><h2 id="trendsH">✦ Trendy teraz</h2><a class="section-link" href="#listH">Zobacz wszystkie →</a></div>
+    <p class="section-intro">Popularne modele i fasony, które warto sprawdzić.</p>
+    <div class="trend-strip" id="trendStrip"></div>
   </section>
 
   <section id="favSec" aria-labelledby="favH" hidden>
@@ -322,6 +356,25 @@ function renderTiles() {
   });
 }
 
+function renderTrends() {
+  const picks = [
+    {label:"UGG CORE", mark:"UGG", title:"UGG & cozy", terms:["ugg"]},
+    {label:"RETRO RUNNERS", mark:"90s", title:"Retro sneakers", terms:["p-6000","530","9060","1906","shox"]},
+    {label:"ADIDAS CLASSICS", mark:"3S", title:"Adidas icons", terms:["samba","spezial","gazelle","campus"]},
+    {label:"STREETWEAR FITS", mark:"FIT", title:"Baggy & oversized", terms:["barrel","baggy","oversize","fleece"]}
+  ];
+  $("trendStrip").innerHTML = picks.map(p => {
+    const n = items.filter(i => p.terms.some(t => norm(i.name).includes(norm(t)))).length;
+    return '<a class="trend-card" href="#listH" data-mark="' + esc(p.mark) + '" data-trend="' + esc(p.terms.join("|")) + '"><small>✦ ' + esc(p.label) + '</small><b>' + esc(p.title) + '</b><small>' + n + ' modeli w GHOSTLINE →</small></a>';
+  }).join("");
+  $("trendStrip").querySelectorAll("[data-trend]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); const terms = a.dataset.trend.split("|");
+    q = ""; $("q").value = ""; cat = "all"; budget = null; brand = ""; $("brand").value = "";
+    const matches = items.filter(i => terms.some(t => norm(i.name).includes(norm(t))));
+    $("grid").innerHTML = matches.length ? matches.map(i => cardHTML(i)).join("") : '<div class="empty">Dodajemy kolejne modele z tego trendu.</div>';
+    $("count").textContent = "(" + matches.length + ")"; bindImgs($("grid")); $("listH").scrollIntoView();
+  }));
+}
 function renderFavs() {
   const f = items.filter(i => favs.has(i.key));
   $('favSec').hidden = !f.length; $('favBtn').hidden = !f.length; $('favN').textContent = f.length;
@@ -397,7 +450,7 @@ Promise.all([
 ]).then(([data, h, c]) => {
   hist = h || {}; catCfg = c || {};
   items = data.map(prep).filter(Boolean);
-  fillBrands(); renderChips(); renderTiles(); renderFavs(); renderDeals(); renderGrid();
+  fillBrands(); renderChips(); renderTiles(); renderTrends(); renderFavs(); renderDeals(); renderGrid();
 }).catch(() => { $('grid').innerHTML = '<div class="empty">Nie udało się wczytać produktów. Spróbuj odświeżyć stronę.</div>'; });
 </script>
 </body>
