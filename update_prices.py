@@ -4,7 +4,6 @@ import re
 import time
 import datetime
 import html as html_lib
-from email.utils import parsedate_to_datetime
 
 import requests
 
@@ -19,18 +18,16 @@ TIMEOUT = (8, 20)
 MIN_PRICE = 1.0
 MAX_PRICE = 10000.0
 ALERT_DROP = 0.10
-# Duże skoki są zapisywane jako wymagające kontroli, a nie automatycznie publikowane.
 MAX_CHANGE_RATIO = 0.70
 
 
 def to_float(value):
     if value is None or isinstance(value, bool):
         return None
-    s = str(value).replace("\\xa0", "").replace(" ", "").strip()
+    s = str(value).replace("\xa0", "").replace(" ", "").strip()
     if not s:
         return None
     if "," in s and "." in s:
-        # W polskich cenach kropka/ przecinek może być separatorem tysięcy.
         if s.rfind(",") > s.rfind("."):
             s = s.replace(".", "").replace(",", ".")
         else:
@@ -46,8 +43,8 @@ def to_float(value):
 
 def meta_value(page, key):
     patterns = [
-        rf'<meta[^>]+(?:property|name)=["\\']{re.escape(key)}["\\'][^>]+content=["\\']([^"\\']+)',
-        rf'<meta[^>]+content=["\\']([^"\\']+)["\\'][^>]+(?:property|name)=["\\']{re.escape(key)}["\\']',
+        rf"<meta[^>]+(?:property|name)=['\"]{re.escape(key)}['\"][^>]+content=['\"]([^'\"]+)",
+        rf"<meta[^>]+content=['\"]([^'\"]+)['\"][^>]+(?:property|name)=['\"]{re.escape(key)}['\"]",
     ]
     for pattern in patterns:
         match = re.search(pattern, page, re.I)
@@ -73,7 +70,6 @@ def walk_jsonld(node, candidates):
         currency = str(node.get("priceCurrency", "PLN")).upper()
         availability = str(node.get("availability", "")).lower()
         if currency in ("PLN", "ZŁ", "") and "outofstock" not in availability:
-            # Zwykła oferta ma pierwszeństwo przed widełkami AggregateOffer.
             raw = node.get("price")
             source = "JSON-LD Offer"
             if raw is None and any(t.endswith("aggregateoffer") for t in types):
@@ -98,45 +94,39 @@ def walk_jsonld(node, candidates):
 def extract_price(page):
     candidates = []
 
-    # Metadane produktu – zwykle zawierają cenę bieżącą.
     for key in ("product:price:amount", "og:price:amount"):
         value = to_float(meta_value(page, key))
         if value:
             candidates.append((1, value, key))
 
-    # JSON-LD: Product -> offers -> Offer/AggregateOffer.
-    for match in re.finditer(
-        r'<script[^>]*type=["\\']application/ld\\+json["\\'][^>]*>(.*?)</script>',
-        page, re.I | re.S
-    ):
+    script_pattern = r"<script[^>]*type=['\"]application/ld\+json['\"][^>]*>(.*?)</script>"
+    for match in re.finditer(script_pattern, page, re.I | re.S):
         raw = html_lib.unescape(match.group(1)).strip()
         try:
             walk_jsonld(json.loads(raw), candidates)
         except (ValueError, TypeError):
             continue
 
-    # itemprop price, także gdy atrybuty są w innej kolejności.
-    for pattern in (
-        r'<[^>]+itemprop=["\\']price["\\'][^>]+content=["\\']([^"\\']+)',
-        r'<[^>]+content=["\\']([^"\\']+)["\\'][^>]+itemprop=["\\']price["\\']',
-    ):
+    itemprop_patterns = (
+        r"<[^>]+itemprop=['\"]price['\"][^>]+content=['\"]([^'\"]+)",
+        r"<[^>]+content=['\"]([^'\"]+)['\"][^>]+itemprop=['\"]price['\"]",
+    )
+    for pattern in itemprop_patterns:
         for match in re.finditer(pattern, page, re.I):
             value = to_float(match.group(1))
             if value:
                 candidates.append((2, value, "itemprop price"))
 
-    # Jawne pola promocyjne w osadzonym JSON.
     for key in ("salePrice", "finalPrice", "currentPrice", "specialPrice"):
-        pattern = rf'["\\']{key}["\\']\\s*:\\s*["\\']?([0-9]+(?:[.,][0-9]{{1,2}})?)'
+        pattern = rf"['\"]{key}['\"]\s*:\s*['\"]?([0-9]+(?:[.,][0-9]{{1,2}})?)"
         for match in re.finditer(pattern, page, re.I):
             value = to_float(match.group(1))
             if value:
                 candidates.append((2, value, "JSON " + key))
 
-    # Czytelna cena obok słowa „Aktualna cena” / „Cena”.
     visible_patterns = (
-        (r'(?:aktualna cena|cena promocyjna|nasza cena)\\s*[:：]?\\s*(?:<[^>]*>\\s*){0,3}([0-9][0-9\\s\\u00a0]*(?:[,.][0-9]{2}))\\s*(?:zł|PLN)', "widoczna cena promocyjna"),
-        (r'([0-9][0-9\\s\\u00a0]*(?:[,.][0-9]{2}))\\s*(?:zł|PLN)', "widoczna cena z walutą"),
+        (r"(?:aktualna cena|cena promocyjna|nasza cena)\s*[:：]?\s*(?:<[^>]*>\s*){0,3}([0-9][0-9\s\xa0]*(?:[,.][0-9]{2}))\s*(?:zł|PLN)", "widoczna cena promocyjna"),
+        (r"([0-9][0-9\s\xa0]*(?:[,.][0-9]{2}))\s*(?:zł|PLN)", "widoczna cena z walutą"),
     )
     for index, (pattern, source) in enumerate(visible_patterns):
         match = re.search(pattern, page, re.I)
@@ -147,8 +137,6 @@ def extract_price(page):
 
     if not candidates:
         return None, None
-
-    # Priorytet źródła, potem cena – nie bierzemy przypadkowego „price” z dowolnego JSON.
     candidates.sort(key=lambda item: (item[0], item[1]))
     _, price, source = candidates[0]
     return round(price, 2), source
@@ -199,20 +187,18 @@ def main():
 
     total = updated = failed = review = 0
     for product in products:
-        offers = product.get("offers", [])
-        for offer in offers:
+        for offer in product.get("offers", []):
             url = offer.get("url", "").strip()
+            total += 1
+            offer["last_checked"] = checked_at
+
             if not url.startswith(("https://", "http://")):
                 offer["price_status"] = "invalid_url"
-                offer["last_checked"] = checked_at
                 offer["last_error"] = "Brak poprawnego adresu URL"
                 failed += 1
-                total += 1
                 continue
 
-            total += 1
             page, status = fetch(url)
-            offer["last_checked"] = checked_at
             price, source = extract_price(page) if page else (None, None)
 
             if price is None:
@@ -249,15 +235,14 @@ def main():
             if old_price and price < old_price * (1 - ALERT_DROP):
                 percent = round((old_price - price) / old_price * 100)
                 notify(
-                    f"🔻 GHOSTLINE: -{percent}%\n{product.get('name', '')}\n"
+                    f"GHOSTLINE: -{percent}%\n{product.get('name', '')}\n"
                     f"{old_price:.2f} -> {price:.2f} zł ({offer.get('shop', '')})\n{url}"
                 )
 
             print(f"OK    {offer.get('shop', '?')} | {product.get('name', '')[:45]} | {price:.2f} PLN [{source}]")
             updated += 1
-            time.sleep(2)  # spokojne tempo; nie obchodzimy blokad ani limitów.
+            time.sleep(2)
 
-    # Zestawienie najtańszych ofert jest wyliczane z wszystkich poprawnie odczytanych sklepów.
     for product in products:
         valid = [
             to_float(offer.get("price"))
@@ -275,13 +260,10 @@ def main():
         json.dump(history, file, ensure_ascii=False, indent=1, sort_keys=True)
         file.write("\n")
 
-    summary = (
-        f"GHOSTLINE: sprawdzono {total} ofert; poprawne: {updated}; "
-        f"brak odczytu: {failed}; do kontroli: {review}."
-    )
-    print(summary)
-    if os.environ.get("GITHUB_STEP_SUMMARY"):
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as file:
+    print(f"GHOSTLINE: sprawdzono {total} ofert; poprawne: {updated}; brak odczytu: {failed}; do kontroli: {review}.")
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        with open(summary_path, "a", encoding="utf-8") as file:
             file.write("## Raport aktualizacji cen\n\n")
             file.write(f"- Sprawdzone oferty: **{total}**\n")
             file.write(f"- Odczytane ceny: **{updated}**\n")
