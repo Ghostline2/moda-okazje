@@ -126,6 +126,12 @@
         "price_status": "ok",
         "price_source": "JSON-LD Offer / metadane ceny + PLN",
         "last_attempt_at": "2026-12-26T05:30:28+00:00"
+      },
+      {
+        "shop": "Sportano",
+        "url": "https://sportano.pl/p/397112/buty-new-balance-530-s-white-mr530ewb",
+        "price": null,
+        "price_status": "pending"
       }
     ],
     "lowest_checked_price": 363.99,
@@ -1467,6 +1473,12 @@
         "price_status": "not_found",
         "last_attempt_at": "2026-12-26T05:30:28+00:00",
         "last_error": "sklep nie odpowiada botowi"
+      },
+      {
+        "shop": "Nike",
+        "url": "https://www.nike.com/pl/t/buty-meskie-air-force-1-07-GjGXSP/CW2288-111",
+        "price": null,
+        "price_status": "pending"
       }
     ]
   },
@@ -1593,6 +1605,12 @@
         "price_status": "not_found",
         "last_attempt_at": "2026-12-26T05:30:28+00:00",
         "last_error": "sklep nie odpowiada botowi"
+      },
+      {
+        "shop": "Nike",
+        "url": "https://www.nike.com/pl/t/buty-meskie-air-force-1-07-GjGXSP/CW2288-111",
+        "price": null,
+        "price_status": "pending"
       }
     ]
   },
@@ -1863,6 +1881,12 @@
         "price_status": "not_found",
         "last_attempt_at": "2026-12-26T05:30:28+00:00",
         "last_error": "sklep nie odpowiada botowi"
+      },
+      {
+        "shop": "Nike",
+        "url": "https://www.nike.com/pl/t/buty-meskie-air-force-1-07-DMJP7P/CW2288-001",
+        "price": null,
+        "price_status": "pending"
       }
     ]
   },
