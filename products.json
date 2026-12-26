@@ -8,10 +8,10 @@
         "url": "https://eobuwie.com.pl/p/sneakersy-adidas-samba-og-ie3678-czarny-0000305189189",
         "aff": "https://low-prices.eu/a/v2WNquAAkOuEjvg?dl=3MCSrE5y",
         "price": 228.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_status": "ok",
         "price_source": "JSON-LD Offer / metadane ceny + PLN",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       }
     ],
     "lowest_checked_price": 228.99,
@@ -27,10 +27,10 @@
         "url": "https://eobuwie.com.pl/p/sneakersy-adidas-campus-00s-j-hq6507-szary-0000303316181",
         "aff": "https://low-prices.eu/a/v2WNquAAkOuEjvg?dl=xkUjoBTY",
         "price": 239.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_status": "ok",
         "price_source": "JSON-LD Offer / metadane ceny + PLN",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       }
     ],
     "lowest_checked_price": 239.99,
@@ -46,10 +46,10 @@
         "url": "https://eobuwie.com.pl/p/sneakersy-adidas-gazelle-indoor-jr2431-brazowy-0000305973290",
         "aff": "https://low-prices.eu/a/v2WNquAAkOuEjvg?dl=pu2cEKyi",
         "price": 453.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_status": "ok",
         "price_source": "JSON-LD Offer / metadane ceny + PLN",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       }
     ],
     "lowest_checked_price": 453.99,
@@ -65,10 +65,10 @@
         "url": "https://eobuwie.com.pl/p/sneakersy-adidas-sl-72-og-w-jh7394-kremowy-0000305973283",
         "aff": "https://low-prices.eu/a/v2WNquAAkOuEjvg?dl=9xy4qBx6",
         "price": 296.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_status": "ok",
         "price_source": "JSON-LD Offer / metadane ceny + PLN",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       }
     ],
     "lowest_checked_price": 296.99,
@@ -84,10 +84,10 @@
         "url": "https://eobuwie.com.pl/p/sneakersy-nike-dunk-low-hj7673-100-bezowy-0000304868924",
         "aff": "https://low-prices.eu/a/v2WNquAAkOuEjvg?dl=aFuauuQe",
         "price": 369.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_status": "ok",
         "price_source": "JSON-LD Offer / metadane ceny + PLN",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       }
     ],
     "lowest_checked_price": 369.99,
@@ -103,10 +103,10 @@
         "url": "https://eobuwie.com.pl/p/sneakersy-nike-air-force-1-07-prm-ci9349-200-bezowy-0000305137982",
         "aff": "https://low-prices.eu/a/v2WNquAAkOuEjvg?dl=ikI8Iy2A",
         "price": 408.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_status": "ok",
         "price_source": "JSON-LD Offer / metadane ceny + PLN",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       }
     ],
     "lowest_checked_price": 408.99,
@@ -122,16 +122,18 @@
         "url": "https://eobuwie.com.pl/p/sneakersy-new-balance-mr530ewb-munsell-white-0000304041464",
         "aff": "https://low-prices.eu/a/v2WNquAAkOuEjvg?dl=msbxUFWh",
         "price": 363.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_status": "ok",
         "price_source": "JSON-LD Offer / metadane ceny + PLN",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       },
       {
         "shop": "Sportano",
         "url": "https://sportano.pl/p/397112/buty-new-balance-530-s-white-mr530ewb",
         "price": null,
-        "price_status": "pending"
+        "price_status": "not_found",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
+        "last_error": "strona nie udostępnia obsługiwanej, jednoznacznej ceny PLN"
       }
     ],
     "lowest_checked_price": 363.99,
@@ -147,10 +149,10 @@
         "url": "https://eobuwie.com.pl/p/sneakersy-adidas-campus-00s-j-ji4395-czarny-0000303903756",
         "aff": "https://low-prices.eu/a/v2WNquAAkOuEjvg?dl=y4Ol2XRj",
         "price": 310.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_status": "ok",
         "price_source": "JSON-LD Offer / metadane ceny + PLN",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       }
     ],
     "lowest_checked_price": 310.99,
@@ -170,7 +172,7 @@
         "last_checked": "2026-12-25T19:45:50+00:00",
         "price_status": "not_found",
         "last_error": "przekroczono limit czasu odpowiedzi",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       }
     ],
     "brand": "Jordan"
@@ -188,7 +190,7 @@
         "last_checked": "2026-12-25T19:45:50+00:00",
         "price_status": "not_found",
         "last_error": "przekroczono limit czasu odpowiedzi",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       }
     ],
     "brand": "Nike"
@@ -206,7 +208,7 @@
         "last_checked": "2026-12-25T19:45:50+00:00",
         "price_status": "not_found",
         "last_error": "przekroczono limit czasu odpowiedzi",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       }
     ]
   },
@@ -219,10 +221,10 @@
         "url": "https://www.rockpoint.pl/kurtka-meska-the-north-face-m-1996-retro-nuptse-jacket_z185805/",
         "aff": "",
         "price": 1424.95,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_status": "ok",
         "price_source": "JSON-LD Offer",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       }
     ],
     "category": "Kurtki",
@@ -244,7 +246,7 @@
         "last_checked": "2026-12-25T19:45:50+00:00",
         "price_status": "not_found",
         "last_error": "HTTP 403",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       }
     ]
   },
@@ -259,10 +261,10 @@
         "url": "https://www.cropp.com/pl/pl/spodnie-baggy-740mk-99x",
         "aff": "",
         "price": 119.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_status": "ok",
         "price_source": "JSON-LD Offer / metadane ceny + PLN",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       }
     ],
     "lowest_checked_price": 119.99,
@@ -279,10 +281,10 @@
         "url": "https://www.cropp.com/pl/pl/hoodie-z-ozdobnym-haftem-470kd-01x",
         "aff": "",
         "price": 129.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_status": "ok",
         "price_source": "JSON-LD Offer / metadane ceny + PLN",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       }
     ],
     "lowest_checked_price": 129.99,
@@ -299,10 +301,10 @@
         "url": "https://www.cropp.com/pl/pl/jeansy-mega-baggy-z-efektem-sprania-757dd-99j",
         "aff": "",
         "price": 69.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_status": "ok",
         "price_source": "JSON-LD Offer / metadane ceny + PLN",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       }
     ],
     "lowest_checked_price": 69.99,
@@ -322,7 +324,7 @@
         "last_checked": "2026-12-25T19:45:50+00:00",
         "price_status": "not_found",
         "last_error": "przekroczono limit czasu odpowiedzi",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       }
     ]
   },
@@ -340,7 +342,7 @@
         "last_checked": "2026-12-25T19:45:50+00:00",
         "price_status": "not_found",
         "last_error": "przekroczono limit czasu odpowiedzi",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       }
     ]
   },
@@ -358,7 +360,7 @@
         "last_checked": "2026-12-25T19:45:50+00:00",
         "price_status": "not_found",
         "last_error": "przekroczono limit czasu odpowiedzi",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       },
       {
         "shop": "SNIPES",
@@ -368,7 +370,7 @@
         "last_checked": "2026-12-25T19:45:50+00:00",
         "price_status": "not_found",
         "last_error": "strona nie udostępnia obsługiwanej, jednoznacznej ceny PLN",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       }
     ]
   },
@@ -386,7 +388,7 @@
         "last_checked": "2026-12-25T19:45:50+00:00",
         "price_status": "not_found",
         "last_error": "przekroczono limit czasu odpowiedzi",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00"
       }
     ]
   },
@@ -401,9 +403,9 @@
         "url": "https://www.cropp.com/pl/pl/jeansy-super-baggy-822fo-09j",
         "aff": "",
         "price_status": "ok",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "price": 59.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_source": "JSON-LD Offer / metadane ceny + PLN"
       }
     ]
@@ -419,9 +421,9 @@
         "url": "https://www.cropp.com/pl/pl/jeansy-super-baggy-822fo-99j",
         "aff": "",
         "price_status": "ok",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "price": 139.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_source": "JSON-LD Offer / metadane ceny + PLN"
       }
     ]
@@ -437,9 +439,9 @@
         "url": "https://www.cropp.com/pl/pl/niebieska-bluza-basic-z-kapturem-096ml-57x",
         "aff": "",
         "price_status": "ok",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "price": 119.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_source": "JSON-LD Offer / metadane ceny + PLN"
       }
     ]
@@ -454,7 +456,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/meskie/ubrania/spodnie/nike-spodnie-club-bb-jogger-szary-fn3787-084",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "przekroczono limit czasu odpowiedzi"
       }
     ]
@@ -469,7 +471,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-tech-ess-bialy-ix0349-100",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "przekroczono limit czasu odpowiedzi"
       }
     ]
@@ -484,7 +486,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/meskie/ubrania/bluzy/adidas-polar-p-oh-hd-bezowy-lf7033",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "przekroczono limit czasu odpowiedzi"
       }
     ]
@@ -499,7 +501,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/meskie/ubrania/bluzy/nike-bluza-m-nk-club-bb-crew-czarny-fn3886-014",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "przekroczono limit czasu odpowiedzi"
       }
     ]
@@ -514,7 +516,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/meskie/ubrania/bluzy/reebok-bluza-z-kapturem-otis-czarny-rk25095mgm100003",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "przekroczono limit czasu odpowiedzi"
       }
     ]
@@ -529,7 +531,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/meskie/ubrania/spodnie/adidas-spodnie-trefoil-essentials-mel-baggy-open-niebieski-kw4424",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -544,7 +546,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/damskie/buty/buty-casual/ugg-w-lo-lowmel-brazowy-1168890che",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -559,7 +561,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/damskie/buty/buty-zimowe/ugg-tazz-ii-khaki-1174471-ddrg",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -574,7 +576,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/damskie/buty/buty-zimowe/ugg-classic-ultra-mini-bezowy-1116109-san",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -589,7 +591,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/damskie/buty/sneakersy/nike-p-6000-bialy-ix7435-121",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -604,7 +606,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/damskie/buty/sneakersy/adidas-handball-spezial-w-brazowy-lb0908",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -619,7 +621,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/damskie/ubrania/bluzy/nike-bluza-z-kapturem-studio-fleece-oversize-bordowy-im8502-658",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -634,7 +636,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/damskie/ubrania/jeansy/adidas-spodnie-barrel-denim-czarny-kx3672",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -649,7 +651,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/damskie/ubrania/bluzy/the-north-face-polar-yumiori-zip-brazowy-nf0a8e89t6v1",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -664,7 +666,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/damskie/ubrania/spodnie/unlike-humans-spodnie-thea-bezowy-ulhtw10923104",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -680,7 +682,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/damskie/akcesoria/czapki-zimowe/the-north-face-czapka-rev-highline-beanie-multicolor-nf0a7wla5iv1",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -696,7 +698,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/damskie/akcesoria/czapki-zimowe/nike-czapka-zimowa-u-nk-peak-beanie-tc-fut-f24-l-szary-hf0186-063",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -712,7 +714,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/damskie/akcesoria/skarpetki/nike-skarpety-3-pack-low-bialy-sx7678-100",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -728,7 +730,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/meskie/akcesoria/plecaki/adidas-plecak-adicolor-czarny-ij0761",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -744,7 +746,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/damskie/akcesoria/torby-i-torebki/adidas-torebka-ac-festival-brazowy-kd7862",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -760,7 +762,7 @@
         "shop": "JD Sports",
         "url": "https://jdsports.pl/meskie/akcesoria/plecaki/nike-plecak-nk-heritage-zielony-dc4244-364",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -776,7 +778,7 @@
         "shop": "Foot Locker",
         "url": "https://www.footlocker.pl/en/product/~/319330246680.html",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "źródła strony podają różne ceny"
       }
     ]
@@ -792,9 +794,9 @@
         "shop": "Foot Locker",
         "url": "https://www.footlocker.pl/en/product/~/319222926480.html",
         "price_status": "ok",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "price": 29.0,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_source": "JSON-LD Offer"
       }
     ]
@@ -810,7 +812,7 @@
         "shop": "Foot Locker",
         "url": "https://www.footlocker.pl/en/product/~/319221073310.html",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "strona nie udostępnia obsługiwanej, jednoznacznej ceny PLN"
       }
     ]
@@ -826,9 +828,9 @@
         "shop": "Foot Locker",
         "url": "https://www.footlocker.pl/en/product/~/319643519401.html",
         "price_status": "ok",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "price": 144.0,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_source": "JSON-LD Offer"
       }
     ]
@@ -844,9 +846,9 @@
         "shop": "Foot Locker",
         "url": "https://www.footlocker.pl/en/product/~/319222177110.html",
         "price_status": "ok",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "price": 109.0,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_source": "JSON-LD Offer"
       }
     ]
@@ -862,9 +864,9 @@
         "shop": "Foot Locker",
         "url": "https://www.footlocker.pl/en/product/~/319251146010.html",
         "price_status": "ok",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "price": 69.0,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_source": "JSON-LD Offer"
       }
     ]
@@ -881,9 +883,9 @@
         "url": "https://www.cropp.com/pl/pl/niebieskie-jeansy-baggy-531hx-55j",
         "aff": "",
         "price_status": "ok",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "price": 49.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_source": "JSON-LD Offer / metadane ceny + PLN"
       }
     ]
@@ -900,9 +902,9 @@
         "url": "https://www.cropp.com/pl/pl/jeansy-super-baggy-822fo-50j",
         "aff": "",
         "price_status": "ok",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "price": 139.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_source": "JSON-LD Offer / metadane ceny + PLN"
       }
     ]
@@ -919,9 +921,9 @@
         "url": "https://www.cropp.com/pl/pl/jeansy-boyfriend-loose-fit-017ka-59m",
         "aff": "",
         "price_status": "ok",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "price": 59.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_source": "JSON-LD Offer / metadane ceny + PLN"
       }
     ]
@@ -938,9 +940,9 @@
         "url": "https://www.cropp.com/pl/pl/czarne-jeansy-regular-z-efektem-sprania-061ml-99j",
         "aff": "",
         "price_status": "ok",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "price": 119.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_source": "JSON-LD Offer / metadane ceny + PLN"
       }
     ]
@@ -957,9 +959,9 @@
         "url": "https://www.cropp.com/pl/pl/jasnoniebieskie-jeansy-regular-z-efektem-sprania-061ml-50j",
         "aff": "",
         "price_status": "ok",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "price": 119.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_source": "JSON-LD Offer / metadane ceny + PLN"
       }
     ]
@@ -976,9 +978,9 @@
         "url": "https://www.cropp.com/pl/pl/jeansy-super-baggy-822fo-50x",
         "aff": "",
         "price_status": "ok",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "price": 59.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_source": "JSON-LD Offer / metadane ceny + PLN"
       }
     ]
@@ -995,9 +997,9 @@
         "url": "https://www.cropp.com/pl/pl/czarne-jeansy-super-baggy-2-737hx-99j",
         "aff": "",
         "price_status": "ok",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "price": 59.99,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_source": "JSON-LD Offer / metadane ceny + PLN"
       }
     ]
@@ -1013,7 +1015,7 @@
         "shop": "Foot Locker",
         "url": "https://www.footlocker.pl/en/product/~/314109772104.html",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "źródła strony podają różne ceny"
       }
     ]
@@ -1029,7 +1031,7 @@
         "shop": "Foot Locker",
         "url": "https://www.footlocker.pl/en/product/~/314218753904.html",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "HTTP 404"
       }
     ]
@@ -1045,7 +1047,7 @@
         "shop": "Foot Locker",
         "url": "https://www.footlocker.pl/en/product/~/314207585804.html",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "źródła strony podają różne ceny"
       }
     ]
@@ -1061,9 +1063,9 @@
         "shop": "Foot Locker",
         "url": "https://www.footlocker.pl/en/product/~/314218484104.html",
         "price_status": "ok",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "price": 400.0,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_source": "JSON-LD Offer",
         "regular_price": 799.0
       }
@@ -1080,9 +1082,9 @@
         "shop": "Foot Locker",
         "url": "https://www.footlocker.pl/en/product/~/314218837004.html",
         "price_status": "ok",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "price": 270.0,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_source": "JSON-LD Offer",
         "regular_price": 549.0
       }
@@ -1099,7 +1101,7 @@
         "shop": "Foot Locker",
         "url": "https://www.footlocker.pl/en/product/~/314110025104.html",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "źródła strony podają różne ceny"
       }
     ]
@@ -1115,9 +1117,9 @@
         "shop": "Foot Locker",
         "url": "https://www.footlocker.pl/en/product/~/314219260404.html",
         "price_status": "ok",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "price": 269.0,
-        "last_checked": "2026-12-26T05:30:28+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
         "price_source": "JSON-LD Offer"
       }
     ]
@@ -1132,9 +1134,11 @@
       {
         "shop": "Foot Locker",
         "url": "https://www.footlocker.pl/en/product/~/314209850404.html",
-        "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
-        "last_error": "źródła strony podają różne ceny"
+        "price_status": "ok",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
+        "price": 699.0,
+        "last_checked": "2026-12-26T11:28:14+00:00",
+        "price_source": "JSON-LD Offer"
       }
     ]
   },
@@ -1149,8 +1153,8 @@
         "shop": "Foot Locker",
         "url": "https://www.footlocker.pl/en/product/~/314102223204.html",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
-        "last_error": "źródła strony podają różne ceny"
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
+        "last_error": "HTTP 404"
       }
     ]
   },
@@ -1165,7 +1169,7 @@
         "shop": "Foot Locker",
         "url": "https://www.footlocker.pl/en/product/~/314109848904.html",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "price": 270,
         "last_checked": "2026-12-25T21:24:52+00:00",
         "price_source": "JSON-LD Offer",
@@ -1185,7 +1189,7 @@
         "shop": "Foot Locker",
         "url": "https://www.footlocker.pl/en/product/~/314218358704.html",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "źródła strony podają różne ceny"
       }
     ]
@@ -1201,7 +1205,7 @@
         "shop": "Foot Locker",
         "url": "https://www.footlocker.pl/en/product/~/314218698604.html",
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "źródła strony podają różne ceny"
       }
     ]
@@ -1219,7 +1223,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1237,7 +1241,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1255,7 +1259,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1273,7 +1277,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1291,7 +1295,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1309,7 +1313,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1327,7 +1331,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1345,7 +1349,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1363,7 +1367,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1381,7 +1385,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1399,7 +1403,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1417,7 +1421,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1435,7 +1439,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1453,7 +1457,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1471,14 +1475,17 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       },
       {
         "shop": "Nike",
         "url": "https://www.nike.com/pl/t/buty-meskie-air-force-1-07-GjGXSP/CW2288-111",
-        "price": null,
-        "price_status": "pending"
+        "price": 519.99,
+        "price_status": "ok",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
+        "price_source": "JSON-LD Offer"
       }
     ]
   },
@@ -1495,7 +1502,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1513,7 +1520,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1531,7 +1538,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1549,7 +1556,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1567,7 +1574,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1585,7 +1592,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1603,14 +1610,17 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       },
       {
         "shop": "Nike",
         "url": "https://www.nike.com/pl/t/buty-meskie-air-force-1-07-GjGXSP/CW2288-111",
-        "price": null,
-        "price_status": "pending"
+        "price": 519.99,
+        "price_status": "ok",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
+        "price_source": "JSON-LD Offer"
       }
     ]
   },
@@ -1627,7 +1637,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1645,7 +1655,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1663,7 +1673,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1681,7 +1691,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1699,7 +1709,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1717,7 +1727,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1735,7 +1745,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1753,7 +1763,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1771,7 +1781,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1789,7 +1799,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1807,7 +1817,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1825,7 +1835,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1843,7 +1853,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1861,7 +1871,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1879,14 +1889,17 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       },
       {
         "shop": "Nike",
         "url": "https://www.nike.com/pl/t/buty-meskie-air-force-1-07-DMJP7P/CW2288-001",
-        "price": null,
-        "price_status": "pending"
+        "price": 519.99,
+        "price_status": "ok",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
+        "last_checked": "2026-12-26T11:28:14+00:00",
+        "price_source": "JSON-LD Offer"
       }
     ]
   },
@@ -1903,7 +1916,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1921,7 +1934,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1939,7 +1952,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1957,7 +1970,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1975,7 +1988,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -1993,7 +2006,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2011,7 +2024,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2029,7 +2042,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2047,7 +2060,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2065,7 +2078,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2083,7 +2096,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2101,7 +2114,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2119,7 +2132,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2137,7 +2150,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2155,7 +2168,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2173,7 +2186,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2191,7 +2204,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2209,7 +2222,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2227,7 +2240,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2245,7 +2258,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2263,7 +2276,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2281,7 +2294,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2299,7 +2312,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2317,7 +2330,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2335,7 +2348,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2353,7 +2366,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2371,7 +2384,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2389,7 +2402,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2407,7 +2420,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2425,7 +2438,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2443,7 +2456,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2461,7 +2474,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2479,7 +2492,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2497,7 +2510,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2515,7 +2528,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2533,7 +2546,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2551,7 +2564,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2569,7 +2582,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2587,7 +2600,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2605,7 +2618,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2623,7 +2636,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2641,7 +2654,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2659,7 +2672,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2677,7 +2690,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2695,7 +2708,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2713,7 +2726,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2731,7 +2744,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2749,7 +2762,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2767,7 +2780,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2785,7 +2798,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2803,7 +2816,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2821,7 +2834,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2839,7 +2852,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2857,7 +2870,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2875,7 +2888,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2893,7 +2906,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2911,7 +2924,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2929,7 +2942,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2947,7 +2960,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2965,7 +2978,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -2983,7 +2996,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3001,7 +3014,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3019,7 +3032,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3037,7 +3050,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3055,7 +3068,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3073,7 +3086,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3091,7 +3104,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3109,7 +3122,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3127,7 +3140,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3145,7 +3158,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3163,7 +3176,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3181,7 +3194,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3199,7 +3212,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3217,7 +3230,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3235,7 +3248,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3253,7 +3266,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3271,7 +3284,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3289,7 +3302,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3307,7 +3320,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3325,7 +3338,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3343,7 +3356,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3361,7 +3374,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3379,7 +3392,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3397,7 +3410,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3415,7 +3428,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3433,7 +3446,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3451,7 +3464,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3469,7 +3482,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3487,7 +3500,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3505,7 +3518,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3523,7 +3536,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3541,7 +3554,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3559,7 +3572,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3577,7 +3590,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3595,7 +3608,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3613,7 +3626,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3631,7 +3644,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3649,7 +3662,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3667,7 +3680,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3685,7 +3698,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3703,7 +3716,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3721,7 +3734,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3739,7 +3752,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3757,7 +3770,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3775,7 +3788,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3793,7 +3806,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3811,7 +3824,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3829,7 +3842,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3847,7 +3860,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3865,7 +3878,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3883,7 +3896,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3901,7 +3914,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3919,7 +3932,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3937,7 +3950,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3955,7 +3968,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3973,7 +3986,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -3991,7 +4004,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4009,7 +4022,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4027,7 +4040,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4045,7 +4058,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4063,7 +4076,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4081,7 +4094,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4099,7 +4112,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4117,7 +4130,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4135,7 +4148,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4153,7 +4166,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4171,7 +4184,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4189,7 +4202,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4207,7 +4220,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4225,7 +4238,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4243,7 +4256,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4261,7 +4274,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4279,7 +4292,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4297,7 +4310,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4315,7 +4328,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4333,7 +4346,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4351,7 +4364,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4369,7 +4382,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4387,7 +4400,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4405,7 +4418,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4423,7 +4436,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4441,7 +4454,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4459,7 +4472,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4477,7 +4490,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4495,7 +4508,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4513,7 +4526,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4531,7 +4544,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4549,7 +4562,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4567,7 +4580,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4585,7 +4598,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4603,7 +4616,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4621,7 +4634,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4639,7 +4652,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4657,7 +4670,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4675,7 +4688,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4693,7 +4706,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4711,7 +4724,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4729,7 +4742,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4747,7 +4760,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4765,7 +4778,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4783,7 +4796,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4801,7 +4814,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4819,7 +4832,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4837,7 +4850,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4855,7 +4868,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4873,7 +4886,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4891,7 +4904,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4909,7 +4922,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4927,7 +4940,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4945,7 +4958,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4963,7 +4976,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4981,7 +4994,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -4999,7 +5012,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5017,7 +5030,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5035,7 +5048,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5053,7 +5066,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5071,7 +5084,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5089,7 +5102,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5107,7 +5120,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5125,7 +5138,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5143,7 +5156,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5161,7 +5174,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5179,7 +5192,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5197,7 +5210,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5215,7 +5228,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5233,7 +5246,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5251,7 +5264,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5269,7 +5282,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5287,7 +5300,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5305,7 +5318,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5323,7 +5336,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5341,7 +5354,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5359,7 +5372,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5377,7 +5390,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5395,7 +5408,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5413,7 +5426,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5431,7 +5444,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5449,7 +5462,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5467,7 +5480,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5485,7 +5498,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5503,7 +5516,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5521,7 +5534,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5539,7 +5552,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5557,7 +5570,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5575,7 +5588,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5593,7 +5606,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5611,7 +5624,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5629,7 +5642,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5647,7 +5660,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5665,7 +5678,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5683,7 +5696,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5701,7 +5714,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5719,7 +5732,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5737,7 +5750,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5755,7 +5768,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5773,7 +5786,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5791,7 +5804,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5809,7 +5822,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5827,7 +5840,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5845,7 +5858,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5863,7 +5876,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5881,7 +5894,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5899,7 +5912,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5917,7 +5930,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5935,7 +5948,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5953,7 +5966,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5971,7 +5984,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -5989,7 +6002,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6007,7 +6020,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6025,7 +6038,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6043,7 +6056,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6061,7 +6074,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6079,7 +6092,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6097,7 +6110,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6115,7 +6128,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6133,7 +6146,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6151,7 +6164,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6169,7 +6182,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6187,7 +6200,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6205,7 +6218,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6223,7 +6236,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6241,7 +6254,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6259,7 +6272,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6277,7 +6290,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6295,7 +6308,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6313,7 +6326,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6331,7 +6344,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6349,7 +6362,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6367,7 +6380,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6385,7 +6398,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6403,7 +6416,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6421,7 +6434,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6439,7 +6452,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6457,7 +6470,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6475,7 +6488,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6493,7 +6506,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6511,7 +6524,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6529,7 +6542,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6547,7 +6560,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6565,7 +6578,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6583,7 +6596,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6601,7 +6614,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6619,7 +6632,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6637,7 +6650,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6655,7 +6668,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6673,7 +6686,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6691,7 +6704,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6709,7 +6722,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6727,7 +6740,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6745,7 +6758,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6763,7 +6776,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6781,7 +6794,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6799,7 +6812,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6817,7 +6830,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6835,7 +6848,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6853,7 +6866,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6871,7 +6884,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6889,7 +6902,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6907,7 +6920,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6925,7 +6938,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6943,7 +6956,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6961,7 +6974,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6979,7 +6992,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -6997,7 +7010,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7015,7 +7028,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7033,7 +7046,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7051,7 +7064,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7069,7 +7082,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7087,7 +7100,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7105,7 +7118,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7123,7 +7136,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7141,7 +7154,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7159,7 +7172,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7177,7 +7190,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7195,7 +7208,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7213,7 +7226,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7231,7 +7244,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7249,7 +7262,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7267,7 +7280,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7285,7 +7298,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7303,7 +7316,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7321,7 +7334,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7339,7 +7352,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7357,7 +7370,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7375,7 +7388,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7393,7 +7406,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7411,7 +7424,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7429,7 +7442,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7447,7 +7460,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7465,7 +7478,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7483,7 +7496,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7501,7 +7514,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7519,7 +7532,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7537,7 +7550,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7555,7 +7568,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7573,7 +7586,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7591,7 +7604,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7609,7 +7622,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7627,7 +7640,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7645,7 +7658,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7663,7 +7676,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7681,7 +7694,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7699,7 +7712,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7717,7 +7730,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7735,7 +7748,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7753,7 +7766,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7771,7 +7784,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7789,7 +7802,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7807,7 +7820,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7825,7 +7838,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7843,7 +7856,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7861,7 +7874,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7879,7 +7892,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7897,7 +7910,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7915,7 +7928,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7933,7 +7946,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7951,7 +7964,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7969,7 +7982,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -7987,7 +8000,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8005,7 +8018,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8023,7 +8036,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8041,7 +8054,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8059,7 +8072,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8077,7 +8090,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8095,7 +8108,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8113,7 +8126,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8131,7 +8144,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8149,7 +8162,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8167,7 +8180,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8185,7 +8198,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8203,7 +8216,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8221,7 +8234,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8239,7 +8252,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8257,7 +8270,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8275,7 +8288,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8293,7 +8306,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8311,7 +8324,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8329,7 +8342,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8347,7 +8360,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8365,7 +8378,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8383,7 +8396,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8401,7 +8414,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8419,7 +8432,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8437,7 +8450,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8455,7 +8468,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8473,7 +8486,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8491,7 +8504,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8509,7 +8522,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8527,7 +8540,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8545,7 +8558,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
@@ -8563,7 +8576,7 @@
         "aff": "",
         "price": null,
         "price_status": "not_found",
-        "last_attempt_at": "2026-12-26T05:30:28+00:00",
+        "last_attempt_at": "2026-12-26T11:28:14+00:00",
         "last_error": "sklep nie odpowiada botowi"
       }
     ]
