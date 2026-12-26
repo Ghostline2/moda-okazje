@@ -541,6 +541,7 @@ footer{margin-top:76px;background:#080a0c;border-top:1px solid #252b33;color:#8f
     try { sessionStorage.setItem('gl_active_view', view); } catch (e) {}
     window.scrollTo({top: 0, behavior: 'smooth'});
   };
+  window.GHOSTLINE_SHOW_VIEW = show;
   tabs.forEach(tab => tab.addEventListener('click', () => show(tab.dataset.view)));
   let initial = 'home';
   try {
@@ -650,7 +651,7 @@ function renderTiles() {
     b.style.setProperty('--tbg', color[0]); b.style.setProperty('--tfg', color[1]);
     b.innerHTML = `${p ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ''}<span class="lbl"><b>${esc(label)}</b><small>${n} ${n === 1 ? 'produkt' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'produkty' : 'produktów')}</small></span>`;
     const im = b.querySelector('img'); if (im) im.onerror = () => im.remove();
-    b.onclick = () => { cat = t.key; limit = PAGE; renderTiles(); renderGrid(); $('listH').scrollIntoView(); };
+    b.onclick = () => { cat = t.key; limit = PAGE; renderTiles(); renderGrid(); window.GHOSTLINE_SHOW_VIEW?.('offers'); };
     $('tiles').appendChild(b);
   });
 }
@@ -678,7 +679,7 @@ function renderTrends() {
     q = ""; $("q").value = ""; cat = "all"; budget = null; brand = ""; $("brand").value = "";
     const matches = items.filter(i => terms.some(t => norm(i.name).includes(norm(t))));
     $("grid").innerHTML = matches.length ? matches.map(i => cardHTML(i)).join("") : '<div class="empty">Dodajemy kolejne modele z tego trendu.</div>';
-    $("more").hidden = true; $("count").textContent = "(" + matches.length + ")"; bindImgs($("grid")); $("listH").scrollIntoView();
+    $("more").hidden = true; $("count").textContent = "(" + matches.length + ")"; bindImgs($("grid")); window.GHOSTLINE_SHOW_VIEW?.("offers");
   }));
 }
 function renderFavs() {
@@ -744,7 +745,7 @@ document.addEventListener('click', e => {
 $('more').addEventListener('click', () => { limit += PAGE; renderGrid(); });
 ['q', 'sort', 'brand', 'gender', 'chips'].forEach(id => $(id).addEventListener(id === 'q' ? 'input' : (id === 'chips' ? 'click' : 'change'), () => { limit = PAGE; }, true));
 $('q').addEventListener('input', e => { q = e.target.value; renderGrid(); });
-$('searchForm').addEventListener('submit', e => { e.preventDefault(); q = $('q').value; renderGrid(); $('listH').scrollIntoView(); });
+$('searchForm').addEventListener('submit', e => { e.preventDefault(); q = $('q').value; renderGrid(); window.GHOSTLINE_SHOW_VIEW?.('offers'); });
 $('sort').addEventListener('change', e => { sort = e.target.value; renderGrid(); });
 $('brand').addEventListener('change', e => { brand = e.target.value; renderGrid(); });
 $('gender').addEventListener('change', e => { gender = e.target.value; renderGrid(); });
