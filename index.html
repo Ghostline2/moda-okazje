@@ -113,6 +113,7 @@ h1{font-size:clamp(44px,6.4vw,92px);line-height:.92;margin:0 0 18px}
 .bdg{background:var(--hot);color:#fff;font-weight:700;font-size:12px;padding:3px 9px;border-radius:99px}
 .bdg.low{background:var(--tag);color:var(--text)}.bdg.hot{background:var(--text)}
 .fav{position:absolute;right:8px;top:8px;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:var(--text);font-size:20px;cursor:pointer;box-shadow:0 4px 12px -4px rgba(0,0,0,.3)}
+.watch{position:absolute;left:8px;top:8px;width:40px;height:40px;border:0;border-radius:50%;background:var(--ink);color:#c8d0ff;font-size:23px;cursor:pointer;box-shadow:0 4px 12px -4px rgba(0,0,0,.3)}.watch:hover{transform:scale(1.12)}
 .fav:hover{transform:scale(1.12)}
 .fav[aria-pressed="true"]{color:var(--hot);animation:pop .4s}
 @keyframes pop{40%{transform:scale(1.35)}}
@@ -210,11 +211,47 @@ footer{background:#11131b}
 .q-similar img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;filter:brightness(.9)}
 .q-similar b{margin-top:auto}
 @media(max-width:700px){#cats{top:var(--head-h,104px)}.q-top{grid-template-columns:minmax(0,1fr)}.q-similar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== GHOSTLINE: radar, historia, drop i generator ===== */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.watch-card,.history-card,.style-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-width:0}
+.watch-card{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:start}
+.watch-card img,.style-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#dcdde1}
+.watch-card b,.history-card b,.style-card b{display:block;font-weight:700;overflow-wrap:anywhere}
+.watch-meta{font-size:13px;color:var(--muted);margin:4px 0}
+.watch-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.watch-actions button,.watch-actions a{font:600 12px var(--body);padding:7px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--text);text-decoration:none;cursor:pointer}
+.watch-actions .remove-watch{color:#ffaaa0}
+.history-card svg{display:block;width:100%;height:78px;margin:12px 0 4px;overflow:visible}
+.history-card .history-stats{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+.history-card .history-current{font:800 25px var(--head);margin-top:5px}
+.history-card .history-note{font-size:12px;color:var(--muted)}
+.drop-card{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px;min-width:0}
+.drop-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#dcdde1}
+.drop-card b{font-size:14px;overflow-wrap:anywhere}
+.drop-card .drop-price{font:800 24px var(--head)}
+.drop-card .btn{margin-top:auto}
+.style-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 18px}
+.style-controls .style-spacer{flex:1}
+.style-generate{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
+.style-result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.style-card{display:flex;flex-direction:column;gap:7px}
+.style-card .style-slot{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#aab5ff;font-weight:700}
+.style-card .style-price{font:800 22px var(--head)}
+.style-total{grid-column:1/-1;background:var(--acc);border-radius:var(--r);padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;color:#fff}
+.style-total strong{font:800 30px var(--head)}
+.feature-dialog{width:min(480px,94vw);max-height:86vh;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:18px}
+.feature-dialog::backdrop{background:rgba(8,9,14,.7)}
+.feature-dialog label{display:block;color:var(--muted);font-size:13px;margin:14px 0 5px}
+.feature-dialog input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font:inherit}
+#watchSec,#historySec,#dropSec,#styleSec{scroll-margin-top:100px}
+@media(max-width:700px){.style-result{grid-template-columns:1fr 1fr}.watch-card{grid-template-columns:76px minmax(0,1fr)}.style-total{grid-column:1/-1}}
+@media(max-width:390px){.style-result{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
-  <div class="bar"><a class="logo" href="#top" aria-label="GHOSTLINE – strona główna"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M20 2C10.6 2 4.5 8.8 4.5 17.5V40l5.2-4.4L14.9 40l5.1-4.4 5.1 4.4 5.2-4.4 5.2 4.4V17.5C35.5 8.8 29.4 2 20 2Z" fill="#e8e9ef"/><rect x="11.5" y="14" width="5.2" height="8" rx="2.6" fill="#1a1e2b"/><rect x="23.3" y="14" width="5.2" height="8" rx="2.6" fill="#1a1e2b"/></svg>ghostline</a><nav class="nav" aria-label="Nawigacja"><a href="#catH">Kategorie</a><a href="#fitSec">Zbuduj fit</a><a href="#dealsSec">Obniżki</a><a href="#favSec">Ulubione</a></nav><a class="favbtn" id="accountLink" href="konto.html">Mój schowek</a><a class="favbtn" id="favBtn" href="#favSec" hidden aria-label="Przejdź do ulubionych">♥ <span id="favN">0</span></a></div>
+  <div class="bar"><a class="logo" href="#top" aria-label="GHOSTLINE – strona główna"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M20 2C10.6 2 4.5 8.8 4.5 17.5V40l5.2-4.4L14.9 40l5.1-4.4 5.1 4.4 5.2-4.4 5.2 4.4V17.5C35.5 8.8 29.4 2 20 2Z" fill="#e8e9ef"/><rect x="11.5" y="14" width="5.2" height="8" rx="2.6" fill="#1a1e2b"/><rect x="23.3" y="14" width="5.2" height="8" rx="2.6" fill="#1a1e2b"/></svg>ghostline</a><nav class="nav" aria-label="Nawigacja"><a href="#catH">Kategorie</a><a href="#fitSec">Zbuduj fit</a><a href="#watchSec">Poluję</a><a href="#historySec">Historia cen</a><a href="#dropSec">GHOST DROP</a><a href="#styleSec">Generator</a><a href="#favSec">Ulubione</a></nav><a class="favbtn" id="accountLink" href="konto.html">Mój schowek</a><a class="favbtn" id="favBtn" href="#favSec" hidden aria-label="Przejdź do ulubionych">♥ <span id="favN">0</span></a></div>
 </header>
 
 <main class="wrap" id="top">
@@ -272,6 +309,37 @@ footer{background:#11131b}
     <div class="deals" id="deals"></div>
   </section>
 
+  <section id="watchSec" aria-labelledby="watchH">
+    <div class="section-head"><h2 id="watchH">◎ Poluję na to</h2><span class="section-link">Twoje cele cenowe</span></div>
+    <p class="section-intro">Dodaj produkt i ustaw cenę, przy której chcesz go kupić. Lista zapisuje się na tym urządzeniu.</p>
+    <div id="watchList" class="feature-grid"><div class="empty">Dodaj pierwszy produkt przyciskiem ◎ na karcie.</div></div>
+  </section>
+  <section id="historySec" aria-labelledby="historyH">
+    <div class="section-head"><h2 id="historyH">Historia cen</h2><span class="section-link">Sprawdź, czy to dobra okazja</span></div>
+    <p class="section-intro">Wykresy korzystają z zapisanych pomiarów cen. Pojawią się dla produktów z listy „Poluję na to”.</p>
+    <div id="priceHistory" class="feature-grid"><div class="empty">Dodaj produkt do listy polowania, aby zobaczyć jego historię.</div></div>
+  </section>
+  <section id="dropSec" aria-labelledby="dropH">
+    <div class="section-head"><h2 id="dropH">GHOST DROP</h2><span class="section-link">Selekcja GHOSTLINE</span></div>
+    <p class="section-intro">Wybrane modele z katalogu, które warto mieć na radarze.</p>
+    <div id="ghostDrop" class="feature-grid"></div>
+  </section>
+  <section id="styleSec" aria-labelledby="styleH">
+    <div class="section-head"><h2 id="styleH">Generator stylówki</h2><span class="section-link">Zestaw z aktualnych ofert</span></div>
+    <p class="section-intro">Wybierz klimat, a GHOSTLINE dobierze pasujące rzeczy z katalogu.</p>
+    <div class="style-controls" id="styleControls">
+      <button type="button" class="chip" data-style="streetwear" aria-pressed="true">Streetwear</button>
+      <button type="button" class="chip" data-style="y2k" aria-pressed="false">Y2K</button>
+      <button type="button" class="chip" data-style="minimal" aria-pressed="false">Minimal</button>
+      <button type="button" class="chip" data-style="sport" aria-pressed="false">Sport</button>
+      <span class="style-spacer"></span>
+      <button type="button" class="chip" data-gender="Męskie" aria-pressed="true">Męskie</button>
+      <button type="button" class="chip" data-gender="Damskie" aria-pressed="false">Damskie</button>
+      <button type="button" class="chip" data-gender="Unisex" aria-pressed="false">Unisex</button>
+      <button type="button" class="chip style-generate" id="generateStyle">Losuj stylówkę ↻</button>
+    </div>
+    <div id="styleResult" class="style-result"><div class="empty">Kliknij „Losuj stylówkę”, aby zbudować zestaw.</div></div>
+  </section>
   <section aria-labelledby="listH">
     <div class="tools">
       <h2 id="listH">Oferty <span id="count"></span></h2>
@@ -299,6 +367,15 @@ footer{background:#11131b}
 
 <button type="button" id="toTop" aria-label="Wróć na górę" hidden>↑</button>
 <dialog id="quick" aria-label="Podgląd produktu"><button type="button" class="chip" id="quickClose">Zamknij ✕</button><div id="quickBody"></div></dialog>
+<dialog id="watchDialog" aria-labelledby="watchDialogTitle" class="feature-dialog">
+  <form id="watchForm" method="dialog">
+    <div class="fit-head"><h3 id="watchDialogTitle">Ustaw cenę docelową</h3><button type="button" class="chip" id="watchClose">Zamknij ✕</button></div>
+    <p id="watchProductName" class="section-intro"></p>
+    <label for="watchTarget">Chcę kupić za (zł)</label>
+    <input id="watchTarget" type="number" min="1" step="0.01" required>
+    <div class="style-controls"><button type="submit" class="chip style-generate">Zapisz cel cenowy</button></div>
+  </form>
+</dialog>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -364,7 +441,7 @@ function cardHTML(i, tag) {
   const badges = (tag ? `<span class="bdg hot">${tag}</span>` : '') + (i.promo ? `<span class="bdg">PROMOCJA -${i.st.drop}%</span>` : '') + (i.st.low ? '<span class="bdg low">Najniższa cena</span>' : '');
   const on = favs.has(i.key);
   return `<article class="card">
-    <div class="pic">${img}<div class="bdgs">${badges}</div><button type="button" class="fav" data-key="${esc(i.key)}" aria-pressed="${on}" aria-label="${on ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'}">${on ? '♥' : '♡'}</button></div>
+    <div class="pic">${img}<div class="bdgs">${badges}</div><button type="button" class="fav" data-key="${esc(i.key)}" aria-pressed="${on}" aria-label="${on ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'}">${on ? '♥' : '♡'}</button><button type="button" class="watch" data-watch-key="${esc(i.key)}" aria-label="Dodaj do listy polowania" title="Ustaw cenę docelową">◎</button></div>
     <div class="info">
       <div class="cat">${esc(i.category)}${i.brand ? ' · ' + esc(i.brand) : ''}</div>
       <button type="button" class="name">${esc(i.name)}</button>
@@ -509,7 +586,7 @@ Promise.all([
   getJson('history.json'),
   getJson('categories.json')
 ]).then(([data, h, c]) => {
-  hist = h || {}; catCfg = c || {};
+  hist = h || {}; window.GHOSTLINE_HISTORY = hist; catCfg = c || {};
   items = data.map(prep).filter(i => i && i.hasPrice);
   window.GHOSTLINE_ITEMS = items; window.GHOSTLINE_FAVS = favs;
   fillBrands(); renderChips(); renderRail(); renderTiles(); renderTrends(); renderFavs(); renderDeals(); renderGrid(); window.dispatchEvent(new Event('gl-products-ready'));
