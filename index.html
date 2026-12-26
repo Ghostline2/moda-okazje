@@ -387,11 +387,20 @@ footer{margin-top:76px;background:#080a0c;border-top:1px solid #252b33;color:#8f
 }
 @media(max-width:360px){.style-result{grid-template-columns:1fr}.ctl{grid-template-columns:1fr 1fr}}
 
+
+/* ===== menu sekcji: jedna wybrana część na ekranie ===== */
+.nav{display:flex;gap:6px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-tab{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--text);font:600 13px var(--body);padding:9px 13px;border-radius:999px;white-space:nowrap;cursor:pointer}
+.nav-tab:hover{border-color:var(--text)}
+.nav-tab[aria-pressed="true"]{background:var(--text);color:var(--ink);border-color:var(--text)}
+@media(max-width:700px){.bar{align-items:center}.nav{order:3;flex:0 0 100%;padding:3px 0 5px}.nav-tab{font-size:12px;padding:8px 11px}.favbtn{font-size:12px;padding:8px 11px}}
+
 </style>
 </head>
 <body>
 <header>
-  <div class="bar"><a class="logo" href="#top" aria-label="GHOSTLINE – strona główna"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M20 2C10.6 2 4.5 8.8 4.5 17.5V40l5.2-4.4L14.9 40l5.1-4.4 5.1 4.4 5.2-4.4 5.2 4.4V17.5C35.5 8.8 29.4 2 20 2Z" fill="#e8e9ef"/><rect x="11.5" y="14" width="5.2" height="8" rx="2.6" fill="#1a1e2b"/><rect x="23.3" y="14" width="5.2" height="8" rx="2.6" fill="#1a1e2b"/></svg>ghostline</a><nav class="nav" aria-label="Nawigacja"><a href="#catH">Kategorie</a><a href="#fitSec">Zbuduj fit</a><a href="#watchSec">Poluję</a><a href="#historySec">Historia cen</a><a href="#dropSec">GHOST DROP</a><a href="#styleSec">Generator</a><a href="#favSec">Ulubione</a></nav><a class="favbtn" id="accountLink" href="konto.html">Mój schowek</a><a class="favbtn" id="favBtn" href="#favSec" hidden aria-label="Przejdź do ulubionych">♥ <span id="favN">0</span></a></div>
+  <div class="bar"><a class="logo" href="#top" aria-label="GHOSTLINE – strona główna"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M20 2C10.6 2 4.5 8.8 4.5 17.5V40l5.2-4.4L14.9 40l5.1-4.4 5.1 4.4 5.2-4.4 5.2 4.4V17.5C35.5 8.8 29.4 2 20 2Z" fill="#e8e9ef"/><rect x="11.5" y="14" width="5.2" height="8" rx="2.6" fill="#1a1e2b"/><rect x="23.3" y="14" width="5.2" height="8" rx="2.6" fill="#1a1e2b"/></svg>ghostline</a><nav class="nav" aria-label="Wybierz sekcję"><button type="button" class="nav-tab" data-view="home" aria-pressed="true">Start</button><button type="button" class="nav-tab" data-view="offers" aria-pressed="false">Oferty</button><button type="button" class="nav-tab" data-view="categories" aria-pressed="false">Kategorie</button><button type="button" class="nav-tab" data-view="fit" aria-pressed="false">Zbuduj fit</button><button type="button" class="nav-tab" data-view="favs" aria-pressed="false">Ulubione</button><button type="button" class="nav-tab" data-view="watch" aria-pressed="false">Poluję</button><button type="button" class="nav-tab" data-view="history" aria-pressed="false">Historia cen</button><button type="button" class="nav-tab" data-view="drop" aria-pressed="false">GHOST DROP</button><button type="button" class="nav-tab" data-view="style" aria-pressed="false">Generator</button></nav><a class="favbtn" id="accountLink" href="konto.html">Mój schowek</a><a class="favbtn" id="favBtn" href="#favSec" hidden aria-label="Przejdź do ulubionych">♥ <span id="favN">0</span></a></div>
 </header>
 
 <main class="wrap" id="top">
@@ -409,18 +418,18 @@ footer{margin-top:76px;background:#080a0c;border-top:1px solid #252b33;color:#8f
     <div class="rail" id="rail"></div>
   </section>
 
-  <section id="trendsSec" aria-labelledby="trendsH">
+  <section id="trendsSec" data-panel="home" aria-labelledby="trendsH">
     <div class="section-head"><h2 id="trendsH">Teraz na topie</h2><a class="section-link" href="#listH">Zobacz wszystkie</a></div>
     
     <div class="trend-strip" id="trendStrip"></div>
   </section>
 
-  <section aria-labelledby="catH">
+  <section id="catSection" data-panel="categories" aria-labelledby="catH">
     <h2 id="catH">Kategorie</h2>
     <div class="tiles" id="tiles"></div>
   </section>
 
-  <section id="fitSec" aria-labelledby="fitH">
+  <section id="fitSec" data-panel="fit" aria-labelledby="fitH">
     <div class="section-head"><h2 id="fitH">Zbuduj swój fit</h2></div>
     <p class="section-intro">Wybierz gotowy zestaw albo złóż własny. Każdą rzecz kupujesz w jej sklepie.</p>
     <div class="fit-bar" role="group" aria-label="Dla kogo i skróty"><button type="button" class="chip" data-who="Męskie">Męskie</button><button type="button" class="chip" data-who="Damskie">Damskie</button><button type="button" class="chip" id="fitFromFavs">♥ Złóż z ulubionych</button></div>
@@ -434,37 +443,37 @@ footer{margin-top:76px;background:#080a0c;border-top:1px solid #252b33;color:#8f
     </dialog>
   </section>
 
-  <section id="seenSec" aria-labelledby="seenH" hidden>
+  <section id="seenSec" data-panel="offers" aria-labelledby="seenH" hidden>
     <h2 id="seenH">Ostatnio oglądane</h2>
     <div class="deals" id="seen"></div>
   </section>
 
-  <section id="favSec" aria-labelledby="favH">
+  <section id="favSec" data-panel="favs" aria-labelledby="favH">
     <h2 id="favH">Twoje ulubione</h2>
     <div class="deals" id="favs"></div>
   </section>
 
-  <section id="dealsSec" aria-labelledby="dealsH" hidden>
+  <section id="dealsSec" data-panel="offers" aria-labelledby="dealsH" hidden>
     <h2 id="dealsH">Największe obniżki</h2>
     <div class="deals" id="deals"></div>
   </section>
 
-  <section id="watchSec" aria-labelledby="watchH">
+  <section id="watchSec" data-panel="watch" aria-labelledby="watchH">
     <div class="section-head"><h2 id="watchH">◎ Poluję na to</h2><span class="section-link">Twoje cele cenowe</span></div>
     <p class="section-intro">Dodaj produkt i ustaw cenę, przy której chcesz go kupić. Lista zapisuje się na tym urządzeniu.</p>
     <div id="watchList" class="feature-grid"><div class="empty">Dodaj pierwszy produkt przyciskiem ◎ na karcie.</div></div>
   </section>
-  <section id="historySec" aria-labelledby="historyH">
+  <section id="historySec" data-panel="history" aria-labelledby="historyH">
     <div class="section-head"><h2 id="historyH">Historia cen</h2><span class="section-link">Sprawdź, czy to dobra okazja</span></div>
     <p class="section-intro">Wykresy korzystają z zapisanych pomiarów cen. Pojawią się dla produktów z listy „Poluję na to”.</p>
     <div id="priceHistory" class="feature-grid"><div class="empty">Dodaj produkt do listy polowania, aby zobaczyć jego historię.</div></div>
   </section>
-  <section id="dropSec" aria-labelledby="dropH">
+  <section id="dropSec" data-panel="drop" aria-labelledby="dropH">
     <div class="section-head"><h2 id="dropH">GHOST DROP</h2><span class="section-link">Selekcja GHOSTLINE</span></div>
     <p class="section-intro">Wybrane modele z katalogu, które warto mieć na radarze.</p>
     <div id="ghostDrop" class="feature-grid"></div>
   </section>
-  <section id="styleSec" aria-labelledby="styleH">
+  <section id="styleSec" data-panel="style" aria-labelledby="styleH">
     <div class="section-head"><h2 id="styleH">Generator stylówki</h2><span class="section-link">Zestaw z aktualnych ofert</span></div>
     <p class="section-intro">Wybierz klimat, a GHOSTLINE dobierze pasujące rzeczy z katalogu.</p>
     <div class="style-controls" id="styleControls">
@@ -480,7 +489,7 @@ footer{margin-top:76px;background:#080a0c;border-top:1px solid #252b33;color:#8f
     </div>
     <div id="styleResult" class="style-result"><div class="empty">Kliknij „Losuj stylówkę”, aby zbudować zestaw.</div></div>
   </section>
-  <section aria-labelledby="listH">
+  <section id="offersSec" data-panel="offers" aria-labelledby="listH">
     <div class="tools">
       <h2 id="listH">Oferty <span id="count"></span></h2>
       <div class="ctl"><label><span class="cat">Dla kogo </span><select id="gender"><option value="">Wszyscy</option><option value="Damskie">Damskie</option><option value="Męskie">Męskie</option><option value="Unisex">Unisex</option></select></label>
@@ -518,6 +527,29 @@ footer{margin-top:76px;background:#080a0c;border-top:1px solid #252b33;color:#8f
 </dialog>
 
 <script>
+
+/* Przełączanie sekcji z górnego menu — bez przewijania przez całą stronę. */
+(() => {
+  const tabs = [...document.querySelectorAll('.nav-tab[data-view]')];
+  const panels = [...document.querySelectorAll('main > section[data-panel]')];
+  const show = view => {
+    panels.forEach(panel => {
+      const active = panel.dataset.panel === view;
+      panel.style.display = active ? '' : 'none';
+    });
+    tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.view === view)));
+    try { sessionStorage.setItem('gl_active_view', view); } catch (e) {}
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  };
+  tabs.forEach(tab => tab.addEventListener('click', () => show(tab.dataset.view)));
+  let initial = 'home';
+  try {
+    const saved = sessionStorage.getItem('gl_active_view');
+    if (tabs.some(tab => tab.dataset.view === saved)) initial = saved;
+  } catch (e) {}
+  show(initial);
+})();
+
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s || '').toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
