@@ -506,7 +506,7 @@ Promise.all([
   getJson('categories.json')
 ]).then(([data, h, c]) => {
   hist = h || {}; catCfg = c || {};
-  items = data.map(prep).filter(Boolean);
+  items = data.map(prep).filter(i => i && i.hasPrice);
   window.GHOSTLINE_ITEMS = items; window.GHOSTLINE_FAVS = favs;
   fillBrands(); renderChips(); renderTiles(); renderTrends(); renderFavs(); renderDeals(); renderGrid(); window.dispatchEvent(new Event('gl-products-ready'));
 }).catch(() => { $('grid').innerHTML = '<div class="empty">Nie udało się wczytać produktów. Spróbuj odświeżyć stronę.</div>'; });

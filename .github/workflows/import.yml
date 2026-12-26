@@ -1,0 +1,33 @@
+name: Import produktow Nike
+on:
+  push:
+    paths:
+      - "import_nike.py"
+      - ".github/workflows/import.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: prices
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install requests
+      - run: python import_nike.py
+      - name: Zapisz zmiany
+        run: |
+          git config user.name "price-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add products.json
+          git diff --staged --quiet || git commit -m "Import produktow Nike"
+          git pull --rebase origin main
+          git push origin HEAD:main
