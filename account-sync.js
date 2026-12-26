@@ -9,10 +9,25 @@
   const client = window.supabase.createClient(window.GHOSTLINE_SUPABASE_URL, window.GHOSTLINE_SUPABASE_ANON_KEY);
   window.GHOSTLINE_AUTH = client;
 
+  let lastUserId = null;
   async function syncFavorites() {
     if (!window.GHOSTLINE_ITEMS || typeof favs === "undefined") return;
     const { data: { user } } = await client.auth.getUser();
-    if (!user) return;
+    if (!user) {
+      if (lastUserId) {
+        favs.clear();
+        try { localStorage.removeItem("gl_favs"); } catch {}
+        lastUserId = null;
+        if (typeof renderGrid === "function") renderGrid();
+        if (typeof renderFavs === "function") renderFavs();
+      }
+      return;
+    }
+    if (lastUserId && lastUserId !== user.id) {
+      favs.clear();
+      try { localStorage.removeItem("gl_favs"); } catch {}
+    }
+    lastUserId = user.id;
     const { data, error } = await client.from("user_favorites").select("product_key");
     if (error) { console.warn("GHOSTLINE favorites:", error.message); return; }
     const remote = new Set((data || []).map(x => x.product_key));
