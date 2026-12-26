@@ -214,14 +214,14 @@ footer{background:#11131b}
 </head>
 <body>
 <header>
-  <div class="bar"><a class="logo" href="#top" aria-label="GHOSTLINE – strona główna"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M20 2C10.6 2 4.5 8.8 4.5 17.5V40l5.2-4.4L14.9 40l5.1-4.4 5.1 4.4 5.2-4.4 5.2 4.4V17.5C35.5 8.8 29.4 2 20 2Z" fill="#e8e9ef"/><rect x="11.5" y="14" width="5.2" height="8" rx="2.6" fill="#1a1e2b"/><rect x="23.3" y="14" width="5.2" height="8" rx="2.6" fill="#1a1e2b"/></svg>ghostline</a><nav class="nav" aria-label="Nawigacja"><a href="#catH">Kategorie</a><a href="#fitSec">Zbuduj fit</a><a href="#dealsSec">Obniżki</a><a href="#favSec">Ulubione</a></nav><a class="favbtn" id="accountLink" href="konto.html">Konto</a><a class="favbtn" id="favBtn" href="#favSec" hidden aria-label="Przejdź do ulubionych">♥ <span id="favN">0</span></a></div>
+  <div class="bar"><a class="logo" href="#top" aria-label="GHOSTLINE – strona główna"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M20 2C10.6 2 4.5 8.8 4.5 17.5V40l5.2-4.4L14.9 40l5.1-4.4 5.1 4.4 5.2-4.4 5.2 4.4V17.5C35.5 8.8 29.4 2 20 2Z" fill="#e8e9ef"/><rect x="11.5" y="14" width="5.2" height="8" rx="2.6" fill="#1a1e2b"/><rect x="23.3" y="14" width="5.2" height="8" rx="2.6" fill="#1a1e2b"/></svg>ghostline</a><nav class="nav" aria-label="Nawigacja"><a href="#catH">Kategorie</a><a href="#fitSec">Zbuduj fit</a><a href="#dealsSec">Obniżki</a><a href="#favSec">Ulubione</a></nav><a class="favbtn" id="accountLink" href="konto.html">Mój schowek</a><a class="favbtn" id="favBtn" href="#favSec" hidden aria-label="Przejdź do ulubionych">♥ <span id="favN">0</span></a></div>
 </header>
 
 <main class="wrap" id="top">
   <section class="hero">
     <div>
       <h1>Buty i ciuchy z ceną na metce.</h1>
-      <p class="hero-note">Szukaj, zapisuj ulubione i składaj fity. Kupujesz bezpośrednio w sklepie.</p>
+      <p class="hero-note">Szukaj okazji, zapisuj ulubione i składaj fity — bez rejestracji. Twoje zapiski zostają w tej przeglądarce.</p>
       <form class="search" role="search" id="searchForm">
         <input id="q" type="search" placeholder="Air Force, bluza, joggery..." aria-label="Szukaj produktu po nazwie" autocomplete="off">
         <button type="submit">Szukaj</button>
@@ -518,9 +518,6 @@ Promise.all([
 
 <script src="fit.js?v=1"></script>
 <script src="ux.js?v=1"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-<script src="account-sync.js"></script>
 <script>(()=>{const s=()=>document.documentElement.style.setProperty("--head-h",document.querySelector("header").offsetHeight+"px");addEventListener("resize",s);s();})();</script>
 
 </body>
