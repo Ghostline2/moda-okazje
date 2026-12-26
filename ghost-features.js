@@ -16,7 +16,7 @@ function renderHistory(){
  if(!watch.length){host.innerHTML='<div class="empty">Dodaj produkt do listy „Poluję na to”, aby zobaczyć jego historię.</div>';return}
  const history=window.GHOSTLINE_HISTORY||{};
  host.innerHTML=watch.map(w=>{const i=byKey(w.key);if(!i)return '';
- const entries=Object.entries(history[w.key]||{}).sort((a,b)=>a[0].localeCompare(b[0])).filter(x=>Number(x[1])>0);
+ const entries=Object.entries(history[i.best.url||w.key]||{}).sort((a,b)=>a[0].localeCompare(b[0])).filter(x=>Number(x[1])>0);
  if(!entries.length)return '<article class="history-card"><b>'+esc(i.name)+'</b><div class="history-current">'+money(i.best.price)+'</div><p class="history-note">Brak zapisanych pomiarów dla tego produktu.</p></article>';
  const vals=entries.map(x=>Number(x[1])),min=Math.min(...vals),max=Math.max(...vals),span=max-min||1;
  const pts=vals.map((v,n)=>(8+n/Math.max(1,vals.length-1)*284).toFixed(1)+','+(65-(v-min)/span*48).toFixed(1)).join(' ');
@@ -47,7 +47,7 @@ const styleWords={streetwear:/street|oversize|baggy|hoodie|jordan|nike|adidas|ca
 const slots=[{name:'Góra',cats:/bluz|koszul|swetr|kamizel/i},{name:'Spodnie',cats:/spodn|szort/i},{name:'Buty',cats:/but|klapk/i}];
 function choose(pool,rx){const scored=pool.map(i=>({i,score:(rx.test(i.name+' '+i.brand+' '+i.category)?2:0)+(i.image?1:0)})).sort((a,b)=>b.score-a.score);const top=scored.slice(0,Math.min(12,scored.length));return top.length?top[Math.floor(Math.random()*top.length)].i:null}
 function generateStyle(){
- const pool=all().filter(i=>gender==='Unisex'?(i.gender==='Unisex'||i.gender==='Męskie'||i.gender==='Damskie'):(i.gender===gender||i.gender==='Unisex')),rx=styleWords[style],selected=[];
+ const pool=all().filter(i=>gender==='Unisex'?i.gender==='Unisex':(i.gender===gender||i.gender==='Unisex')),rx=styleWords[style],selected=[];
  for(const slot of slots){const candidates=pool.filter(i=>slot.cats.test(i.category)),item=choose(candidates.length?candidates:pool,rx);if(item&&!selected.some(x=>x.key===item.key))selected.push(item)}
  if(!selected.length){$('styleResult').innerHTML='<div class="empty">Nie udało się dobrać zestawu. Spróbuj ponownie.</div>';return}
  const total=selected.reduce((sum,i)=>sum+Number(i.best.price||0),0),names={streetwear:'Streetwear',y2k:'Y2K',minimal:'Minimal',sport:'Sport'};
