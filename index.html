@@ -7,7 +7,7 @@
 <title>GHOSTLINE – sneakersy i streetwear z cenami</title>
 <meta name="description" content="GHOSTLINE zbiera buty i ubrania streetwearowe z cenami ze sklepów.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 42'%3E%3Cpath d='M20 2C10.6 2 4.5 8.8 4.5 17.5V40l5.2-4.4L14.9 40l5.1-4.4 5.1 4.4 5.2-4.4 5.2 4.4V17.5C35.5 8.8 29.4 2 20 2Z' fill='%23d7ff1f'/%3E%3Crect x='11.5' y='14' width='5.2' height='8' rx='2.6' fill='%230b0b0c'/%3E%3Crect x='23.3' y='14' width='5.2' height='8' rx='2.6' fill='%230b0b0c'/%3E%3Cpath d='M0 27.5h40' stroke='%230b0b0c' stroke-width='2.4'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#e9ebee">
+<meta name="theme-color" content="#1a1e2b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e9ebee;--panel:#fff;--line:#d3d6dd;--text:#121318;--muted:#5b5f6b;--acc:#2436d9;--tag:#ffe033;--hot:#d92d14;
+:root{color-scheme:dark;--bg:#1a1e2b;--panel:#252a3a;--line:#3a4054;--text:#e8e9ef;--muted:#a6abbd;--acc:#5b6ee8;--tag:#f2c94c;--hot:#e4573d;--ink:#14161f;
  --head:"Bricolage Grotesque","Arial Narrow",sans-serif;--body:"Instrument Sans",system-ui,"Segoe UI",sans-serif;--r:14px}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -173,11 +173,48 @@ footer .wrap{max-width:1240px}
 }
 @media(max-width:340px){.grid,.tiles{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== ciemny motyw i przegladanie ===== */
+header{background:rgba(26,30,43,.92)}
+.favbtn,.chip[aria-pressed="true"],.btn,.bdg.hot{color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--text);border-color:var(--text)}
+.favbtn,.btn{background:var(--text)}
+.btn:hover{background:var(--acc);color:#fff}
+.fit-buy{background:var(--acc);color:#fff}
+.bdg{color:#fff}.bdg.hot{background:#e8e9ef;color:var(--ink)}.bdg.low,.save{color:var(--ink)}
+.section-link{color:#9dabff}
+.ptag{color:var(--ink)}.ptag::before{background:var(--bg)}
+.search{border-color:var(--line)}
+.pic{background:#dcdde1}.pic img,.fit-thumbs img,.fit-item img,.fit-card img,.trend-card img,.hang img{filter:brightness(.9)}
+.tile img{filter:brightness(1.06)}
+.fav{background:var(--ink);color:#fff}
+.name{display:block;background:none;border:0;padding:0;color:inherit;font-family:var(--body);text-align:left;cursor:pointer}
+.name:hover{text-decoration:underline}
+.pic img{cursor:zoom-in}
+footer{background:#11131b}
+#cats{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;position:sticky;top:var(--head-h,64px);z-index:4;background:var(--bg)}
+#cats .chip{white-space:nowrap}
+#toTop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:22px;cursor:pointer;z-index:6;box-shadow:0 8px 20px -6px #000}
+#quick{width:min(860px,94vw);max-height:90vh;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text)}
+#quick[open]{animation:rise .25s ease-out}
+#quick::backdrop{background:rgba(8,9,14,.7)}
+#quickClose{float:right;margin-bottom:10px}
+.q-top{clear:both;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.q-pic{background:#dcdde1;border-radius:var(--r);overflow:hidden;aspect-ratio:1}
+.q-pic img{width:100%;height:100%;object-fit:cover;filter:brightness(.93)}
+.q-info{display:flex;flex-direction:column;gap:10px}.q-info p,.q-info h3{margin:0}
+.q-info h3{font-size:28px;line-height:1.05}.q-meta{color:var(--muted);font-size:14px}.q-info .btn{margin:0}
+#quick h4{font:800 22px var(--head);margin:22px 0 10px}
+.q-similar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.q-similar button{display:flex;flex-direction:column;gap:5px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:12px var(--body);text-align:left;cursor:pointer}
+.q-similar img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;filter:brightness(.9)}
+.q-similar b{margin-top:auto}
+@media(max-width:700px){#cats{top:var(--head-h,104px)}.q-top{grid-template-columns:minmax(0,1fr)}.q-similar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header>
-  <div class="bar"><a class="logo" href="#top" aria-label="GHOSTLINE – strona główna"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M20 2C10.6 2 4.5 8.8 4.5 17.5V40l5.2-4.4L14.9 40l5.1-4.4 5.1 4.4 5.2-4.4 5.2 4.4V17.5C35.5 8.8 29.4 2 20 2Z" fill="#121318"/><rect x="11.5" y="14" width="5.2" height="8" rx="2.6" fill="#ffe033"/><rect x="23.3" y="14" width="5.2" height="8" rx="2.6" fill="#ffe033"/></svg>ghostline</a><nav class="nav" aria-label="Nawigacja"><a href="#catH">Kategorie</a><a href="#fitSec">Zbuduj fit</a><a href="#dealsSec">Obniżki</a><a href="#favSec">Ulubione</a></nav><a class="favbtn" id="favBtn" href="#favSec" hidden aria-label="Przejdź do ulubionych">♥ <span id="favN">0</span></a></div>
+  <div class="bar"><a class="logo" href="#top" aria-label="GHOSTLINE – strona główna"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M20 2C10.6 2 4.5 8.8 4.5 17.5V40l5.2-4.4L14.9 40l5.1-4.4 5.1 4.4 5.2-4.4 5.2 4.4V17.5C35.5 8.8 29.4 2 20 2Z" fill="#e8e9ef"/><rect x="11.5" y="14" width="5.2" height="8" rx="2.6" fill="#1a1e2b"/><rect x="23.3" y="14" width="5.2" height="8" rx="2.6" fill="#1a1e2b"/></svg>ghostline</a><nav class="nav" aria-label="Nawigacja"><a href="#catH">Kategorie</a><a href="#fitSec">Zbuduj fit</a><a href="#dealsSec">Obniżki</a><a href="#favSec">Ulubione</a></nav><a class="favbtn" id="favBtn" href="#favSec" hidden aria-label="Przejdź do ulubionych">♥ <span id="favN">0</span></a></div>
 </header>
 
 <main class="wrap" id="top">
@@ -189,6 +226,7 @@ footer .wrap{max-width:1240px}
         <input id="q" type="search" placeholder="Air Force, bluza, joggery..." aria-label="Szukaj produktu po nazwie" autocomplete="off">
         <button type="submit">Szukaj</button>
       </form>
+      <button type="button" class="chip" id="surprise" style="margin-top:12px">Wylosuj coś dla mnie</button>
       <div class="chips" id="chips" role="group" aria-label="Budżet"></div>
     </div>
     <div class="rail" id="rail"></div>
@@ -219,6 +257,11 @@ footer .wrap{max-width:1240px}
     </dialog>
   </section>
 
+  <section id="seenSec" aria-labelledby="seenH" hidden>
+    <h2 id="seenH">Ostatnio oglądane</h2>
+    <div class="deals" id="seen"></div>
+  </section>
+
   <section id="favSec" aria-labelledby="favH">
     <h2 id="favH">Twoje ulubione</h2>
     <div class="deals" id="favs"></div>
@@ -244,6 +287,7 @@ footer .wrap{max-width:1240px}
         </select>
       </label></div>
     </div>
+    <div id="cats" role="group" aria-label="Kategoria"></div>
     <div class="grid" id="grid"></div>
     <button type="button" class="chip more" id="more" hidden>Pokaż więcej</button>
   </section>
@@ -252,6 +296,9 @@ footer .wrap{max-width:1240px}
 <footer>
   <div class="wrap"><strong style="color:#fff">GHOSTLINE.</strong> Strona zawiera linki afiliacyjne – przy zakupie możemy otrzymać prowizję, bez dodatkowych kosztów dla Ciebie. Ceny są aktualizowane automatycznie co kilka godzin i mogą różnić się od cen w sklepie, zawsze sprawdź cenę przed zakupem.</div>
 </footer>
+
+<button type="button" id="toTop" aria-label="Wróć na górę" hidden>↑</button>
+<dialog id="quick" aria-label="Podgląd produktu"><button type="button" class="chip" id="quickClose">Zamknij ✕</button><div id="quickBody"></div></dialog>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -320,7 +367,7 @@ function cardHTML(i, tag) {
     <div class="pic">${img}<div class="bdgs">${badges}</div><button type="button" class="fav" data-key="${esc(i.key)}" aria-pressed="${on}" aria-label="${on ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'}">${on ? '♥' : '♡'}</button></div>
     <div class="info">
       <div class="cat">${esc(i.category)}${i.brand ? ' · ' + esc(i.brand) : ''}</div>
-      <div class="name">${esc(i.name)}</div>
+      <button type="button" class="name">${esc(i.name)}</button>
       <div class="price">${i.hasPrice ? money(Number(i.best.price)) + (i.st.prev && i.st.drop >= 3 ? `<s class="was">${money(i.st.prev)}</s>` : '') : 'Cena niedostępna'}</div>
       <div class="shop">${i.hasPrice ? 'Cena potwierdzona: ' : 'Nie udało się odczytać ceny · '}${esc(i.best.shop)}</div>
       ${i.saving ? `<div class="save">Taniej o ${money(i.saving.amount)} niż w ${esc(i.saving.shop)}</div>` : ''}
@@ -336,7 +383,7 @@ function bindImgs(root) {
 let catCfg = {};
 /* zdjecie produktu z kategorii: najpierw z Nike (jednolite jasne tlo) */
 const pickPhoto = list => list.find(i => i.image.includes('static.nike.com')) || list.find(i => i.image);
-const COLORS = [['#ffe033','#121318'],['#aebbff','#121318'],['#ff9d7a','#121318'],['#9fe0b8','#121318'],['#f4b6dc','#121318'],['#cfd3da','#121318']];
+const COLORS = [['#d9b54a','#14161f'],['#8f9be0','#14161f'],['#d98a6e','#14161f'],['#85bd9d','#14161f'],['#cc9ab9','#14161f'],['#a9aebb','#14161f']];
 
 function renderTiles() {
   const groups = {};
@@ -470,6 +517,8 @@ Promise.all([
 </script>
 
 <script src="fit.js?v=1"></script>
+<script src="ux.js?v=1"></script>
+<script>(()=>{const s=()=>document.documentElement.style.setProperty("--head-h",document.querySelector("header").offsetHeight+"px");addEventListener("resize",s);s();})();</script>
 
 </body>
 </html>
