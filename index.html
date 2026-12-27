@@ -596,7 +596,7 @@ function prep(p) {
   }
   return {
     key: p.source ? ('jd:' + p.name) : ((allOffers[0] && allOffers[0].url) || p.name),
-    name: p.name || 'Produkt', image: p.image || '', category: p.category || DEFAULT_CAT,
+    name: p.name || 'Produkt', image: (best && best.image) || p.image || '', category: p.category || DEFAULT_CAT,
     brand: p.brand || (BRAND_RE.find(([, re]) => re.test(nm)) || [''])[0],
     gender: p.gender || (allOffers.some(o => (o.url || '').includes('/meskie/')) ? 'Męskie' : (allOffers.some(o => (o.url || '').includes('/damskie/')) ? 'Damskie' : 'Unisex')),
     best, others: hasPrice ? priced.filter(o => o !== best) : [], variants: variants.map(v => ({color:v.color, price:v.price})), hasPrice, verified: hasPrice,
@@ -758,7 +758,7 @@ Promise.all([
   fetch('products.json?' + t).then(r => r.json()),
   getJson('history.json'),
   getJson('categories.json'),
-  getJson('jd-products.json')
+  getJson('ghostline-jd-products.json')
 ]).then(([data, h, c, jd]) => {
   hist = h || {}; window.GHOSTLINE_HISTORY = hist; catCfg = c || {};
   rawItems = data.concat(Array.isArray(jd) ? jd : []); items = rawItems.map(prep).filter(i => i && i.hasPrice);
