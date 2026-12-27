@@ -405,6 +405,15 @@ footer{margin-top:76px;background:#080a0c;border-top:1px solid #252b33;color:#8f
 .nav-tab[aria-pressed="true"]{background:var(--text);color:var(--ink);border-color:var(--text)}
 @media(max-width:700px){.bar{align-items:center}.nav{order:3;flex:0 0 100%;padding:3px 0 5px}.nav-tab{font-size:12px;padding:8px 11px}.favbtn{font-size:12px;padding:8px 11px}}
 
+
+/* Wejście produktów od dołu podczas przewijania */
+@media (prefers-reduced-motion: no-preference) {
+  .card,.tile,.trend-card,.hang { opacity:0; transform:translateY(30px); transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.25,1); }
+  .card.gl-visible,.tile.gl-visible,.trend-card.gl-visible,.hang.gl-visible { opacity:1; transform:translateY(0); }
+  .card.gl-visible:nth-child(3n+2),.tile.gl-visible:nth-child(3n+2) { transition-delay:.07s; }
+  .card.gl-visible:nth-child(3n),.tile.gl-visible:nth-child(3n) { transition-delay:.14s; }
+}
+
 </style>
 </head>
 <body>
@@ -635,6 +644,7 @@ function refreshProducts() {
   renderRail(); renderTiles(); renderTrends(); renderFavs(); renderDeals(); renderGrid();
 }
 function openQuick(item) {
+  window.GHOSTLINE_QUICK_ITEM = item.name;
   const chosen = Number(selectedVariants[item.name] || 0);
   const variant = item.variants[chosen] || item.variants[0];
   const offers = variant?.offers || [item.best, ...item.others];
@@ -880,6 +890,51 @@ Promise.all([
   window.GHOSTLINE_FEED_LAST_UPDATED = feed.updatedAt || null;
   fillBrands(); renderChips(); renderRail(); renderTiles(); renderTrends(); renderFavs(); renderDeals(); renderGrid(); window.dispatchEvent(new Event('gl-products-ready'));
 }).catch(() => { $('grid').innerHTML = '<div class="empty">Nie udało się wczytać produktów. Spróbuj odświeżyć stronę.</div>'; });
+</script>
+
+
+<script>
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion) {
+    const revealSelector = '.card,.tile,.trend-card,.hang';
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('gl-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    const scanReveal = root => {
+      if (root.matches?.(revealSelector)) revealObserver.observe(root);
+      root.querySelectorAll?.(revealSelector).forEach(el => revealObserver.observe(el));
+    };
+    scanReveal(document);
+    new MutationObserver(records => records.forEach(record =>
+      record.addedNodes.forEach(node => { if (node.nodeType === 1) scanReveal(node); })
+    )).observe(document.body, { childList: true, subtree: true });
+  }
+
+  // Automatyczne przełączanie kolorów co 5 sekund; kliknięcie koloru nadal działa.
+  let rotation = 0;
+  window.setInterval(() => {
+    if (document.hidden || reduceMotion || !Array.isArray(window.GHOSTLINE_ITEMS)) return;
+    const products = window.GHOSTLINE_ITEMS.filter(p => p.variants && p.variants.length > 1);
+    if (!products.length) return;
+    rotation++;
+    products.forEach(p => {
+      const current = Number(window.GHOSTLINE_SELECTED_VARIANTS?.[p.name] || 0);
+      window.GHOSTLINE_SELECTED_VARIANTS[p.name] = (current + 1) % p.variants.length;
+    });
+    window.GHOSTLINE_REFRESH_PRODUCTS?.();
+    const quickName = window.GHOSTLINE_QUICK_ITEM;
+    if (quickName && document.querySelector('#quick')?.open) {
+      const active = window.GHOSTLINE_ITEMS.find(p => p.name === quickName);
+      if (active) window.GHOSTLINE_OPEN_QUICK?.(active);
+    }
+  }, 5000);
+})();
 </script>
 
 <script src="ghost-features.js?v=1"></script>
