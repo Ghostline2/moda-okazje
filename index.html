@@ -591,7 +591,7 @@ function prep(p) {
   const validPrice = o => o.price_status === 'ok' && Number.isFinite(Number(o.price)) && Number(o.price) > 0;
   const priced = allOffers.filter(validPrice).sort((a,b) => Number(a.price)-Number(b.price)); if (!allOffers.length) return null;
   const hasPrice = priced.length > 0;
-  const modelCode = o => (String(o.sku || o.url || '').toUpperCase().match(/\b(?:[A-Z]{2}\\d{4}|\\d{6})-\\d{3}\b/) || [])[0] || '';
+  const modelCode = o => (String((o.sku || '') + ' ' + (o.url || '')).toUpperCase().match(/\b(?:[A-Z]{2}\d{4}|\d{6})-\d{3}\b/) || [])[0] || '';
   const variantKey = o => modelCode(o) || norm(o.color || '') || 'model';
   const variantGroups = [...new Map(priced.map(o => [variantKey(o), o])).entries()];
   const chosen = Math.max(0, Math.min(variantGroups.length - 1, Number(selectedVariants[p.name] || 0)));
