@@ -783,9 +783,9 @@ function renderGrid() {
 document.addEventListener('change', e => { const sel = e.target.closest('.variant-select'); if (!sel) return; selectedVariants[sel.dataset.variantKey] = Number(sel.value); refreshProducts(); });
 document.addEventListener('click', e => {
   const swatch = e.target.closest('.variant-swatch[data-variant-name]');
-  if (swatch) { selectedVariants[swatch.dataset.variantName] = Number(swatch.dataset.variantIndex); refreshProducts(); return; }
+  if (swatch) { selectedVariants[swatch.dataset.variantName] = Number(swatch.dataset.variantIndex); window.GHOSTLINE_MANUAL_VARIANT_UNTIL ||= {}; window.GHOSTLINE_MANUAL_VARIANT_UNTIL[swatch.dataset.variantName] = Date.now() + 30000; refreshProducts(); return; }
   const quickVariant = e.target.closest('[data-quick-variant]');
-  if (quickVariant) { selectedVariants[quickVariant.dataset.quickName] = Number(quickVariant.dataset.quickVariant); const item = items.find(i => i.name === quickVariant.dataset.quickName); if (item) openQuick(item); return; }
+  if (quickVariant) { selectedVariants[quickVariant.dataset.quickName] = Number(quickVariant.dataset.quickVariant); window.GHOSTLINE_MANUAL_VARIANT_UNTIL ||= {}; window.GHOSTLINE_MANUAL_VARIANT_UNTIL[quickVariant.dataset.quickName] = Date.now() + 30000; const item = items.find(i => i.name === quickVariant.dataset.quickName); if (item) openQuick(item); return; }
   const openButton = e.target.closest('[data-open-product]');
   if (openButton) { const item = items.find(i => i.key === openButton.dataset.openProduct); if (item) openQuick(item); return; }
   const nameButton = e.target.closest('.card .name');
@@ -907,7 +907,12 @@ Promise.all([
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
     const scanReveal = root => {
-      const add = el => { if (window.GHOSTLINE_AUTO_ROTATING) el.classList.add('gl-visible'); else revealObserver.observe(el); };
+      const add = el => {
+        const rect = el.getBoundingClientRect();
+        const inView = rect.top < window.innerHeight && rect.bottom > 0;
+        if (window.GHOSTLINE_AUTO_ROTATING || inView) el.classList.add('gl-visible');
+        else revealObserver.observe(el);
+      };
       if (root.matches?.(revealSelector)) add(root);
       root.querySelectorAll?.(revealSelector).forEach(add);
     };
@@ -925,6 +930,7 @@ Promise.all([
     if (!products.length) return;
     rotation++;
     products.forEach(p => {
+      if ((window.GHOSTLINE_MANUAL_VARIANT_UNTIL?.[p.name] || 0) > Date.now()) return;
       const current = Number(window.GHOSTLINE_SELECTED_VARIANTS?.[p.name] || 0);
       window.GHOSTLINE_SELECTED_VARIANTS[p.name] = (current + 1) % p.variants.length;
     });
