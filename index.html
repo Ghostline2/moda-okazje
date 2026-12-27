@@ -587,7 +587,7 @@ function stats(url, cur) {
 
 function prep(p) {
   // Produkt pokazujemy także wtedy, gdy sklep nie udostępnia automatycznie ceny.
-  const variants = Array.isArray(p.variants) ? p.variants : []; const allOffers = (variants.length ? variants.map(v => Object.assign({}, v, {shop:'JD Sports', price_status:'ok'})) : (p.offers || [])).filter(o => o && (o.url || o.aff));
+  const variants = Array.isArray(p.variants) ? p.variants : []; const allOffers = (variants.length ? variants.map(v => Object.assign({}, v, {shop:'JD Sports', price_status:'ok'})).concat(p.offers || []) : (p.offers || [])).filter(o => o && (o.url || o.aff));
   const validPrice = o => o.price_status === 'ok' && Number.isFinite(Number(o.price)) && Number(o.price) > 0;
   const priced = allOffers.filter(validPrice); if (!allOffers.length) return null; let best; if (variants.length) { const chosen = Math.max(0, Math.min(variants.length - 1, Number(selectedVariants[p.name] || 0))); best = priced.find(o => o === allOffers[chosen]) || priced[0] || allOffers[0]; } else { priced.sort((a,b) => Number(a.price)-Number(b.price)); best = priced[0] || allOffers[0]; }
   const hasPrice = priced.length > 0;
@@ -604,7 +604,7 @@ function prep(p) {
     name: p.name || 'Produkt', image: (best && best.image) || p.image || '', category: p.category || DEFAULT_CAT,
     brand: p.brand || (BRAND_RE.find(([, re]) => re.test(nm)) || [''])[0],
     gender: p.gender || (allOffers.some(o => (o.url || '').includes('/meskie/')) ? 'Męskie' : (allOffers.some(o => (o.url || '').includes('/damskie/')) ? 'Damskie' : 'Unisex')),
-    best, others: hasPrice ? priced.filter(o => o !== best) : [], variants: variants.map(v => ({color:v.color, price:v.price})), hasPrice, verified: hasPrice,
+    best, others: hasPrice ? priced.filter(o => o !== best) : [], variants: priced.map((v,n) => ({color:v.color || 'wariant ' + (n + 1), price:v.price, shop:v.shop})), hasPrice, verified: hasPrice,
     st,
     promo: hasPrice && ((Number(best.regular_price) > Number(best.price)) || st.drop >= 3),
     saving: hasPrice && priced.length > 1 && worst.price - priced[0].price >= 1 ? {amount: worst.price - priced[0].price, shop: worst.shop} : null
@@ -621,7 +621,7 @@ function cardHTML(i, tag) {
     <div class="info">
       <div class="cat">${esc(i.category)}${i.brand ? ' · ' + esc(i.brand) : ''}</div>
       <button type="button" class="name">${esc(i.name)}</button>
-      ${i.variants && i.variants.length > 1 ? '<label class="color-choice">Kolor<select class="variant-select" data-variant-key="' + esc(i.name) + '">' + i.variants.map((v,n) => '<option value="' + n + '" ' + (Number(selectedVariants[i.name] || 0) === n ? 'selected' : '') + '>' + esc(v.color) + ' · ' + money(Number(v.price)) + '</option>').join('') + '</select></label>' : ''}
+      ${i.variants && i.variants.length > 1 ? '<label class="color-choice">Wariant · kolor · sklep<select class="variant-select" data-variant-key="' + esc(i.name) + '">' + i.variants.map((v,n) => '<option value="' + n + '" ' + (Number(selectedVariants[i.name] || 0) === n ? 'selected' : '') + '>' + esc(v.color) + ' · ' + esc(v.shop || 'sklep') + ' · ' + money(Number(v.price)) + '</option>').join('') + '</select></label>' : ''}
       <div class="price">${i.hasPrice ? money(Number(i.best.price)) + (i.st.prev && i.st.drop >= 3 ? `<s class="was">${money(i.st.prev)}</s>` : '') : 'Cena niedostępna'}</div>
       <div class="shop">${i.hasPrice ? 'Cena potwierdzona: ' : 'Nie udało się odczytać ceny · '}${esc(i.best.shop)}</div>
       ${i.saving ? `<div class="save">Taniej o ${money(i.saving.amount)} niż w ${esc(i.saving.shop)}</div>` : ''}
@@ -766,7 +766,7 @@ Promise.all([
   getJson('ghostline-jd-products.json')
 ]).then(([data, h, c, jd]) => {
   hist = h || {}; window.GHOSTLINE_HISTORY = hist; catCfg = c || {};
-  rawItems = data.concat(Array.isArray(jd) ? jd : []); items = rawItems.map(prep).filter(i => i && i.hasPrice);
+  const jdItems = Array.isArray(jd) ? jd : []; const baseByName = new Map(data.map((p,n) => [norm((p.brand || '') + ' ' + (p.name || '')), n])); const unmatched = []; jdItems.forEach(p => { const k = norm((p.brand || '') + ' ' + (p.name || '')); const n = baseByName.get(k); if (n === undefined) unmatched.push(p); else data[n] = Object.assign({}, p, {offers: [...(p.offers || []), ...(data[n].offers || [])]}); }); rawItems = data.concat(unmatched); items = rawItems.map(prep).filter(i => i && i.hasPrice);
   window.GHOSTLINE_ITEMS = items; window.GHOSTLINE_FAVS = favs;
   fillBrands(); renderChips(); renderRail(); renderTiles(); renderTrends(); renderFavs(); renderDeals(); renderGrid(); window.dispatchEvent(new Event('gl-products-ready'));
 }).catch(() => { $('grid').innerHTML = '<div class="empty">Nie udało się wczytać produktów. Spróbuj odświeżyć stronę.</div>'; });
