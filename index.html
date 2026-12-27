@@ -105,7 +105,12 @@ h1{font-size:clamp(44px,6.4vw,92px);line-height:.92;margin:0 0 18px}
 .name{font-weight:600;font-size:15px;overflow-wrap:anywhere}
 .price{font:800 30px var(--head);font-stretch:80%}
 .was{font:500 14px var(--body);color:var(--muted);margin-left:8px}
-.shop,.others{font-size:13px;color:var(--muted)} .color-choice{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);font-weight:700}.variant-select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface,#fff);color:var(--text);font:inherit;font-size:13px}
+.shop,.others{font-size:13px;color:var(--muted)}
+.color-choice{display:flex;flex-direction:column;gap:7px;margin:5px 0 2px;font-size:10px;color:#9da6ae;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.variant-select{appearance:none;-webkit-appearance:none;width:100%;min-height:43px;padding:10px 38px 10px 12px;border:1px solid #343c45;border-radius:10px;background-color:#1b2027;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23c8f169%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;color:#f1f3ef;font:600 13px var(--body);cursor:pointer;transition:border-color .18s,background-color .18s,box-shadow .18s}
+.variant-select:hover{border-color:#68745b;background-color:#202730}
+.variant-select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(200,241,105,.14)}
+.variant-select option{background:#171c22;color:#f1f3ef}
 .save{align-self:flex-start;background:var(--tag);border-radius:6px;padding:2px 8px;font-weight:700;font-size:12px}
 .btn{margin-top:auto;display:block;text-align:center;text-decoration:none;background:var(--text);color:#fff;border-radius:99px;padding:11px;font-weight:700;font-size:14px}
 .btn:hover{background:var(--acc)}
