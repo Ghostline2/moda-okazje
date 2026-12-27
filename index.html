@@ -589,7 +589,7 @@ function prep(p) {
   // Produkt pokazujemy także wtedy, gdy sklep nie udostępnia automatycznie ceny.
   const variants = Array.isArray(p.variants) ? p.variants : []; const allOffers = (variants.length ? variants.map(v => Object.assign({}, v, {shop:'JD Sports', price_status:'ok'})).concat(p.offers || []) : (p.offers || [])).filter(o => o && (o.url || o.aff));
   const validPrice = o => o.price_status === 'ok' && Number.isFinite(Number(o.price)) && Number(o.price) > 0;
-  const priced = allOffers.filter(validPrice); if (!allOffers.length) return null; let best; if (variants.length) { const chosen = Math.max(0, Math.min(variants.length - 1, Number(selectedVariants[p.name] || 0))); best = priced.find(o => o === allOffers[chosen]) || priced[0] || allOffers[0]; } else { priced.sort((a,b) => Number(a.price)-Number(b.price)); best = priced[0] || allOffers[0]; }
+  const priced = allOffers.filter(validPrice); if (!allOffers.length) return null; if (!variants.length) priced.sort((a,b) => Number(a.price)-Number(b.price)); const chosen = Math.max(0, Math.min(priced.length - 1, Number(selectedVariants[p.name] || 0))); const best = priced[chosen] || allOffers[0];
   const hasPrice = priced.length > 0;
   const worst = priced[priced.length - 1];
   const nm = norm(p.name);
@@ -604,7 +604,7 @@ function prep(p) {
     name: p.name || 'Produkt', image: (best && best.image) || p.image || '', category: p.category || DEFAULT_CAT,
     brand: p.brand || (BRAND_RE.find(([, re]) => re.test(nm)) || [''])[0],
     gender: p.gender || (allOffers.some(o => (o.url || '').includes('/meskie/')) ? 'Męskie' : (allOffers.some(o => (o.url || '').includes('/damskie/')) ? 'Damskie' : 'Unisex')),
-    best, others: hasPrice ? priced.filter(o => o !== best) : [], variants: priced.map((v,n) => ({color:v.color || 'wariant ' + (n + 1), price:v.price, shop:v.shop})), hasPrice, verified: hasPrice,
+    best, others: hasPrice ? priced.filter(o => o !== best) : [], variants: priced.map((v,n) => ({color:[v.color, v.size ? 'rozmiar ' + v.size : ''].filter(Boolean).join(' · ') || 'wariant ' + (n + 1), price:v.price, shop:v.shop})), hasPrice, verified: hasPrice,
     st,
     promo: hasPrice && ((Number(best.regular_price) > Number(best.price)) || st.drop >= 3),
     saving: hasPrice && priced.length > 1 && worst.price - priced[0].price >= 1 ? {amount: worst.price - priced[0].price, shop: worst.shop} : null
@@ -758,16 +758,41 @@ $('gender').addEventListener('change', e => { gender = e.target.value; renderGri
 
 
 const t = Date.now();
+const FEED_CATALOG_URL = 'https://ysrpetjgidpwftijykkr.supabase.co/functions/v1/ghostline-affiliate-catalog';
 const getJson = f => fetch(f + '?' + t).then(r => r.ok ? r.json() : {}).catch(() => ({}));
 Promise.all([
   fetch('products.json?' + t).then(r => r.json()),
   getJson('history.json'),
   getJson('categories.json'),
-  getJson('ghostline-jd-products.json')
-]).then(([data, h, c, jd]) => {
+  getJson('ghostline-jd-products.json'),
+  getJson(FEED_CATALOG_URL)
+]).then(([data, h, c, jd, feed]) => {
   hist = h || {}; window.GHOSTLINE_HISTORY = hist; catCfg = c || {};
-  const jdItems = Array.isArray(jd) ? jd : []; const baseByName = new Map(data.map((p,n) => [norm((p.brand || '') + ' ' + (p.name || '')), n])); const unmatched = []; jdItems.forEach(p => { const k = norm((p.brand || '') + ' ' + (p.name || '')); const n = baseByName.get(k); if (n === undefined) unmatched.push(p); else data[n] = Object.assign({}, p, {offers: [...(p.offers || []), ...(data[n].offers || [])]}); }); rawItems = data.concat(unmatched); items = rawItems.map(prep).filter(i => i && i.hasPrice);
+  const jdItems = Array.isArray(jd) ? jd : [];
+  const feedItems = Array.isArray(feed && feed.products) ? feed.products : [];
+  const baseByName = new Map(data.map((p,n) => [norm((p.brand || '') + ' ' + (p.name || '')), n]));
+  const unmatched = [];
+  const mergeCatalogItem = (p, preferIncoming) => {
+    const k = norm((p.brand || '') + ' ' + (p.name || ''));
+    const n = baseByName.get(k);
+    if (n === undefined) {
+      const index = unmatched.length;
+      unmatched.push(Object.assign({}, p, {offers: [...(p.offers || [])]}));
+      baseByName.set(k, data.length + index);
+      return;
+    }
+    const current = n < data.length ? data[n] : unmatched[n - data.length];
+    const merged = preferIncoming
+      ? Object.assign({}, p, {offers: [...(p.offers || []), ...(current.offers || [])]})
+      : Object.assign({}, current, {offers: [...(current.offers || []), ...(p.offers || [])]});
+    if (n < data.length) data[n] = merged;
+    else unmatched[n - data.length] = merged;
+  };
+  jdItems.forEach(p => mergeCatalogItem(p, true));
+  feedItems.forEach(p => mergeCatalogItem(p, false));
+  rawItems = data.concat(unmatched); items = rawItems.map(prep).filter(i => i && i.hasPrice);
   window.GHOSTLINE_ITEMS = items; window.GHOSTLINE_FAVS = favs;
+  window.GHOSTLINE_FEED_LAST_UPDATED = feed.updatedAt || null;
   fillBrands(); renderChips(); renderRail(); renderTiles(); renderTrends(); renderFavs(); renderDeals(); renderGrid(); window.dispatchEvent(new Event('gl-products-ready'));
 }).catch(() => { $('grid').innerHTML = '<div class="empty">Nie udało się wczytać produktów. Spróbuj odświeżyć stronę.</div>'; });
 </script>
