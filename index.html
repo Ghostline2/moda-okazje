@@ -105,7 +105,7 @@ h1{font-size:clamp(44px,6.4vw,92px);line-height:.92;margin:0 0 18px}
 .name{font-weight:600;font-size:15px;overflow-wrap:anywhere}
 .price{font:800 30px var(--head);font-stretch:80%}
 .was{font:500 14px var(--body);color:var(--muted);margin-left:8px}
-.shop,.others{font-size:13px;color:var(--muted)}
+.shop,.others{font-size:13px;color:var(--muted)} .color-choice{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);font-weight:700}.variant-select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface,#fff);color:var(--text);font:inherit;font-size:13px}
 .save{align-self:flex-start;background:var(--tag);border-radius:6px;padding:2px 8px;font-weight:700;font-size:12px}
 .btn{margin-top:auto;display:block;text-align:center;text-decoration:none;background:var(--text);color:#fff;border-radius:99px;padding:11px;font-weight:700;font-size:14px}
 .btn:hover{background:var(--acc)}
@@ -561,7 +561,7 @@ const BRANDS = ['adidas','Nike','Jordan','New Balance','Puma','Asics','Salomon',
 const BRAND_RE = BRANDS.map(b => [b, new RegExp('(^|[^a-z0-9])' + norm(b) + '([^a-z0-9]|$)')]);
 const BUDGETS = [{l:'Wszystkie ceny',v:null},{l:'Do 200 zł',v:200},{l:'Do 300 zł',v:300},{l:'Do 500 zł',v:500},{l:'Powyżej 500 zł',v:501}];
 
-let items = [], hist = {}, cat = 'all', q = '', sort = 'def', budget = null, brand = '', gender = '';
+let items = [], rawItems = [], hist = {}, cat = 'all', q = '', sort = 'def', budget = null, brand = '', gender = ''; const selectedVariants = {};
 const PAGE = 48;
 let limit = PAGE;
 let favs = new Set();
@@ -582,11 +582,9 @@ function stats(url, cur) {
 
 function prep(p) {
   // Produkt pokazujemy także wtedy, gdy sklep nie udostępnia automatycznie ceny.
-  const allOffers = (p.offers || []).filter(o => o && (o.url || o.aff));
+  const variants = Array.isArray(p.variants) ? p.variants : []; const allOffers = (variants.length ? variants.map(v => Object.assign({}, v, {shop:'JD Sports', price_status:'ok'})) : (p.offers || [])).filter(o => o && (o.url || o.aff));
   const validPrice = o => o.price_status === 'ok' && Number.isFinite(Number(o.price)) && Number(o.price) > 0;
-  const priced = allOffers.filter(validPrice).sort((a, b) => Number(a.price) - Number(b.price));
-  if (!allOffers.length) return null;
-  const best = priced[0] || allOffers[0];
+  const priced = allOffers.filter(validPrice); if (!allOffers.length) return null; let best; if (variants.length) { const chosen = Math.max(0, Math.min(variants.length - 1, Number(selectedVariants[p.name] || 0))); best = priced.find(o => o === allOffers[chosen]) || priced[0] || allOffers[0]; } else { priced.sort((a,b) => Number(a.price)-Number(b.price)); best = priced[0] || allOffers[0]; }
   const hasPrice = priced.length > 0;
   const worst = priced[priced.length - 1];
   const nm = norm(p.name);
@@ -597,11 +595,11 @@ function prep(p) {
     st.drop = Math.round((regular - Number(best.price)) / regular * 100);
   }
   return {
-    key: (allOffers[0] && allOffers[0].url) || p.name,
+    key: p.source ? ('jd:' + p.name) : ((allOffers[0] && allOffers[0].url) || p.name),
     name: p.name || 'Produkt', image: p.image || '', category: p.category || DEFAULT_CAT,
     brand: p.brand || (BRAND_RE.find(([, re]) => re.test(nm)) || [''])[0],
     gender: p.gender || (allOffers.some(o => (o.url || '').includes('/meskie/')) ? 'Męskie' : (allOffers.some(o => (o.url || '').includes('/damskie/')) ? 'Damskie' : 'Unisex')),
-    best, others: hasPrice ? priced.filter(o => o !== best) : [], hasPrice, verified: hasPrice,
+    best, others: hasPrice ? priced.filter(o => o !== best) : [], variants: variants.map(v => ({color:v.color, price:v.price})), hasPrice, verified: hasPrice,
     st,
     promo: hasPrice && ((Number(best.regular_price) > Number(best.price)) || st.drop >= 3),
     saving: hasPrice && priced.length > 1 && worst.price - priced[0].price >= 1 ? {amount: worst.price - priced[0].price, shop: worst.shop} : null
@@ -618,6 +616,7 @@ function cardHTML(i, tag) {
     <div class="info">
       <div class="cat">${esc(i.category)}${i.brand ? ' · ' + esc(i.brand) : ''}</div>
       <button type="button" class="name">${esc(i.name)}</button>
+      ${i.variants && i.variants.length > 1 ? '<label class="color-choice">Kolor<select class="variant-select" data-variant-key="' + esc(i.name) + '">' + i.variants.map((v,n) => '<option value="' + n + '" ' + (Number(selectedVariants[i.name] || 0) === n ? 'selected' : '') + '>' + esc(v.color) + ' · ' + money(Number(v.price)) + '</option>').join('') + '</select></label>' : ''}
       <div class="price">${i.hasPrice ? money(Number(i.best.price)) + (i.st.prev && i.st.drop >= 3 ? `<s class="was">${money(i.st.prev)}</s>` : '') : 'Cena niedostępna'}</div>
       <div class="shop">${i.hasPrice ? 'Cena potwierdzona: ' : 'Nie udało się odczytać ceny · '}${esc(i.best.shop)}</div>
       ${i.saving ? `<div class="save">Taniej o ${money(i.saving.amount)} niż w ${esc(i.saving.shop)}</div>` : ''}
@@ -734,6 +733,7 @@ function renderGrid() {
   bindImgs(g);
 }
 
+document.addEventListener('change', e => { const sel = e.target.closest('.variant-select'); if (!sel) return; selectedVariants[sel.dataset.variantKey] = Number(sel.value); items = rawItems.map(prep).filter(i => i && i.hasPrice); window.GHOSTLINE_ITEMS = items; renderRail(); renderTiles(); renderTrends(); renderFavs(); renderDeals(); renderGrid(); });
 document.addEventListener('click', e => {
   const b = e.target.closest('.fav');
   if (!b) return;
@@ -757,10 +757,11 @@ const getJson = f => fetch(f + '?' + t).then(r => r.ok ? r.json() : {}).catch(()
 Promise.all([
   fetch('products.json?' + t).then(r => r.json()),
   getJson('history.json'),
-  getJson('categories.json')
-]).then(([data, h, c]) => {
+  getJson('categories.json'),
+  getJson('jd-products.json')
+]).then(([data, h, c, jd]) => {
   hist = h || {}; window.GHOSTLINE_HISTORY = hist; catCfg = c || {};
-  items = data.map(prep).filter(i => i && i.hasPrice);
+  rawItems = data.concat(Array.isArray(jd) ? jd : []); items = rawItems.map(prep).filter(i => i && i.hasPrice);
   window.GHOSTLINE_ITEMS = items; window.GHOSTLINE_FAVS = favs;
   fillBrands(); renderChips(); renderRail(); renderTiles(); renderTrends(); renderFavs(); renderDeals(); renderGrid(); window.dispatchEvent(new Event('gl-products-ready'));
 }).catch(() => { $('grid').innerHTML = '<div class="empty">Nie udało się wczytać produktów. Spróbuj odświeżyć stronę.</div>'; });
