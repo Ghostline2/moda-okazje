@@ -798,6 +798,7 @@ Promise.all([
   const familyKey = p => {
     const brand = norm(p.brand || '');
     let name = norm(p.name || '');
+    if (brand && name.startsWith(brand + ' ')) name = name.slice(brand.length + 1);
     // Wspólna nazwa bazowa: usuwamy kody SKU, płeć, typowe słowa opisowe i nazwy kolorów.
     name = name.replace(/\b(?:[a-z]{2}\d{4}|\d{6})-\d{3}\b/gi, ' ');
     name = name.replace(/\b(?:buty|obuwie|meskie|damskie|dzieciece|junior|unisex|mezczyzni|kobiety|sneakers|shoes|trainers)\b/g, ' ');
