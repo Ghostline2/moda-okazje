@@ -591,7 +591,7 @@ function prep(p) {
   const validPrice = o => o.price_status === 'ok' && Number.isFinite(Number(o.price)) && Number(o.price) > 0;
   const priced = allOffers.filter(validPrice).sort((a,b) => Number(a.price)-Number(b.price)); if (!allOffers.length) return null; const chosen = Math.max(0, Math.min(priced.length - 1, Number(selectedVariants[p.name] || 0))); const best = priced[chosen] || allOffers[0];
   const hasPrice = priced.length > 0;
-  const modelCode = o => (String(o.sku || o.url || '').toUpperCase().match(/\b[A-Z]{2}\d{4}-\d{3}\b/) || [])[0] || '';
+  const modelCode = o => (String(o.sku || o.url || '').toUpperCase().match(/\b(?:[A-Z]{2}\d{4}|\d{6})-\d{3}\b/) || [])[0] || '';
   const sameVariant = (a,b) => {
     const ac = modelCode(a), bc = modelCode(b);
     if (ac && bc) return ac === bc && (!a.size || !b.size || norm(a.size) === norm(b.size));
@@ -789,7 +789,7 @@ Promise.all([
       ...(p.variants || []).flatMap(v => [v.sku || '', v.url || ''])];
     const found = new Set();
     values.forEach(value => {
-      for (const match of String(value).toUpperCase().matchAll(/\b[A-Z]{2}\d{4}-\d{3}\b/g)) found.add(match[0]);
+      for (const match of String(value).toUpperCase().matchAll(/\b(?:[A-Z]{2}\d{4}|\d{6})-\d{3}\b/g)) found.add(match[0]);
     });
     return [...found];
   };
