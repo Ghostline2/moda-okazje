@@ -640,7 +640,7 @@ function colorHex(label) {
 }
 function refreshProducts() {
   items = rawItems.map(prep).filter(i => i && i.hasPrice);
-  window.GHOSTLINE_ITEMS = items;
+  window.GHOSTLINE_ITEMS = items; window.GHOSTLINE_SELECTED_VARIANTS = selectedVariants; window.GHOSTLINE_REFRESH_PRODUCTS = refreshProducts; window.GHOSTLINE_OPEN_QUICK = openQuick;
   renderRail(); renderTiles(); renderTrends(); renderFavs(); renderDeals(); renderGrid();
 }
 function openQuick(item) {
@@ -886,7 +886,7 @@ Promise.all([
   data.forEach(addCatalogItem);
   feedItems.forEach(addCatalogItem);
   rawItems = catalog; items = rawItems.map(prep).filter(i => i && i.hasPrice);
-  window.GHOSTLINE_ITEMS = items; window.GHOSTLINE_FAVS = favs;
+  window.GHOSTLINE_ITEMS = items; window.GHOSTLINE_SELECTED_VARIANTS = selectedVariants; window.GHOSTLINE_REFRESH_PRODUCTS = refreshProducts; window.GHOSTLINE_OPEN_QUICK = openQuick; window.GHOSTLINE_FAVS = favs;
   window.GHOSTLINE_FEED_LAST_UPDATED = feed.updatedAt || null;
   fillBrands(); renderChips(); renderRail(); renderTiles(); renderTrends(); renderFavs(); renderDeals(); renderGrid(); window.dispatchEvent(new Event('gl-products-ready'));
 }).catch(() => { $('grid').innerHTML = '<div class="empty">Nie udało się wczytać produktów. Spróbuj odświeżyć stronę.</div>'; });
