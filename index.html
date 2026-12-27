@@ -589,15 +589,15 @@ function prep(p) {
   // Produkt pokazujemy także wtedy, gdy sklep nie udostępnia automatycznie ceny.
   const variants = Array.isArray(p.variants) ? p.variants : []; const allOffers = (variants.length ? variants.map(v => Object.assign({}, v, {shop:'JD Sports', price_status:'ok'})).concat(p.offers || []) : (p.offers || [])).filter(o => o && (o.url || o.aff));
   const validPrice = o => o.price_status === 'ok' && Number.isFinite(Number(o.price)) && Number(o.price) > 0;
-  const priced = allOffers.filter(validPrice).sort((a,b) => Number(a.price)-Number(b.price)); if (!allOffers.length) return null; const chosen = Math.max(0, Math.min(priced.length - 1, Number(selectedVariants[p.name] || 0))); const best = priced[chosen] || allOffers[0];
+  const priced = allOffers.filter(validPrice).sort((a,b) => Number(a.price)-Number(b.price)); if (!allOffers.length) return null;
   const hasPrice = priced.length > 0;
-  const modelCode = o => (String(o.sku || o.url || '').toUpperCase().match(/\b(?:[A-Z]{2}\d{4}|\d{6})-\d{3}\b/) || [])[0] || '';
-  const sameVariant = (a,b) => {
-    const ac = modelCode(a), bc = modelCode(b);
-    if (ac && bc) return ac === bc && (!a.size || !b.size || norm(a.size) === norm(b.size));
-    return norm(a.color || '') === norm(b.color || '') && norm(a.size || '') === norm(b.size || '');
-  };
-  const comparable = priced.filter(o => sameVariant(o, best)).sort((a,b) => Number(a.price) - Number(b.price));
+  const modelCode = o => (String(o.sku || o.url || '').toUpperCase().match(/\\b(?:[A-Z]{2}\\d{4}|\\d{6})-\\d{3}\\b/) || [])[0] || '';
+  const variantKey = o => modelCode(o) || norm(o.color || '') || 'model';
+  const variantGroups = [...new Map(priced.map(o => [variantKey(o), o])).entries()];
+  const chosen = Math.max(0, Math.min(variantGroups.length - 1, Number(selectedVariants[p.name] || 0)));
+  const selectedKey = variantGroups[chosen] && variantGroups[chosen][0];
+  const comparable = priced.filter(o => variantKey(o) === selectedKey && (!o.size || !variantGroups[chosen][1].size || norm(o.size) === norm(variantGroups[chosen][1].size))).sort((a,b) => Number(a.price) - Number(b.price));
+  const best = comparable[0] || priced[0] || allOffers[0];
   const cheapestComparable = comparable[0] || best;
   const worstComparable = comparable[comparable.length - 1] || best;
   const nm = norm(p.name);
@@ -612,7 +612,7 @@ function prep(p) {
     name: p.name || 'Produkt', image: (best && best.image) || p.image || '', category: p.category || DEFAULT_CAT,
     brand: p.brand || (BRAND_RE.find(([, re]) => re.test(nm)) || [''])[0],
     gender: p.gender || (allOffers.some(o => (o.url || '').includes('/meskie/')) ? 'Męskie' : (allOffers.some(o => (o.url || '').includes('/damskie/')) ? 'Damskie' : 'Unisex')),
-    best, others: hasPrice ? comparable.filter(o => o !== best) : [], variants: priced.map((v,n) => ({color:[v.color, v.size ? 'rozmiar ' + v.size : ''].filter(Boolean).join(' · ') || 'wariant ' + (n + 1), price:v.price, shop:v.shop})), hasPrice, verified: hasPrice,
+    best, others: hasPrice ? comparable.filter(o => o !== best) : [], variants: variantGroups.map(([code, v], n) => { const group = priced.filter(o => variantKey(o) === code); const cheapest = group.sort((a,b) => Number(a.price)-Number(b.price))[0]; return {color:[v.color || ('kolor ' + (code === 'model' ? (n + 1) : code)), v.size ? 'rozmiar ' + v.size : ''].filter(Boolean).join(' · '), price:cheapest.price, shop:cheapest.shop}; }), hasPrice, verified: hasPrice,
     st,
     promo: hasPrice && ((Number(best.regular_price) > Number(best.price)) || st.drop >= 3),
     saving: hasPrice && comparable.length > 1 && Number(worstComparable.price) - Number(cheapestComparable.price) >= 1 ? {amount: Number(worstComparable.price) - Number(cheapestComparable.price), shop: worstComparable.shop} : null
@@ -795,10 +795,17 @@ Promise.all([
   };
   const offerKey = o => [o.shop || '', o.sku || '', o.size || '', o.url || o.aff || ''].join('|');
   const variantKey = v => [v.sku || '', v.size || '', v.url || ''].join('|');
+  const familyKey = p => {
+    const brand = norm(p.brand || '');
+    const name = norm(p.name || '');
+    if (brand === 'nike' && /\\bair max plus\\b|\\bair max tn\\b|\\btn\\b/.test(name)) return 'nike|air max plus tn';
+    return brand + '|' + name;
+  };
   const addCatalogItem = p => {
     const nameKey = norm((p.brand || '') + ' ' + (p.name || ''));
+    const family = familyKey(p);
     const codes = productCodes(p);
-    let targetIndex = codes.map(code => skuIndex.get(code)).find(index => index !== undefined);
+    let targetIndex = family === 'nike|air max plus tn' ? nameIndex.get(family) : codes.map(code => skuIndex.get(code)).find(index => index !== undefined);
     if (targetIndex === undefined) targetIndex = nameIndex.get(nameKey);
 
     if (targetIndex === undefined) {
@@ -818,6 +825,11 @@ Promise.all([
       if (!target.category && p.category) target.category = p.category;
     }
     nameIndex.set(nameKey, targetIndex);
+    if (family === 'nike|air max plus tn') {
+      nameIndex.set(family, targetIndex);
+      catalog[targetIndex].name = 'Nike Air Max Plus (TN)';
+      catalog[targetIndex].brand = 'Nike';
+    }
     codes.forEach(code => skuIndex.set(code, targetIndex));
   };
 
