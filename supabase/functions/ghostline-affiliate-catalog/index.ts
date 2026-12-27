@@ -230,14 +230,19 @@ Deno.serve(async (req: Request) => {
 
   try {
     if (req.method === "GET") {
-      const response = await fetch(
-        `${PROJECT_URL}/rest/v1/${TABLE}?select=product,updated_at&order=updated_at.desc&limit=10000`,
-        { headers: dbHeaders() },
-      );
-      if (!response.ok) return json({ error: "Nie udało się pobrać katalogu." }, 502);
-      const rows = await response.json();
+      const rows: { product: unknown; updated_at: string }[] = [];
+      for (let offset = 0; offset < 10000; offset += 1000) {
+        const response = await fetch(
+          `${PROJECT_URL}/rest/v1/${TABLE}?select=product,updated_at&order=updated_at.desc&limit=1000&offset=${offset}`,
+          { headers: dbHeaders() },
+        );
+        if (!response.ok) return json({ error: "Nie udało się pobrać katalogu." }, 502);
+        const page = await response.json();
+        rows.push(...page);
+        if (page.length < 1000) break;
+      }
       return json({
-        products: rows.map((row: { product: unknown }) => row.product),
+        products: rows.map((row) => row.product),
         count: rows.length,
         updatedAt: rows[0]?.updated_at ?? null,
       });
