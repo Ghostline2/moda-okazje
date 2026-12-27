@@ -655,7 +655,7 @@ function cardHTML(i, tag) {
       <div class="price">${i.hasPrice ? money(Number(i.best.price)) + (i.st.prev && i.st.drop >= 3 ? `<s class="was">${money(i.st.prev)}</s>` : '') : 'Cena niedostępna'}</div>
       <div class="shop">${i.hasPrice ? 'Cena potwierdzona: ' : 'Nie udało się odczytać ceny · '}${esc(i.best.shop)}</div>
       ${i.saving ? `<div class="save">Taniej o ${money(i.saving.amount)} niż w ${esc(i.saving.shop)}</div>` : ''}
-      <a class="btn" href="${esc(link)}" target="_blank" rel="sponsored nofollow noopener">Zobacz ofertę</a>
+      <button type="button" class="btn" data-open-product="${esc(i.key)}">Zobacz kolory i sklepy</button>
       ${i.others.length ? `<div class="others">Inne sprawdzone: ${i.others.map(o => esc(o.shop) + ' ' + money(o.price)).join(' · ')}</div>` : ''}
     </div></article>`;
 }
@@ -774,6 +774,8 @@ document.addEventListener('click', e => {
   if (swatch) { selectedVariants[swatch.dataset.variantName] = Number(swatch.dataset.variantIndex); refreshProducts(); return; }
   const quickVariant = e.target.closest('[data-quick-variant]');
   if (quickVariant) { selectedVariants[quickVariant.dataset.quickName] = Number(quickVariant.dataset.quickVariant); const item = items.find(i => i.name === quickVariant.dataset.quickName); if (item) openQuick(item); return; }
+  const openButton = e.target.closest('[data-open-product]');
+  if (openButton) { const item = items.find(i => i.key === openButton.dataset.openProduct); if (item) openQuick(item); return; }
   const nameButton = e.target.closest('.card .name');
   if (nameButton) { const card = nameButton.closest('.card'); const image = card?.querySelector('.fav')?.dataset.key; const item = items.find(i => i.key === image); if (item) openQuick(item); return; }
 });
