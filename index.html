@@ -112,7 +112,7 @@ h1{font-size:clamp(44px,6.4vw,92px);line-height:.92;margin:0 0 18px}
 .variant-select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(200,241,105,.14)}
 .variant-select option{background:#171c22;color:#f1f3ef}
 @keyframes variantImageIn{0%{opacity:.35;transform:translateY(9px) scale(.965);filter:blur(3px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}@keyframes variantTextIn{0%{opacity:.35;transform:translateY(6px)}100%{opacity:1;transform:translateY(0)}}.card .pic img{animation:variantImageIn .42s cubic-bezier(.2,.75,.25,1)}.card .name,.card .price,.card .shop{animation:variantTextIn .32s ease-out}.card .pic{overflow:hidden}.variant-swatch{transition:transform .2s,border-color .2s,box-shadow .2s}.variant-swatch:hover{transform:scale(1.13)}.q-pic img{animation:variantImageIn .4s ease-out}.q-info h3,.q-info .price{animation:variantTextIn .3s ease-out}
-.variant-peek{position:absolute;z-index:2;left:10px;right:10px;bottom:10px;display:flex;justify-content:center;gap:7px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .22s ease,transform .22s ease}.card:hover .variant-peek,.card:focus-within .variant-peek{opacity:1;transform:translateY(0);pointer-events:auto}.variant-peek-btn{width:42px;height:42px;flex:0 0 42px;padding:3px;border:2px solid #fff;border-radius:10px;background:#20232dcc;box-shadow:0 3px 12px #0006;cursor:pointer;overflow:hidden;transition:transform .18s,border-color .18s}.variant-peek-btn:hover{transform:translateY(-4px) scale(1.08);border-color:#c8f169}.variant-peek-btn img,.variant-peek-btn span{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px}.variant-peek-btn span{border:1px solid #ffffff66}@media(hover:none){.variant-peek{display:none}}\n.variant-swatches{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 5px;scrollbar-width:thin}.variant-swatch{flex:0 0 25px;width:25px;height:25px;padding:3px;border:1px solid #687080;border-radius:50%;background:transparent;cursor:pointer}.variant-swatch span{display:block;width:100%;height:100%;border-radius:50%;border:1px solid #ffffff55}.variant-swatch.active{border:2px solid #c8f169;box-shadow:0 0 0 2px #c8f16944}.color-choice small{font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted)}
+.card .pic img{transition:opacity .22s ease,transform .22s ease}.card.color-preview .pic img{animation:variantImageIn .45s ease-out}\n.variant-swatches{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 5px;scrollbar-width:thin}.variant-swatch{flex:0 0 25px;width:25px;height:25px;padding:3px;border:1px solid #687080;border-radius:50%;background:transparent;cursor:pointer}.variant-swatch span{display:block;width:100%;height:100%;border-radius:50%;border:1px solid #ffffff55}.variant-swatch.active{border:2px solid #c8f169;box-shadow:0 0 0 2px #c8f16944}.color-choice small{font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted)}
 .q-variants{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.q-variant{flex:0 0 112px;border:1px solid var(--line);border-radius:12px;padding:7px;background:var(--bg);color:var(--text);text-align:left;cursor:pointer}.q-variant.active{border:2px solid #c8f169}.q-variant img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#ddd}.q-variant span{display:block;font-size:12px;margin-top:5px}.q-offer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.q-offer:last-child{border:0}.q-offer small{display:block;color:var(--muted)}.q-offer b{white-space:nowrap}.q-offer a{background:var(--text);color:var(--ink);border-radius:99px;padding:7px 12px;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
 .save{align-self:flex-start;background:var(--tag);border-radius:6px;padding:2px 8px;font-weight:700;font-size:12px}
 .btn{margin-top:auto;display:block;text-align:center;text-decoration:none;background:var(--text);color:#fff;border-radius:99px;padding:11px;font-weight:700;font-size:14px}
@@ -657,10 +657,7 @@ function cardHTML(i, tag) {
   const link = safe(i.best.aff || i.best.url);
   const img = i.image ? `<img src="${esc(i.image)}" alt="${esc(i.name)}" loading="lazy">` : esc(i.category);
   const selectedVariant = Number(selectedVariants[i.name] || 0);
-  const variantPeek = i.variants && i.variants.length > 1
-    ? '<div class="variant-peek" aria-label="Inne kolorystyki">' + i.variants.map((v,n) => n === selectedVariant ? '' :
-      '<button type="button" class="variant-peek-btn" data-hover-variant="' + n + '" data-hover-name="' + esc(i.name) + '" title="' + esc(v.color || 'Inny kolor') + '" aria-label="Pokaż kolor ' + esc(v.color || '') + '">' +
-      (v.image ? '<img src="' + esc(v.image) + '" alt="">' : '<span style="background:' + (colorHex(v.color) || '#888') + '"></span>') + '</button>').join('') + '</div>' : '';
+  const variantPeek = '';
   const badges = (tag ? `<span class="bdg hot">${tag}</span>` : '') + (i.promo ? `<span class="bdg">PROMOCJA -${i.st.drop}%</span>` : '') + (i.st.low ? '<span class="bdg low">Najniższa cena</span>' : '');
   const on = favs.has(i.key);
   return `<article class="card">
@@ -785,10 +782,58 @@ function renderGrid() {
   bindImgs(g);
 }
 
+const colorPreviewTimers = new WeakMap();
+function startColorPreview(card) {
+  if (!card || colorPreviewTimers.has(card)) return;
+  const key = card.querySelector('.fav')?.dataset.key;
+  const item = items.find(x => x.key === key);
+  if (!item || !item.variants || item.variants.length < 2) return;
+  let index = Number(selectedVariants[item.name] || 0);
+  const show = () => {
+    let next = index;
+    for (let tries = 0; tries < item.variants.length; tries++) {
+      next = (next + 1) % item.variants.length;
+      if (item.variants[next]?.image || item.variants[next]?.color) break;
+    }
+    index = next;
+    const v = item.variants[index];
+    const img = card.querySelector('.pic img');
+    if (img && v.image) { img.src = v.image; img.alt = v.title || (item.name + ' ' + (v.color || '')); }
+    const name = card.querySelector('.name'); if (name) name.textContent = v.title || (item.name + (v.color ? ' · ' + v.color : ''));
+    const price = card.querySelector('.price'); if (price && Number(v.price) > 0) price.textContent = money(Number(v.price));
+    const shop = card.querySelector('.shop'); if (shop) shop.textContent = 'Cena potwierdzona: ' + (v.shop || 'Sklep');
+    const colorLabel = card.querySelector('.color-choice small'); if (colorLabel) colorLabel.textContent = v.color || '';
+    card.classList.remove('color-preview'); void card.offsetWidth; card.classList.add('color-preview');
+  };
+  const timer = setInterval(show, 1100);
+  colorPreviewTimers.set(card, timer);
+}
+function stopColorPreview(card) {
+  const timer = colorPreviewTimers.get(card);
+  if (timer) clearInterval(timer);
+  colorPreviewTimers.delete(card);
+  if (!card) return;
+  card.classList.remove('color-preview');
+  const key = card.querySelector('.fav')?.dataset.key;
+  const item = items.find(x => x.key === key);
+  if (!item) return;
+  const v = item.variants[Number(selectedVariants[item.name] || 0)] || item.variants[0];
+  const img = card.querySelector('.pic img'); if (img && v?.image) { img.src = v.image; img.alt = item.name; }
+  const name = card.querySelector('.name'); if (name) name.textContent = v?.title || item.name;
+  const price = card.querySelector('.price'); if (price) price.textContent = item.hasPrice ? money(Number(item.best.price)) : 'Cena niedostępna';
+  const shop = card.querySelector('.shop'); if (shop) shop.textContent = (item.hasPrice ? 'Cena potwierdzona: ' : 'Nie udało się odczytać ceny · ') + (item.best.shop || 'Sklep');
+  const colorLabel = card.querySelector('.color-choice small'); if (colorLabel) colorLabel.textContent = v?.color || '';
+}
+document.addEventListener('pointerover', e => {
+  const card = e.target.closest('.card');
+  if (card && !card.contains(e.relatedTarget)) startColorPreview(card);
+});
+document.addEventListener('pointerout', e => {
+  const card = e.target.closest('.card');
+  if (card && !card.contains(e.relatedTarget)) stopColorPreview(card);
+});
 document.addEventListener('change', e => { const sel = e.target.closest('.variant-select'); if (!sel) return; selectedVariants[sel.dataset.variantKey] = Number(sel.value); refreshProducts(); });
 document.addEventListener('click', e => {
-  const peek = e.target.closest('.variant-peek-btn[data-hover-name]');
-  if (peek) { selectedVariants[peek.dataset.hoverName] = Number(peek.dataset.hoverVariant); window.GHOSTLINE_MANUAL_VARIANT_UNTIL ||= {}; window.GHOSTLINE_MANUAL_VARIANT_UNTIL[peek.dataset.hoverName] = Date.now() + 30000; refreshProducts(); return; }
   const swatch = e.target.closest('.variant-swatch[data-variant-name]');
   if (swatch) { selectedVariants[swatch.dataset.variantName] = Number(swatch.dataset.variantIndex); window.GHOSTLINE_MANUAL_VARIANT_UNTIL ||= {}; window.GHOSTLINE_MANUAL_VARIANT_UNTIL[swatch.dataset.variantName] = Date.now() + 30000; refreshProducts(); return; }
   const quickVariant = e.target.closest('[data-quick-variant]');
