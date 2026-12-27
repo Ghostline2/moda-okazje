@@ -660,7 +660,7 @@ function cardHTML(i, tag) {
   const variantPeek = '';
   const badges = (tag ? `<span class="bdg hot">${tag}</span>` : '') + (i.promo ? `<span class="bdg">PROMOCJA -${i.st.drop}%</span>` : '') + (i.st.low ? '<span class="bdg low">Najniższa cena</span>' : '');
   const on = favs.has(i.key);
-  return `<article class="card">
+  return `<article class="card" data-preview-name="${esc(i.name)}">
     <div class="pic">${img}${variantPeek}<div class="bdgs">${badges}</div><button type="button" class="fav" data-key="${esc(i.key)}" aria-pressed="${on}" aria-label="${on ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'}">${on ? '♥' : '♡'}</button><button type="button" class="watch" data-watch-key="${esc(i.key)}" aria-label="Dodaj do listy polowania" title="Ustaw cenę docelową">◎</button></div>
     <div class="info">
       <div class="cat">${esc(i.category)}${i.brand ? ' · ' + esc(i.brand) : ''}</div>
@@ -785,8 +785,7 @@ function renderGrid() {
 const colorPreviewTimers = new WeakMap();
 function startColorPreview(card) {
   if (!card || colorPreviewTimers.has(card)) return;
-  const key = card.querySelector('.fav')?.dataset.key;
-  const item = items.find(x => x.key === key);
+  const item = items.find(x => x.name === card.dataset.previewName);
   if (!item || !item.variants || item.variants.length < 2) return;
   let index = Number(selectedVariants[item.name] || 0);
   const show = () => {
@@ -814,8 +813,7 @@ function stopColorPreview(card) {
   colorPreviewTimers.delete(card);
   if (!card) return;
   card.classList.remove('color-preview');
-  const key = card.querySelector('.fav')?.dataset.key;
-  const item = items.find(x => x.key === key);
+  const item = items.find(x => x.name === card.dataset.previewName);
   if (!item) return;
   const v = item.variants[Number(selectedVariants[item.name] || 0)] || item.variants[0];
   const img = card.querySelector('.pic img'); if (img && v?.image) { img.src = v.image; img.alt = item.name; }
@@ -824,11 +822,11 @@ function stopColorPreview(card) {
   const shop = card.querySelector('.shop'); if (shop) shop.textContent = (item.hasPrice ? 'Cena potwierdzona: ' : 'Nie udało się odczytać ceny · ') + (item.best.shop || 'Sklep');
   const colorLabel = card.querySelector('.color-choice small'); if (colorLabel) colorLabel.textContent = v?.color || '';
 }
-document.addEventListener('pointerover', e => {
+document.addEventListener('mouseover', e => {
   const card = e.target.closest('.card');
   if (card && !card.contains(e.relatedTarget)) startColorPreview(card);
 });
-document.addEventListener('pointerout', e => {
+document.addEventListener('mouseout', e => {
   const card = e.target.closest('.card');
   if (card && !card.contains(e.relatedTarget)) stopColorPreview(card);
 });
