@@ -591,7 +591,10 @@ function prep(p) {
   const validPrice = o => o.price_status === 'ok' && Number.isFinite(Number(o.price)) && Number(o.price) > 0;
   const priced = allOffers.filter(validPrice); if (!allOffers.length) return null; if (!variants.length) priced.sort((a,b) => Number(a.price)-Number(b.price)); const chosen = Math.max(0, Math.min(priced.length - 1, Number(selectedVariants[p.name] || 0))); const best = priced[chosen] || allOffers[0];
   const hasPrice = priced.length > 0;
-  const worst = priced[priced.length - 1];
+  const sameVariant = (a,b) => (!a.color || !b.color || norm(a.color) === norm(b.color)) && (!a.size || !b.size || norm(a.size) === norm(b.size));
+  const comparable = priced.filter(o => sameVariant(o, best)).sort((a,b) => Number(a.price) - Number(b.price));
+  const cheapestComparable = comparable[0] || best;
+  const worstComparable = comparable[comparable.length - 1] || best;
   const nm = norm(p.name);
   const st = hasPrice ? stats(best.url, best.price) : {drop: 0, prev: null, low: false};
   const regular = Number(best.regular_price);
@@ -604,10 +607,10 @@ function prep(p) {
     name: p.name || 'Produkt', image: (best && best.image) || p.image || '', category: p.category || DEFAULT_CAT,
     brand: p.brand || (BRAND_RE.find(([, re]) => re.test(nm)) || [''])[0],
     gender: p.gender || (allOffers.some(o => (o.url || '').includes('/meskie/')) ? 'Męskie' : (allOffers.some(o => (o.url || '').includes('/damskie/')) ? 'Damskie' : 'Unisex')),
-    best, others: hasPrice ? priced.filter(o => o !== best) : [], variants: priced.map((v,n) => ({color:[v.color, v.size ? 'rozmiar ' + v.size : ''].filter(Boolean).join(' · ') || 'wariant ' + (n + 1), price:v.price, shop:v.shop})), hasPrice, verified: hasPrice,
+    best, others: hasPrice ? comparable.filter(o => o !== best) : [], variants: priced.map((v,n) => ({color:[v.color, v.size ? 'rozmiar ' + v.size : ''].filter(Boolean).join(' · ') || 'wariant ' + (n + 1), price:v.price, shop:v.shop})), hasPrice, verified: hasPrice,
     st,
     promo: hasPrice && ((Number(best.regular_price) > Number(best.price)) || st.drop >= 3),
-    saving: hasPrice && priced.length > 1 && worst.price - priced[0].price >= 1 ? {amount: worst.price - priced[0].price, shop: worst.shop} : null
+    saving: hasPrice && comparable.length > 1 && Number(worstComparable.price) - Number(cheapestComparable.price) >= 1 ? {amount: Number(worstComparable.price) - Number(cheapestComparable.price), shop: worstComparable.shop} : null
   };
 }
 
