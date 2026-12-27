@@ -907,8 +907,9 @@ Promise.all([
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
     const scanReveal = root => {
-      if (root.matches?.(revealSelector)) revealObserver.observe(root);
-      root.querySelectorAll?.(revealSelector).forEach(el => revealObserver.observe(el));
+      const add = el => { if (window.GHOSTLINE_AUTO_ROTATING) el.classList.add('gl-visible'); else revealObserver.observe(el); };
+      if (root.matches?.(revealSelector)) add(root);
+      root.querySelectorAll?.(revealSelector).forEach(add);
     };
     scanReveal(document);
     new MutationObserver(records => records.forEach(record =>
@@ -927,7 +928,9 @@ Promise.all([
       const current = Number(window.GHOSTLINE_SELECTED_VARIANTS?.[p.name] || 0);
       window.GHOSTLINE_SELECTED_VARIANTS[p.name] = (current + 1) % p.variants.length;
     });
+    window.GHOSTLINE_AUTO_ROTATING = true;
     window.GHOSTLINE_REFRESH_PRODUCTS?.();
+    requestAnimationFrame(() => { window.GHOSTLINE_AUTO_ROTATING = false; });
     const quickName = window.GHOSTLINE_QUICK_ITEM;
     if (quickName && document.querySelector('#quick')?.open) {
       const active = window.GHOSTLINE_ITEMS.find(p => p.name === quickName);
