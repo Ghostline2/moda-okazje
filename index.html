@@ -111,6 +111,8 @@ h1{font-size:clamp(44px,6.4vw,92px);line-height:.92;margin:0 0 18px}
 .variant-select:hover{border-color:#68745b;background-color:#202730}
 .variant-select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(200,241,105,.14)}
 .variant-select option{background:#171c22;color:#f1f3ef}
+.variant-swatches{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 5px;scrollbar-width:thin}.variant-swatch{flex:0 0 25px;width:25px;height:25px;padding:3px;border:1px solid #687080;border-radius:50%;background:transparent;cursor:pointer}.variant-swatch span{display:block;width:100%;height:100%;border-radius:50%;border:1px solid #ffffff55}.variant-swatch.active{border:2px solid #c8f169;box-shadow:0 0 0 2px #c8f16944}.color-choice small{font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted)}
+.q-variants{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.q-variant{flex:0 0 112px;border:1px solid var(--line);border-radius:12px;padding:7px;background:var(--bg);color:var(--text);text-align:left;cursor:pointer}.q-variant.active{border:2px solid #c8f169}.q-variant img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#ddd}.q-variant span{display:block;font-size:12px;margin-top:5px}.q-offer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.q-offer:last-child{border:0}.q-offer small{display:block;color:var(--muted)}.q-offer b{white-space:nowrap}.q-offer a{background:var(--text);color:var(--ink);border-radius:99px;padding:7px 12px;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
 .save{align-self:flex-start;background:var(--tag);border-radius:6px;padding:2px 8px;font-weight:700;font-size:12px}
 .btn{margin-top:auto;display:block;text-align:center;text-decoration:none;background:var(--text);color:#fff;border-radius:99px;padding:11px;font-weight:700;font-size:14px}
 .btn:hover{background:var(--acc)}
@@ -612,13 +614,33 @@ function prep(p) {
     name: p.name || 'Produkt', image: (best && best.image) || p.image || '', category: p.category || DEFAULT_CAT,
     brand: p.brand || (BRAND_RE.find(([, re]) => re.test(nm)) || [''])[0],
     gender: p.gender || (allOffers.some(o => (o.url || '').includes('/meskie/')) ? 'Męskie' : (allOffers.some(o => (o.url || '').includes('/damskie/')) ? 'Damskie' : 'Unisex')),
-    best, others: hasPrice ? comparable.filter(o => o !== best) : [], variants: variantGroups.map(([code, v], n) => { const group = priced.filter(o => variantKey(o) === code); const cheapest = group.sort((a,b) => Number(a.price)-Number(b.price))[0]; return {color:[v.color || ('kolor ' + (code === 'model' ? (n + 1) : code)), v.size ? 'rozmiar ' + v.size : ''].filter(Boolean).join(' · '), price:cheapest.price, shop:cheapest.shop}; }), hasPrice, verified: hasPrice,
+    best, others: hasPrice ? comparable.filter(o => o !== best) : [], variants: variantGroups.map(([code, v], n) => { const group = priced.filter(o => variantKey(o) === code).sort((a,b) => Number(a.price)-Number(b.price)); const cheapest = group[0]; return {key:code, color:[v.color || ('Wariant ' + (n + 1)), v.size ? 'rozmiar ' + v.size : ''].filter(Boolean).join(' · '), image:cheapest.image || v.image || '', price:cheapest.price, shop:cheapest.shop, offers:group}; }), hasPrice, verified: hasPrice,
     st,
     promo: hasPrice && ((Number(best.regular_price) > Number(best.price)) || st.drop >= 3),
     saving: hasPrice && comparable.length > 1 && Number(worstComparable.price) - Number(cheapestComparable.price) >= 1 ? {amount: Number(worstComparable.price) - Number(cheapestComparable.price), shop: worstComparable.shop} : null
   };
 }
 
+function colorHex(label) {
+  const c = norm(label);
+  const map = [['black','#171717'],['czarn','#171717'],['white','#f4f4f4'],['bial','#f4f4f4'],['red','#d83a42'],['czerw','#d83a42'],['blue','#3267bd'],['niebies','#3267bd'],['navy','#18294d'],['granat','#18294d'],['green','#36875a'],['zielon','#36875a'],['yellow','#e6c52d'],['zol','#e6c52d'],['pink','#e78db4'],['rozow','#e78db4'],['purple','#8151a5'],['fiolet','#8151a5'],['grey','#888b91'],['gray','#888b91'],['szar','#888b91'],['brown','#79543c'],['braz','#79543c'],['beige','#cbbd9d'],['bezow','#cbbd9d'],['orange','#e77a2d'],['pomar','#e77a2d']];
+  const hit = map.find(([k]) => c.includes(k));
+  return hit ? hit[1] : '';
+}
+function refreshProducts() {
+  items = rawItems.map(prep).filter(i => i && i.hasPrice);
+  window.GHOSTLINE_ITEMS = items;
+  renderRail(); renderTiles(); renderTrends(); renderFavs(); renderDeals(); renderGrid();
+}
+function openQuick(item) {
+  const chosen = Number(selectedVariants[item.name] || 0);
+  const variant = item.variants[chosen] || item.variants[0];
+  const offers = variant?.offers || [item.best, ...item.others];
+  $('quickBody').innerHTML = `<div class="q-top"><div class="q-pic">${variant?.image || item.image ? '<img src="' + esc(variant?.image || item.image) + '" alt="' + esc(item.name) + '">' : ''}</div><div class="q-info"><p class="q-meta">${esc(item.category)} · ${esc(item.brand || '')}</p><h3>${esc(item.name)}</h3><p class="q-meta">Wybierz kolor, a poniżej zobaczysz oferty dokładnie tego wariantu.</p><div class="price">${variant ? money(Number(variant.price)) : money(Number(item.best.price))}</div></div></div>
+    ${item.variants.length > 1 ? '<h4>Dostępne kolory</h4><div class="q-variants">' + item.variants.map((v,n) => '<button type="button" class="q-variant ' + (n === chosen ? 'active' : '') + '" data-quick-variant="' + n + '" data-quick-name="' + esc(item.name) + '">' + (v.image ? '<img src="' + esc(v.image) + '" alt="">' : '<span class="variant-swatch"><span style="background:' + (colorHex(v.color) || '#777') + '"></span></span>') + '<span>' + esc(v.color) + '</span><b>' + money(Number(v.price)) + '</b></button>').join('') + '</div>' : ''}
+    <h4>Sklepy i ceny dla wybranego koloru</h4><div class="q-offers">${offers.slice().sort((a,b)=>Number(a.price)-Number(b.price)).map(o => '<div class="q-offer"><span><b>' + esc(o.shop || 'Sklep') + '</b><small>' + esc(o.color || variant?.color || 'Wybrany wariant') + (o.size ? ' · rozmiar ' + esc(o.size) : '') + '</small></span><b>' + money(Number(o.price)) + '</b><a href="' + esc(safe(o.aff || o.url)) + '" target="_blank" rel="sponsored nofollow noopener">Zobacz</a></div>').join('') || '<p class="q-meta">Brak innych potwierdzonych ofert dla tego koloru.</p>'}</div>`;
+  $('quick').showModal();
+}
 function cardHTML(i, tag) {
   const link = safe(i.best.aff || i.best.url);
   const img = i.image ? `<img src="${esc(i.image)}" alt="${esc(i.name)}" loading="lazy">` : esc(i.category);
@@ -629,7 +651,7 @@ function cardHTML(i, tag) {
     <div class="info">
       <div class="cat">${esc(i.category)}${i.brand ? ' · ' + esc(i.brand) : ''}</div>
       <button type="button" class="name">${esc(i.name)}</button>
-      ${i.variants && i.variants.length > 1 ? '<label class="color-choice">Wariant · kolor · sklep<select class="variant-select" data-variant-key="' + esc(i.name) + '">' + i.variants.map((v,n) => '<option value="' + n + '" ' + (Number(selectedVariants[i.name] || 0) === n ? 'selected' : '') + '>' + esc(v.color) + ' · ' + esc(v.shop || 'sklep') + ' · ' + money(Number(v.price)) + '</option>').join('') + '</select></label>' : ''}
+      ${i.variants && i.variants.length > 1 ? '<div class="color-choice"><span>Kolory · dotknij, aby wybrać</span><div class="variant-swatches">' + i.variants.map((v,n) => '<button type="button" class="variant-swatch ' + (Number(selectedVariants[i.name] || 0) === n ? 'active' : '') + '" data-variant-name="' + esc(i.name) + '" data-variant-index="' + n + '" title="' + esc(v.color) + '" aria-label="Wybierz kolor ' + esc(v.color) + '"><span style="background:' + (colorHex(v.color) || 'linear-gradient(135deg,#888,#ddd)') + '"></span></button>').join('') + '</div><small>' + esc(i.variants[Number(selectedVariants[i.name] || 0)]?.color || '') + '</small></div>' : ''}
       <div class="price">${i.hasPrice ? money(Number(i.best.price)) + (i.st.prev && i.st.drop >= 3 ? `<s class="was">${money(i.st.prev)}</s>` : '') : 'Cena niedostępna'}</div>
       <div class="shop">${i.hasPrice ? 'Cena potwierdzona: ' : 'Nie udało się odczytać ceny · '}${esc(i.best.shop)}</div>
       ${i.saving ? `<div class="save">Taniej o ${money(i.saving.amount)} niż w ${esc(i.saving.shop)}</div>` : ''}
@@ -746,7 +768,17 @@ function renderGrid() {
   bindImgs(g);
 }
 
-document.addEventListener('change', e => { const sel = e.target.closest('.variant-select'); if (!sel) return; selectedVariants[sel.dataset.variantKey] = Number(sel.value); items = rawItems.map(prep).filter(i => i && i.hasPrice); window.GHOSTLINE_ITEMS = items; renderRail(); renderTiles(); renderTrends(); renderFavs(); renderDeals(); renderGrid(); });
+document.addEventListener('change', e => { const sel = e.target.closest('.variant-select'); if (!sel) return; selectedVariants[sel.dataset.variantKey] = Number(sel.value); refreshProducts(); });
+document.addEventListener('click', e => {
+  const swatch = e.target.closest('.variant-swatch[data-variant-name]');
+  if (swatch) { selectedVariants[swatch.dataset.variantName] = Number(swatch.dataset.variantIndex); refreshProducts(); return; }
+  const quickVariant = e.target.closest('[data-quick-variant]');
+  if (quickVariant) { selectedVariants[quickVariant.dataset.quickName] = Number(quickVariant.dataset.quickVariant); const item = items.find(i => i.name === quickVariant.dataset.quickName); if (item) openQuick(item); return; }
+  const nameButton = e.target.closest('.card .name');
+  if (nameButton) { const card = nameButton.closest('.card'); const image = card?.querySelector('.fav')?.dataset.key; const item = items.find(i => i.key === image); if (item) openQuick(item); return; }
+});
+$('quickClose').addEventListener('click', () => $('quick').close());
+$('quick').addEventListener('click', e => { if (e.target === $('quick')) $('quick').close(); });
 document.addEventListener('click', e => {
   const b = e.target.closest('.fav');
   if (!b) return;
