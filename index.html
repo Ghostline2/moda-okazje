@@ -797,15 +797,20 @@ Promise.all([
   const variantKey = v => [v.sku || '', v.size || '', v.url || ''].join('|');
   const familyKey = p => {
     const brand = norm(p.brand || '');
-    const name = norm(p.name || '');
-    if (brand === 'nike' && /\bair max plus\b|\bair max tn\b|\btn\b/.test(name)) return 'nike|air max plus tn';
-    return brand + '|' + name;
+    let name = norm(p.name || '');
+    // Wspólna nazwa bazowa: usuwamy kody SKU, płeć, typowe słowa opisowe i nazwy kolorów.
+    name = name.replace(/\b(?:[a-z]{2}\d{4}|\d{6})-\d{3}\b/gi, ' ');
+    name = name.replace(/\b(?:buty|obuwie|meskie|damskie|dzieciece|junior|unisex|mezczyzni|kobiety|sneakers|shoes|trainers)\b/g, ' ');
+    name = name.replace(/\b(?:black|white|grey|gray|red|blue|green|yellow|pink|purple|orange|brown|beige|cream|navy|multicolor|czarny|czarna|czarne|bialy|biala|biale|szary|szara|szare|czerwony|czerwona|czerwone|niebieski|niebieska|niebieskie|zielony|zielona|zielone|zolty|zolta|zolte|rozowy|rozowa|rozowe|fioletowy|fioletowa|pomaranczowy|brazowy|bezowy|granatowy|wielokolorowy)\b/g, ' ');
+    name = name.replace(/["'„”«»()[\]]/g, ' ').replace(/\s+/g, ' ').trim();
+    return brand && name.length >= 3 ? brand + '|' + name : '';
   };
   const addCatalogItem = p => {
     const nameKey = norm((p.brand || '') + ' ' + (p.name || ''));
     const family = familyKey(p);
     const codes = productCodes(p);
-    let targetIndex = family === 'nike|air max plus tn' ? nameIndex.get(family) : codes.map(code => skuIndex.get(code)).find(index => index !== undefined);
+    let targetIndex = family ? nameIndex.get(family) : undefined;
+    if (targetIndex === undefined) targetIndex = codes.map(code => skuIndex.get(code)).find(index => index !== undefined);
     if (targetIndex === undefined) targetIndex = nameIndex.get(nameKey);
 
     if (targetIndex === undefined) {
@@ -825,11 +830,7 @@ Promise.all([
       if (!target.category && p.category) target.category = p.category;
     }
     nameIndex.set(nameKey, targetIndex);
-    if (family === 'nike|air max plus tn') {
-      nameIndex.set(family, targetIndex);
-      catalog[targetIndex].name = 'Nike Air Max Plus (TN)';
-      catalog[targetIndex].brand = 'Nike';
-    }
+    if (family) nameIndex.set(family, targetIndex);
     codes.forEach(code => skuIndex.set(code, targetIndex));
   };
 
