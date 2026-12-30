@@ -70,16 +70,19 @@ h1{font-size:clamp(44px,6.4vw,92px);line-height:.92;margin:0 0 18px}
 @keyframes swing{0%{transform:rotate(7deg);opacity:0}15%{opacity:1}30%{transform:rotate(-4deg)}55%{transform:rotate(2deg)}78%{transform:rotate(-.8deg)}100%{transform:rotate(0)}}
 @keyframes nudge{25%{transform:rotate(2.5deg)}60%{transform:rotate(-1.8deg)}}
 
-/* zdjecie na kolorowej planszy */
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.tile{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5;border:0;border-radius:var(--r);background:var(--tbg);color:var(--tfg);cursor:pointer;padding:0;text-align:left;font-family:var(--body)}
-.tile img{position:absolute;left:0;right:0;bottom:0;width:100%;height:78%;object-fit:contain;mix-blend-mode:normal;filter:none;padding:8px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.tile:hover img{transform:scale(1.08) rotate(-2deg)}
-.tile .lbl{position:absolute;left:14px;top:12px;right:14px;z-index:1}
-.tile .lbl b{display:block;font:800 clamp(24px,3vw,34px)/1 var(--head);font-stretch:80%}
-.tile .lbl small{font-weight:600;font-size:13px}
-.tile[aria-pressed="true"]{outline:4px solid var(--text);outline-offset:-4px}
-
+/* GHOSTLINE streetwear category editorial cards */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5;border:1px solid rgba(255,255,255,.13);border-radius:3px;background:#111;color:#fff;cursor:pointer;padding:0;text-align:left;font-family:var(--body);box-shadow:0 12px 30px rgba(0,0,0,.12);transition:transform .28s ease,border-color .28s ease}
+.tile::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 5%,rgba(0,0,0,.02) 35%,rgba(0,0,0,.82) 100%)}
+.tile::after{content:"GHOSTLINE / CATEGORY";position:absolute;z-index:2;left:15px;top:15px;font:700 9px/1 var(--body);letter-spacing:.2em;color:rgba(255,255,255,.78)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;mix-blend-mode:normal;filter:saturate(.82) contrast(1.05);padding:0;transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s}
+.tile:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.55)}
+.tile:hover img{transform:scale(1.055);filter:saturate(1.04) contrast(1.06)}
+.tile .lbl{position:absolute;left:16px;right:14px;bottom:17px;z-index:3;top:auto}
+.tile .lbl b{display:block;font:900 clamp(28px,3.8vw,46px)/.9 var(--head);letter-spacing:-.045em;text-transform:uppercase;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.tile .lbl small{display:inline-block;margin-top:10px;font-weight:700;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.tile[aria-pressed="true"]{outline:2px solid #fff;outline-offset:-7px}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{aspect-ratio:3/4;border-radius:2px}.tile::after{left:10px;top:11px;font-size:8px}.tile .lbl{left:11px;right:9px;bottom:12px}.tile .lbl b{font-size:clamp(22px,7vw,32px)}.tile .lbl small{font-size:9px;margin-top:7px}}
 .trend-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .trend-card{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:var(--r);padding:10px;text-decoration:none;min-width:0}
 .trend-card img{width:76px;height:76px;object-fit:cover;border-radius:10px;flex:none;transition:transform .3s}
@@ -823,8 +826,7 @@ function renderTiles() {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'tile';
     b.setAttribute('aria-pressed', String(cat === t.key));
-    const color = COLORS[idx % COLORS.length];
-    b.style.setProperty('--tbg', color[0]); b.style.setProperty('--tfg', color[1]);
+    b.style.setProperty('--tbg', '#111'); b.style.setProperty('--tfg', '#fff');
     b.innerHTML = `${p ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ''}<span class="lbl"><b>${esc(label)}</b><small>${n} ${n === 1 ? 'produkt' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'produkty' : 'produktów')}</small></span>`;
     const im = b.querySelector('img'); if (im) im.onerror = () => im.remove();
     b.onclick = () => { cat = t.key; limit = PAGE; renderTiles(); renderGrid(); window.GHOSTLINE_SHOW_VIEW?.('offers'); };
