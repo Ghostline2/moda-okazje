@@ -630,7 +630,9 @@ function prep(p) {
     st.prev = regular;
     st.drop = Math.round((regular - Number(best.price)) / regular * 100);
   }
+  const basePrice = Number(p.base_price || (variants[0] && variants[0].base_price) || 0);
   return {
+    basePrice, basePriceType: p.base_price_type || 'estimated_regular',
     key: p.source ? ('jd:' + p.name) : ((allOffers[0] && allOffers[0].url) || p.name),
     name: p.name || 'Produkt', image: (best && best.image) || p.image || '', category: p.category || DEFAULT_CAT,
     brand: p.brand || (BRAND_RE.find(([, re]) => re.test(nm)) || [''])[0],
@@ -765,23 +767,12 @@ function fillBrands() {
 
 function renderRadar() {
   const host = $('dealRadar'); if (!host) return;
-  const ranked = items.filter(i => i.hasPrice && (Number(i.st?.drop || 0) >= 3 || Number(i.saving?.amount || 0) >= 10))
-    .sort((a,b) => (Number(b.st?.drop || 0) - Number(a.st?.drop || 0)) ||
-      (Number(b.saving?.amount || 0) - Number(a.saving?.amount || 0)) ||
-      (Number(a.best.price) - Number(b.best.price))).slice(0, 8);
-  host.innerHTML = ranked.length ? ranked.map((i,n) => {
-    const saving = Number(i.saving?.amount || 0);
-    const drop = Number(i.st?.drop || 0);
-    const label = drop >= 3 ? '−' + drop + '% względem zapisanej ceny' : 'Różnica sklepów: ' + money(saving);
-    return '<article class="drop-card"><div class="watch-meta">#' + (n+1) + ' · RADAR GHOSTLINE</div>' +
-      (i.image ? '<img src="' + esc(i.image) + '" alt="" loading="lazy">' : '') +
-      '<b>' + esc(i.name) + '</b><div class="drop-price">' + money(Number(i.best.price)) + '</div>' +
-      '<div class="watch-meta">' + esc(i.best.shop || 'Sklep') + ' · ' + esc(label) + '</div>' +
-      '<button type="button" class="btn" data-open-product="' + esc(i.key) + '">Porównaj sklepy</button></article>';
-  }).join('') : '<div class="empty">Na razie brak ofert z potwierdzoną obniżką lub różnicą cen. Radar pokaże je, gdy pojawią się dane.</div>';
+  const ranked = items.filter(i => i.hasPrice && Number(i.basePrice) > Number(i.best.price))
+    .map(i => ({...i, baseSaving:Number(i.basePrice)-Number(i.best.price), baseDrop:Math.round((Number(i.basePrice)-Number(i.best.price))/Number(i.basePrice)*100)}))
+    .sort((a,b)=>b.baseDrop-a.baseDrop||b.baseSaving-a.baseSaving).slice(0,8);
+  host.innerHTML = ranked.length ? ranked.map((i,n)=>'<article class="drop-card"><div class="watch-meta">#'+(n+1)+' · RADAR GHOSTLINE</div>'+(i.image?'<img src="'+esc(i.image)+'" alt="" loading="lazy">':'')+'<b>'+esc(i.name)+'</b><div class="drop-price">'+money(Number(i.best.price))+'</div><div class="watch-meta">Cena regularna (szacowana): '+money(Number(i.basePrice))+'</div><div class="watch-meta">Oszczędzasz '+money(i.baseSaving)+' · −'+i.baseDrop+'% · '+esc(i.best.shop||'Sklep')+'</div><button type="button" class="btn" data-open-product="'+esc(i.key)+'">Porównaj sklepy</button></article>').join(''):'<div class="empty">Radar pokaże produkty, których aktualna oferta jest niższa od szacowanej ceny regularnej.</div>';
   bindImgs(host);
 }
-
 function renderDeals() {
   const d = items.filter(i => i.promo && i.st.drop >= 5).sort((a, b) => b.st.drop - a.st.drop).slice(0, 8);
   $('dealsSec').hidden = !d.length;
