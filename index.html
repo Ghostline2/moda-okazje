@@ -513,6 +513,11 @@ footer{margin-top:76px;background:#080a0c;border-top:1px solid #252b33;color:#8f
     <div id="styleResult" class="style-result"><div class="empty">Kliknij „Losuj stylówkę”, aby zbudować zestaw.</div></div>
   </section>
   <section id="offersSec" data-panel="offers" aria-labelledby="listH">
+    <section id="radarSec" aria-labelledby="radarH" style="margin:0 0 34px">
+      <div class="section-head"><h2 id="radarH">RADAR OKAZJI</h2><span class="section-link">Ranking na podstawie cen z katalogu</span></div>
+      <p class="section-intro">Najciekawsze znalezione obniżki i różnice między sklepami. Ranking pokazuje tylko dane dostępne w GHOSTLINE.</p>
+      <div id="dealRadar" class="feature-grid"><div class="empty">Szukamy najlepszych okazji…</div></div>
+    </section>
     <div class="tools">
       <h2 id="listH">Oferty <span id="count"></span></h2>
       <div class="ctl"><label><span class="cat">Dla kogo </span><select id="gender"><option value="">Wszyscy</option><option value="Damskie">Damskie</option><option value="Męskie">Męskie</option><option value="Unisex">Unisex</option></select></label>
@@ -646,7 +651,7 @@ function colorHex(label) {
 function refreshProducts() {
   items = rawItems.map(prep).filter(i => i && i.hasPrice);
   window.GHOSTLINE_ITEMS = items; window.GHOSTLINE_SELECTED_VARIANTS = selectedVariants; window.GHOSTLINE_REFRESH_PRODUCTS = refreshProducts; window.GHOSTLINE_OPEN_QUICK = openQuick;
-  renderRail(); renderTiles(); renderTrends(); renderFavs(); renderDeals(); renderGrid();
+  renderRail(); renderTiles(); renderTrends(); renderFavs(); renderRadar(); renderDeals(); renderGrid();
 }
 function openQuick(item) {
   window.GHOSTLINE_QUICK_ITEM = item.name;
@@ -756,6 +761,25 @@ function renderChips() {
 function fillBrands() {
   const bs = [...new Set(items.map(i => i.brand).filter(Boolean))].sort();
   $('brand').innerHTML = '<option value="">Wszystkie</option>' + bs.map(b => `<option>${esc(b)}</option>`).join('');
+}
+
+function renderRadar() {
+  const host = $('dealRadar'); if (!host) return;
+  const ranked = items.filter(i => i.hasPrice && (Number(i.st?.drop || 0) >= 3 || Number(i.saving?.amount || 0) >= 10))
+    .sort((a,b) => (Number(b.st?.drop || 0) - Number(a.st?.drop || 0)) ||
+      (Number(b.saving?.amount || 0) - Number(a.saving?.amount || 0)) ||
+      (Number(a.best.price) - Number(b.best.price))).slice(0, 8);
+  host.innerHTML = ranked.length ? ranked.map((i,n) => {
+    const saving = Number(i.saving?.amount || 0);
+    const drop = Number(i.st?.drop || 0);
+    const label = drop >= 3 ? '−' + drop + '% względem zapisanej ceny' : 'Różnica sklepów: ' + money(saving);
+    return '<article class="drop-card"><div class="watch-meta">#' + (n+1) + ' · RADAR GHOSTLINE</div>' +
+      (i.image ? '<img src="' + esc(i.image) + '" alt="" loading="lazy">' : '') +
+      '<b>' + esc(i.name) + '</b><div class="drop-price">' + money(Number(i.best.price)) + '</div>' +
+      '<div class="watch-meta">' + esc(i.best.shop || 'Sklep') + ' · ' + esc(label) + '</div>' +
+      '<button type="button" class="btn" data-open-product="' + esc(i.key) + '">Porównaj sklepy</button></article>';
+  }).join('') : '<div class="empty">Na razie brak ofert z potwierdzoną obniżką lub różnicą cen. Radar pokaże je, gdy pojawią się dane.</div>';
+  bindImgs(host);
 }
 
 function renderDeals() {
@@ -943,7 +967,7 @@ Promise.all([
   rawItems = catalog; items = rawItems.map(prep).filter(i => i && i.hasPrice);
   window.GHOSTLINE_ITEMS = items; window.GHOSTLINE_SELECTED_VARIANTS = selectedVariants; window.GHOSTLINE_REFRESH_PRODUCTS = refreshProducts; window.GHOSTLINE_OPEN_QUICK = openQuick; window.GHOSTLINE_FAVS = favs;
   window.GHOSTLINE_FEED_LAST_UPDATED = feed.updatedAt || null;
-  fillBrands(); renderChips(); renderRail(); renderTiles(); renderTrends(); renderFavs(); renderDeals(); renderGrid(); window.dispatchEvent(new Event('gl-products-ready'));
+  fillBrands(); renderChips(); renderRail(); renderTiles(); renderTrends(); renderFavs(); renderRadar(); renderDeals(); renderGrid(); window.dispatchEvent(new Event('gl-products-ready'));
 }).catch(() => { $('grid').innerHTML = '<div class="empty">Nie udało się wczytać produktów. Spróbuj odświeżyć stronę.</div>'; });
 </script>
 
