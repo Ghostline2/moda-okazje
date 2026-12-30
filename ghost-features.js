@@ -23,6 +23,18 @@ function renderHistory(){
  return '<article class="history-card"><b>'+esc(i.name)+'</b><div class="history-current">'+money(i.best.price)+'</div><svg viewBox="0 0 300 78" role="img" aria-label="Wykres zapisanych cen"><line x1="8" y1="66" x2="292" y2="66" stroke="#50566d"/><polyline points="'+pts+'" fill="none" stroke="#9dabff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="history-stats"><span>Min. '+money(min)+'</span><span>Max. '+money(max)+'</span></div><div class="history-note">'+esc(entries[0][0])+' — '+esc(entries[entries.length-1][0])+' · '+entries.length+' pomiarów</div></article>';
  }).join('')||'<div class="empty">Brak danych historii.</div>';
 }
+function notifyTargetHits(){
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ watch.forEach(w=>{
+  const i=byKey(w.key);if(!i||Number(i.best.price)>Number(w.target))return;
+  const stamp='gl_notified_'+w.key+'_'+Number(w.target);
+  if(localStorage.getItem(stamp))return;
+  try{
+   new Notification('GHOSTLINE · cena osiągnięta',{body:i.name+' kosztuje teraz '+money(i.best.price)+'. Twój cel: '+money(w.target)+'.'});
+   localStorage.setItem(stamp,'1');
+  }catch(e){}
+ });
+}
 function renderWatch(){
  const host=$('watchList');if(!host)return;
  watch=watch.filter(w=>w&&w.key&&Number(w.target)>0);save('gl_watchlist',watch);
@@ -30,10 +42,10 @@ function renderWatch(){
  host.innerHTML=watch.map(w=>{const i=byKey(w.key);if(!i)return '<article class="watch-card"><div class="watch-meta">Produkt nie jest już w aktualnym katalogu.</div><button class="remove-watch" type="button" data-unwatch="'+esc(w.key)+'">Usuń</button></article>';
  const price=Number(i.best.price),hit=price<=Number(w.target);
  return '<article class="watch-card">'+img(i)+'<div><b>'+esc(i.name)+'</b><div class="watch-meta">'+esc(i.best.shop||'')+'</div><div class="watch-meta">Teraz: <strong>'+money(price)+'</strong></div><div class="watch-meta">Twój cel: <strong>'+money(w.target)+'</strong></div><div class="watch-meta">'+(hit?'<span style="color:#a7e3b2;font-weight:700">✓ Cena osiągnęła Twój cel</span>':'Brakuje '+money(price-Number(w.target)))+'</div><div class="watch-actions"><a href="'+esc(link(i))+'" target="_blank" rel="sponsored nofollow noopener">Sprawdź ofertę</a><button type="button" data-edit-watch="'+esc(w.key)+'">Zmień cel</button><button type="button" class="remove-watch" data-unwatch="'+esc(w.key)+'">Usuń</button></div></div></article>';
- }).join('');renderHistory();
+ }).join('');renderHistory();notifyTargetHits();
 }
 function openWatch(key){const i=byKey(key);if(!i)return;selectedKey=key;const old=watch.find(w=>w.key===key);$('watchProductName').textContent=i.name+' · aktualnie '+money(i.best.price);$('watchTarget').value=old?old.target:Math.max(1,Math.floor(Number(i.best.price)*.85));$('watchDialog').showModal()}
-$('watchForm')?.addEventListener('submit',e=>{e.preventDefault();const target=Number($('watchTarget').value);if(!selectedKey||!Number.isFinite(target)||target<=0)return;const old=watch.find(w=>w.key===selectedKey);if(old)old.target=target;else watch.unshift({key:selectedKey,target,createdAt:new Date().toISOString()});save('gl_watchlist',watch);$('watchDialog').close();renderWatch()});
+$('watchForm')?.addEventListener('submit',e=>{e.preventDefault();const target=Number($('watchTarget').value);if(!selectedKey||!Number.isFinite(target)||target<=0)return;const old=watch.find(w=>w.key===selectedKey);if(old)old.target=target;else watch.unshift({key:selectedKey,target,createdAt:new Date().toISOString()});save('gl_watchlist',watch);if('Notification' in window && Notification.permission==='default'){Notification.requestPermission().then(()=>notifyTargetHits()).catch(()=>{});}else{notifyTargetHits();}$('watchDialog').close();renderWatch()});
 $('watchClose')?.addEventListener('click',()=>$('watchDialog').close());
 document.addEventListener('click',e=>{const add=e.target.closest('[data-watch-key]');if(add){openWatch(add.dataset.watchKey);return}const edit=e.target.closest('[data-edit-watch]');if(edit){openWatch(edit.dataset.editWatch);return}const remove=e.target.closest('[data-unwatch]');if(remove){watch=watch.filter(w=>w.key!==remove.dataset.unwatch);save('gl_watchlist',watch);renderWatch()}});
 function renderDrop(){
