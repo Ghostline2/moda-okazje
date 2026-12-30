@@ -73,7 +73,7 @@ h1{font-size:clamp(44px,6.4vw,92px);line-height:.92;margin:0 0 18px}
 /* zdjecie na kolorowej planszy */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 .tile{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5;border:0;border-radius:var(--r);background:var(--tbg);color:var(--tfg);cursor:pointer;padding:0;text-align:left;font-family:var(--body)}
-.tile img{position:absolute;left:0;right:0;bottom:0;width:100%;height:76%;object-fit:cover;mix-blend-mode:multiply;filter:brightness(1.06);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tile img{position:absolute;left:0;right:0;bottom:0;width:100%;height:78%;object-fit:contain;mix-blend-mode:normal;filter:none;padding:8px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .tile:hover img{transform:scale(1.08) rotate(-2deg)}
 .tile .lbl{position:absolute;left:14px;top:12px;right:14px;z-index:1}
 .tile .lbl b{display:block;font:800 clamp(24px,3vw,34px)/1 var(--head);font-stretch:80%}
@@ -98,7 +98,7 @@ h1{font-size:clamp(44px,6.4vw,92px);line-height:.92;margin:0 0 18px}
 .card{display:flex;flex-direction:column;min-width:0;background:var(--panel);border-radius:var(--r);overflow:hidden;transition:box-shadow .25s,transform .25s}
 .card:hover{transform:translateY(-4px);box-shadow:0 22px 34px -22px rgba(18,19,24,.5)}
 .pic{position:relative;aspect-ratio:1/1;background:#f5f5f5;display:flex;align-items:center;justify-content:center;color:var(--muted);overflow:hidden}
-.pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pic img{width:100%;height:100%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .card:hover .pic img{transform:scale(1.06)}
 .info{display:flex;flex-direction:column;gap:6px;flex:1;padding:14px}
 .info .cat{font-size:13px;color:var(--muted)}
@@ -201,7 +201,7 @@ header{background:rgba(26,30,43,.92)}
 .ptag{color:var(--ink)}.ptag::before{background:var(--bg)}
 .search{border-color:var(--line)}
 .pic{background:#dcdde1}.pic img,.fit-thumbs img,.fit-item img,.fit-card img,.trend-card img,.hang img{filter:brightness(.9)}
-.tile img{filter:brightness(1.06)}
+.tile img{filter:none}
 .fav{background:var(--ink);color:#fff}
 .name{display:block;background:none;border:0;padding:0;color:inherit;font-family:var(--body);text-align:left;cursor:pointer}
 .name:hover{text-decoration:underline}
@@ -680,7 +680,27 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const norm = s => String(s || '').toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const safe = u => /^https?:\/\//i.test(u || '') ? u : '#';
 const money = n => n.toLocaleString('pl-PL', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' zł';
-const DEFAULT_CAT = 'Buty';   // produkty bez pola "category" trafiają tutaj
+const DEFAULT_CAT = 'Akcesoria';
+function normalizeCategory(raw, name) {
+  const c = String(raw || '').trim().toLowerCase();
+  const n = norm(name || '');
+  if (/(buty|obuwie|sneakers|shoes|trainers|air force|samba|gazelle|campus|dunk|chuck|old skool|530|9060|1906|p-6000)/.test(n)) return 'Buty';
+  if (/(kurtk|jacket|parka|puffer|windrunner|windbreaker|nuptse|softshell|kamizelk)/.test(n)) return 'Kurtki';
+  if (/(bluz|hoodie|sweatshirt|crewneck|fleece|polar)/.test(n)) return 'Bluzy';
+  if (/(spodn|trouser|pants|jeans|jogger|legging|dresowe|cargo)/.test(n)) return 'Spodnie';
+  if (/(koszulk|t-shirt|tee |tee$|tank top|polo shirt)/.test(n)) return 'Koszulki';
+  if (/(koszul|shirt|blouse)/.test(n)) return 'Koszule';
+  if (/(szort|shorts)/.test(n)) return 'Szorty';
+  if (/(sweter|sweater|cardigan|knit)/.test(n)) return 'Swetry';
+  if (/(czapk|cap |cap$|beanie|bucket hat|hat )/.test(n)) return 'Czapki';
+  if (/(skarpet|sock)/.test(n)) return 'Skarpetki';
+  if (/(plecak|backpack)/.test(n)) return 'Plecaki';
+  if (/(torba|bag |bag$|saszet|tote)/.test(n)) return 'Torby';
+  if (/(klapk|slide|sandal)/.test(n)) return 'Klapki';
+  if (/(zestaw|komplet|tracksuit|set )/.test(n)) return 'Komplety';
+  const map = {'buty':'Buty','kurtki':'Kurtki','bluzy':'Bluzy','spodnie':'Spodnie','koszulki':'Koszulki','bluzka':'Koszule','koszule':'Koszule','szorty':'Szorty','swetry':'Swetry','czapki':'Czapki','skarpetki':'Skarpetki','plecaki':'Plecaki','torby':'Torby','klapki':'Klapki','komplety':'Komplety','akcesoria':'Akcesoria'};
+  return map[c] || 'Akcesoria';
+}
 const BRANDS = ['adidas','Nike','Jordan','New Balance','Puma','Asics','Salomon','Converse','Vans','Reebok','Fila','Under Armour','4F','Carhartt','The North Face','Champion','Hoka','Onitsuka Tiger'];
 const BRAND_RE = BRANDS.map(b => [b, new RegExp('(^|[^a-z0-9])' + norm(b) + '([^a-z0-9]|$)')]);
 const BUDGETS = [{l:'Wszystkie ceny',v:null},{l:'Do 200 zł',v:200},{l:'Do 300 zł',v:300},{l:'Do 500 zł',v:500},{l:'Powyżej 500 zł',v:501}];
@@ -730,7 +750,7 @@ function prep(p) {
   return {
     basePrice, basePriceType: p.base_price_type || 'estimated_regular',
     key: p.source ? ('jd:' + p.name) : ((allOffers[0] && allOffers[0].url) || p.name),
-    name: p.name || 'Produkt', image: (best && best.image) || p.image || '', category: p.category || DEFAULT_CAT,
+    name: p.name || 'Produkt', image: (best && best.image) || p.image || '', category: normalizeCategory(p.category, p.name),
     brand: p.brand || (BRAND_RE.find(([, re]) => re.test(nm)) || [''])[0],
     gender: p.gender || (allOffers.some(o => (o.url || '').includes('/meskie/')) ? 'Męskie' : (allOffers.some(o => (o.url || '').includes('/damskie/')) ? 'Damskie' : 'Unisex')),
     best, others: hasPrice ? comparable.filter(o => o !== best) : [], variants: variantGroups.map(([code, v], n) => { const group = priced.filter(o => variantKey(o) === code).sort((a,b) => Number(a.price)-Number(b.price)); const cheapest = group[0]; const color = [v.color || ('Wariant ' + (n + 1)), v.size ? 'rozmiar ' + v.size : ''].filter(Boolean).join(' · '); return {key:code, color, title:v.name || v.title || v.product_name || (p.name + ' · ' + color), image:cheapest.image || v.image || '', price:cheapest.price, shop:cheapest.shop, offers:group}; }), hasPrice, verified: hasPrice,
@@ -788,7 +808,7 @@ function bindImgs(root) {
 
 let catCfg = {};
 /* zdjecie produktu z kategorii: najpierw z Nike (jednolite jasne tlo) */
-const pickPhoto = list => list.find(i => i.image.includes('static.nike.com')) || list.find(i => i.image);
+const pickPhoto = list => list.find(i => i.image && !/placeholder|no-image|blank/i.test(i.image)) || null;
 const COLORS = [['#d9b54a','#14161f'],['#8f9be0','#14161f'],['#d98a6e','#14161f'],['#85bd9d','#14161f'],['#cc9ab9','#14161f'],['#a9aebb','#14161f']];
 
 function renderTiles() {
