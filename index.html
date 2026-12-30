@@ -811,34 +811,28 @@ function bindImgs(root) {
 }
 
 let catCfg = {};
-/* Dobieraj zdjęcie reprezentatywne dla kategorii, zamiast brać pierwszy produkt z feedu. */
-const PHOTO_TERMS = {
-  'Buty': /sneaker|buty|obuwie|shoes|trainers|air force|samba|gazelle|campus|dunk|chuck taylor|old skool|530|9060|1906/i,
-  'Kurtki': /kurtk|jacket|parka|puffer|windbreaker|nuptse|coat/i,
-  'Bluzy': /bluz|hoodie|sweatshirt|crewneck|fleece|polar/i,
-  'Spodnie': /spodn|trouser|pants|jeans|jogger|cargo/i,
-  'Koszulki': /koszulk|t-shirt|tee\b|polo/i,
-  'Koszule': /koszul|shirt|blouse/i,
-  'Szorty': /szort|shorts/i,
-  'Swetry': /sweter|sweater|cardigan|knit/i,
-  'Czapki': /czapk|cap\b|beanie|bucket hat/i,
-  'Skarpetki': /skarpet|sock/i,
-  'Plecaki': /plecak|backpack/i,
-  'Torby': /torba|bag\b|saszet|tote/i,
-  'Klapki': /klapk|slide|sandal/i,
-  'Komplety': /komplet|tracksuit|set\b/i,
-  'Kamizelki': /kamizelk|gilet|vest/i
+/* Stałe zdjęcia editorial dla kategorii — bez losowania fotografii produktów z feedu. */
+const CATEGORY_ART = {
+  'all': 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85',
+  'Buty': 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85',
+  'Kurtki': 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1000&q=85',
+  'Bluzy': 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85',
+  'Spodnie': 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1000&q=85',
+  'Koszulki': 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=85',
+  'Koszule': 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=1000&q=85',
+  'Szorty': 'https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=1000&q=85',
+  'Swetry': 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1000&q=85',
+  'Czapki': 'https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=1000&q=85',
+  'Skarpetki': 'https://images.unsplash.com/photo-1582966772680-860e372bb558?auto=format&fit=crop&w=1000&q=85',
+  'Plecaki': 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1000&q=85',
+  'Torby': 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1000&q=85',
+  'Klapki': 'https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=1000&q=85',
+  'Komplety': 'https://images.unsplash.com/photo-1551488831-00ddcb6cbd3?auto=format&fit=crop&w=1000&q=85',
+  'Kamizelki': 'https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=1000&q=85',
+  'Akcesoria': 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1000&q=85'
 };
-const photoCandidates = (list, category) => list
-  .filter(i => i.image && !/placeholder|no-image|blank/i.test(i.image))
-  .map(i => ({item:i, score:
-    ((PHOTO_TERMS[category] || /./i).test(i.name || '') ? 100 : 0) +
-    (/i1\.adis\.ws|50style\.pl|eobuwie\.cloud|static\.cropp\.com|footlocker\.com/i.test(i.image) ? 10 : 0) +
-    (i.variants?.some(v => v.image) ? 2 : 0)
-  }))
-  .sort((a,b) => b.score-a.score)
-  .map(x => x.item);
-const pickPhoto = (list, category) => photoCandidates(list, category)[0] || null;
+const CATEGORY_FALLBACK = CATEGORY_ART['all'];
+const categoryImage = key => CATEGORY_ART[key] || CATEGORY_FALLBACK;
 const COLORS = [['#d9b54a','#14161f'],['#8f9be0','#14161f'],['#d98a6e','#14161f'],['#85bd9d','#14161f'],['#cc9ab9','#14161f'],['#a9aebb','#14161f']];
 
 function renderTiles() {
@@ -847,20 +841,19 @@ function renderTiles() {
   const cats = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length);
   const all = [{key: 'all', list: items}].concat(cats.map(c => ({key: c, list: groups[c]})));
   $('tiles').innerHTML = '';
-  all.forEach((t, idx) => {
+  all.forEach(t => {
     const label = (catCfg[t.key] || {}).label || (t.key === 'all' ? 'Wszystko' : t.key);
-    const p = pickPhoto(t.key === 'all' ? items : t.list, t.key === 'all' ? '' : t.key), n = t.list.length;
+    const n = t.list.length;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'tile';
     b.setAttribute('aria-pressed', String(cat === t.key));
-    b.style.setProperty('--tbg', '#111'); b.style.setProperty('--tfg', '#fff');
-    b.innerHTML = `${p ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ''}<span class="lbl"><b>${esc(label)}</b><small>${n} ${n === 1 ? 'produkt' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'produkty' : 'produktów')}</small></span>`;
-    const im = b.querySelector('img'); if (im) { const candidates = photoCandidates(t.key === 'all' ? items : t.list, t.key === 'all' ? '' : t.key); let next = 1; im.onerror = () => { if (candidates[next]) im.src = candidates[next++].image; else im.remove(); }; }
+    b.innerHTML = `<img src="${categoryImage(t.key)}" alt="" loading="lazy"><span class="lbl"><b>${esc(label)}</b><small>${n} ${n === 1 ? 'produkt' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'produkty' : 'produktów')}</small></span>`;
+    const im = b.querySelector('img');
+    im.onerror = () => { im.onerror = null; im.src = CATEGORY_FALLBACK; };
     b.onclick = () => { cat = t.key; limit = PAGE; renderTiles(); renderGrid(); window.GHOSTLINE_SHOW_VIEW?.('offers'); };
     $('tiles').appendChild(b);
   });
 }
-
 function renderRail() {
   const picks = ['Bluzy', 'Buty', 'Kurtki'].map(c => pickPhoto(items.filter(i => i.category === c), c)).filter(Boolean);
   $('rail').innerHTML = picks.map(i => `<a class="hang" href="${esc(safe(i.best.aff || i.best.url))}" target="_blank" rel="sponsored nofollow noopener" aria-label="${esc(i.name)}, ${money(Number(i.best.price))}"><img src="${esc(i.image)}" alt=""><span class="ptag">${money(Number(i.best.price))}</span></a>`).join('');
