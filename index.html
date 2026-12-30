@@ -520,6 +520,37 @@ button,a,select{-webkit-tap-highlight-color:transparent}
 }
 </style>
 <meta name="mitgo-verification" content="ec00b31f-3f5d-4327-81a6-737084e0387d">
+<style>
+/* ===== kategorie: metki z rysunkami ===== */
+.tiles{grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px;padding-top:14px}
+.tiles .tile{aspect-ratio:3/4;display:flex;flex-direction:column;align-items:stretch;padding:34px 14px 16px;border:0;border-radius:0;background:#1a1f27;box-shadow:none;color:var(--text);text-align:center;overflow:hidden;
+ clip-path:polygon(24px 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%,0 24px)}
+.tiles .tile::before{content:"";position:absolute;z-index:1;left:50%;top:0;width:2px;height:18px;margin-left:-1px;background:var(--acc)}
+.tiles .tile::after{content:"";position:absolute;z-index:2;left:50%;top:13px;width:8px;height:8px;margin-left:-7px;border:3px solid var(--acc);border-radius:50%;background:var(--bg)}
+.tiles .tile .art{flex:1;min-height:0;width:100%;transform-origin:50% 0}
+.tiles .tile .art .w{fill:#e9ebe4}.tiles .tile .art .d{fill:#1a1f27}.tiles .tile .art .l{fill:var(--acc)}
+.tiles .tile .art .s{fill:none;stroke:#1a1f27;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tiles .tile .art .s2{fill:none;stroke:#e9ebe4;stroke-width:6;stroke-linecap:round}
+.tiles .tile .lbl{position:static;display:block;margin-top:10px}
+.tiles .tile .lbl b{font-size:19px;line-height:1.05;letter-spacing:-.01em;text-transform:none;text-shadow:none}
+.tiles .tile .lbl small{margin:5px 0 0;padding:0;background:none;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:0;text-transform:none}
+.tiles .tile:hover{background:#222833;transform:none}
+.tiles .tile:hover .d{fill:#222833}.tiles .tile:hover .s{stroke:#222833}
+.tiles .tile:hover .art{animation:swing .9s ease-out}
+.tiles .tile:focus-visible{outline-offset:-6px}
+.tiles .tile[aria-pressed="true"]{background:var(--acc);color:var(--ink);outline:0}
+.tiles .tile[aria-pressed="true"]::before{background:var(--ink)}
+.tiles .tile[aria-pressed="true"]::after{border-color:var(--ink)}
+.tiles .tile[aria-pressed="true"] .art .w{fill:var(--ink)}
+.tiles .tile[aria-pressed="true"] .art .l{fill:#fff}
+.tiles .tile[aria-pressed="true"] .art .d{fill:var(--acc)}
+.tiles .tile[aria-pressed="true"] .art .s{stroke:var(--acc)}
+.tiles .tile[aria-pressed="true"] .art .s2{stroke:var(--ink)}
+.tiles .tile[aria-pressed="true"] .lbl small{color:var(--ink)}
+@keyframes swing{0%{transform:rotate(0)}20%{transform:rotate(5deg)}45%{transform:rotate(-3.5deg)}70%{transform:rotate(1.5deg)}100%{transform:rotate(0)}}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tiles .tile{padding:32px 10px 13px}.tiles .tile .lbl b{font-size:17px}}
+@media(max-width:340px){.tiles{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header>
@@ -654,6 +685,7 @@ button,a,select{-webkit-tap-highlight-color:transparent}
   </form>
 </dialog>
 
+<script src="cats.js"></script>
 <script>
 
 /* Przełączanie sekcji z górnego menu — bez przewijania przez całą stronę. */
@@ -849,14 +881,11 @@ function renderTiles() {
   $('tiles').innerHTML = '';
   all.forEach(t => {
     const label = (catCfg[t.key] || {}).label || (t.key === 'all' ? 'Wszystko' : t.key);
-    const p = pickPhoto(t.key === 'all' ? items : t.list, t.key === 'all' ? '' : t.key), n = t.list.length;
+    const n = t.list.length;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'tile';
     b.setAttribute('aria-pressed', String(cat === t.key));
-    b.style.setProperty('--tbg', '#111'); b.style.setProperty('--tfg', '#fff');
-    b.innerHTML = `${p ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ''}<span class="lbl"><b>${esc(label)}</b><small>${n} ${n === 1 ? 'produkt' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'produkty' : 'produktów')}</small></span>`;
-    const im = b.querySelector('img');
-    if (im) { const candidates = photoCandidates(t.key === 'all' ? items : t.list, t.key === 'all' ? '' : t.key); let next = 1; im.onerror = () => { if (candidates[next]) im.src = candidates[next++].image; else im.remove(); }; }
+    b.innerHTML = `${window.GL_ART(t.key)}<span class="lbl"><b>${esc(label)}</b><small>${n} ${n === 1 ? 'produkt' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'produkty' : 'produktów')}</small></span>`;
     b.onclick = () => { cat = t.key; limit = PAGE; renderTiles(); renderGrid(); window.GHOSTLINE_SHOW_VIEW?.('offers'); };
     $('tiles').appendChild(b);
   });
