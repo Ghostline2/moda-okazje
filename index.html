@@ -975,7 +975,14 @@ function renderRadar() {
   bindImgs(host);
 }
 function renderDeals() {
-  const d = items.filter(i => i.promo && i.st.drop >= 5).sort((a, b) => b.st.drop - a.st.drop).slice(0, 8);
+  // Zostaw model w rankingu, jeśli dowolny jego kolor ma potwierdzoną obniżkę.
+  const dealDrop = i => Math.max(0, ...(i.variants || []).flatMap(v => (v.offers || []).map(o => {
+    const regular = Number(o.regular_price), price = Number(o.price);
+    if (Number.isFinite(regular) && regular > price && price > 0) return Math.round((regular - price) / regular * 100);
+    const history = o.url ? stats(o.url, price) : null;
+    return history && Number(history.drop) >= 5 ? Number(history.drop) : 0;
+  })));
+  const d = items.filter(i => dealDrop(i) >= 5).sort((a, b) => dealDrop(b) - dealDrop(a)).slice(0, 8);
   $('dealsSec').hidden = !d.length;
   $('deals').innerHTML = d.map((i, n) => cardHTML(i, n === 0 ? '🔥 Hit dnia' : '')).join('');
   bindImgs($('deals'));
