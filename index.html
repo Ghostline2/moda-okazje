@@ -547,6 +547,8 @@ button,a,select{-webkit-tap-highlight-color:transparent}
    opacity:1!important;transform:none!important;animation:none!important;
    transition:none!important;
  }
+ .variant-swatches{display:none!important}
+ .variant-select{display:block!important;width:100%;min-height:46px;font-size:15px;touch-action:manipulation}
 }
 
 </style>
@@ -846,7 +848,7 @@ function cardHTML(i, tag) {
     <div class="info">
       <div class="cat">${esc(i.category)}${i.brand ? ' · ' + esc(i.brand) : ''}</div>
       <button type="button" class="name">${esc(i.variants[Number(selectedVariants[i.name] || 0)]?.title || i.name)}</button>
-      ${i.variants && i.variants.length > 1 ? '<div class="color-choice"><span>Kolory · dotknij, aby wybrać</span><div class="variant-swatches">' + i.variants.map((v,n) => '<button type="button" class="variant-swatch ' + (Number(selectedVariants[i.name] || 0) === n ? 'active' : '') + '" data-variant-name="' + esc(i.name) + '" data-variant-index="' + n + '" title="' + esc(v.color) + '" aria-label="Wybierz kolor ' + esc(v.color) + '"><span style="background:' + (colorHex(v.color) || 'linear-gradient(135deg,#888,#ddd)') + '"></span></button>').join('') + '</div><small>' + esc(i.variants[Number(selectedVariants[i.name] || 0)]?.color || '') + '</small></div>' : ''}
+      ${i.variants && i.variants.length > 1 ? '<div class="color-choice"><span>Kolory · wybierz wariant</span><div class="variant-swatches">' + i.variants.map((v,n) => '<button type="button" class="variant-swatch ' + (Number(selectedVariants[i.name] || 0) === n ? 'active' : '') + '" data-variant-name="' + esc(i.name) + '" data-variant-index="' + n + '" title="' + esc(v.color) + '" aria-label="Wybierz kolor ' + esc(v.color) + '"><span style="background:' + (colorHex(v.color) || 'linear-gradient(135deg,#888,#ddd)') + '"></span></button>').join('') + '</div><select class="variant-select" data-variant-key="' + esc(i.name) + '" aria-label="Wybierz kolor">' + i.variants.map((v,n) => '<option value="' + n + '" ' + (Number(selectedVariants[i.name] || 0) === n ? 'selected' : '') + '>' + esc(v.color || v.title || ('Wariant ' + (n+1))) + '</option>').join('') + '</select><small>' + esc(i.variants[Number(selectedVariants[i.name] || 0)]?.color || '') + '</small></div>' : ''}
       <div class="price">${i.hasPrice ? money(Number(i.best.price)) + (i.st.prev && i.st.drop >= 3 ? `<s class="was">${money(i.st.prev)}</s>` : '') : 'Cena niedostępna'}</div>
       <div class="shop">${i.hasPrice ? 'Cena potwierdzona: ' : 'Nie udało się odczytać ceny · '}${esc(i.best.shop)}</div>
       ${i.saving ? `<div class="save">Taniej o ${money(i.saving.amount)} niż w ${esc(i.saving.shop)}</div>` : ''}
