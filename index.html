@@ -987,7 +987,7 @@ function renderGrid() {
   const words = norm(q).split(/\s+/).filter(Boolean);
   let list = items.filter(i =>
     (cat === 'all' || i.category === cat) &&
-    (budget === null || (i.hasPrice && (budget === 501 ? Number(i.best.price) > 500 : Number(i.best.price) <= budget))) &&
+    (budget === null || (i.hasPrice && (i.variants || []).some(v => Number(v.price) > 0 && (budget === 501 ? Number(v.price) > 500 : Number(v.price) <= budget)))) &&
     (!brand || i.brand === brand) &&
     (!gender || i.gender === gender) &&
     words.every(w => norm(i.name + ' ' + i.category + ' ' + i.brand + ' ' + (i.best.shop || '')).includes(w)));
