@@ -535,15 +535,18 @@ button,a,select{-webkit-tap-highlight-color:transparent}
 }
 
 
-/* Telefony: bez automatycznych animacji kart i zmian zdjęć podczas czytania */
+/* Telefony: całkowicie statyczny interfejs — także obrazki i tekst podczas doczytywania. */
 @media (hover:none), (pointer:coarse) {
+ *,*::before,*::after {
+   animation:none!important;
+   transition:none!important;
+   scroll-behavior:auto!important;
+ }
  .card,.tile,.trend-card,.hang,
  .card.gl-visible,.tile.gl-visible,.trend-card.gl-visible,.hang.gl-visible {
    opacity:1!important;transform:none!important;animation:none!important;
    transition:none!important;
  }
- .card.color-preview .pic img,.card.color-preview .name,
- .card.color-preview .price,.card.color-preview .shop {animation:none!important}
 }
 
 </style>
