@@ -66,7 +66,7 @@ $('cats').addEventListener('click', e => {
 $('tiles').addEventListener('click', () => setTimeout(cats, 0));
 
 /* dalsze produkty doczytuja sie same przy przewijaniu */
-if ('IntersectionObserver' in window) {
+if ('IntersectionObserver' in window && !window.matchMedia('(hover: none), (pointer: coarse)').matches) {
   new IntersectionObserver(es => { if (es[0].isIntersecting && !$('more').hidden && items.length) $('more').click(); }, {rootMargin: '600px'}).observe($('more'));
 }
 const top = $('toTop');
