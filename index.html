@@ -534,6 +534,18 @@ button,a,select{-webkit-tap-highlight-color:transparent}
  #radarSec #dealRadar>.drop-card img{height:100px}
 }
 
+
+/* Telefony: bez automatycznych animacji kart i zmian zdjęć podczas czytania */
+@media (hover:none), (pointer:coarse) {
+ .card,.tile,.trend-card,.hang,
+ .card.gl-visible,.tile.gl-visible,.trend-card.gl-visible,.hang.gl-visible {
+   opacity:1!important;transform:none!important;animation:none!important;
+   transition:none!important;
+ }
+ .card.color-preview .pic img,.card.color-preview .name,
+ .card.color-preview .price,.card.color-preview .shop {animation:none!important}
+}
+
 </style>
 <meta name="mitgo-verification" content="ec00b31f-3f5d-4327-81a6-737084e0387d">
 <style>
@@ -990,6 +1002,8 @@ function renderGrid() {
 
 const colorPreviewTimers = new WeakMap();
 function startColorPreview(card) {
+  // Podgląd hover tylko na urządzeniach z prawdziwym kursorem; dotyk nie może uruchamiać karuzeli.
+  if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
   if (!card || colorPreviewTimers.has(card)) return;
   const item = items.find(x => x.name === card.dataset.previewName);
   if (!item || !item.variants || item.variants.length < 2) return;
@@ -1181,7 +1195,8 @@ Promise.all([
   // Automatyczne przełączanie kolorów co 5 sekund; kliknięcie koloru nadal działa.
   let rotation = 0;
   window.setInterval(() => {
-    if (document.hidden || reduceMotion || !Array.isArray(window.GHOSTLINE_ITEMS)) return;
+    // Na telefonach nie odświeżamy kart automatyczną karuzelą wariantów.
+    if (document.hidden || reduceMotion || window.matchMedia('(hover: none), (pointer: coarse)').matches || !Array.isArray(window.GHOSTLINE_ITEMS)) return;
     const products = window.GHOSTLINE_ITEMS.filter(p => p.variants && p.variants.length > 1);
     if (!products.length) return;
     rotation++;
